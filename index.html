@@ -559,6 +559,69 @@ h2::before{content:"♠";
 @media (max-width:420px){
   #sP .ptRow{grid-template-columns:minmax(0,1fr) 92px 66px;gap:6px}
 }
+
+#sQ canvas#pqCanvas{display:block;border-radius:12px;margin:6px 0 0;touch-action:manipulation}
+#sQ #pqMesaCol{min-width:0}
+#sQ .pqTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+#sQ .pqRes{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--dim)}
+#sQ .pqRes b{color:var(--tx)}
+#sQ .pqTopBtns{display:flex;gap:6px}
+#sQ .pos{color:var(--grn)} #sQ .neg{color:var(--red)}
+#sQ .pqBig{display:block;width:100%;background:var(--mag,#ff5ecb);color:#2a0620;border:1px solid #ffb0e2;border-radius:10px;
+  padding:12px 14px;font:700 15px/1.25 inherit;font-family:inherit;cursor:pointer;min-height:48px;margin-top:10px}
+#sQ .pqSec{background:var(--bg3);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 13px;
+  font:600 13.5px/1.2 inherit;font-family:inherit;cursor:pointer;min-height:44px;text-decoration:none;display:inline-block}
+#sQ .pqSec.peligro{color:#ffb3a0;border-color:rgba(255,106,69,.45)}
+#sQ .pqSec.armado{background:rgba(255,106,69,.16);border-color:var(--red);color:#ffd2c6}
+#sQ .pqBotones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+#sQ .pqB{border-radius:10px;padding:10px 6px;min-height:52px;font:700 14.5px/1.15 inherit;font-family:inherit;cursor:pointer;border:1px solid}
+#sQ .pqB.retira{background:rgba(255,106,69,.12);border-color:rgba(255,106,69,.5);color:#ffc4b5}
+#sQ .pqB.pasa,#sQ .pqB.paga{background:var(--bg3);border-color:var(--line);color:var(--tx)}
+#sQ .pqB.sube{background:var(--mag,#ff5ecb);border-color:#ffb0e2;color:#2a0620}
+#sQ .pqSubir{display:flex;gap:8px;align-items:center;margin-top:9px}
+#sQ .pqSubir input[type=range]{flex:1 1 auto;accent-color:var(--mag,#ff5ecb);min-height:44px}
+#sQ input.pqNum{width:96px;flex:0 0 96px;box-sizing:border-box;background:#120e19;color:var(--tx);border:1px solid var(--line);
+  border-radius:8px;padding:9px;font:700 16px/1 ui-monospace,Menlo,monospace;text-align:right;min-height:44px}
+#sQ .pqPre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+#sQ .pqPre button{background:var(--bg3);color:#ffc2ea;border:1px solid var(--line);border-radius:8px;padding:8px 4px;
+  font:700 12.5px/1 inherit;font-family:inherit;cursor:pointer;min-height:40px}
+#sQ .pqEspera{color:var(--dim);margin:12px 2px}
+#sQ .pqAnaCab{font-weight:800;font-size:15px;margin-bottom:4px}
+#sQ .pqMano{font-size:14px;margin-bottom:2px}
+#sQ .pqStats .k{text-transform:none;letter-spacing:0;font-size:11px}
+#sQ .pqRiv{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.45}
+#sQ .pqRiv li{margin:3px 0}
+#sQ .pqEst{font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:#3a2c4c;color:#e9d9f6}
+#sQ .pqComo{margin-top:8px;font-size:12.5px;color:var(--dim)}
+#sQ .pqComo summary{cursor:pointer;color:#ffc2ea;font-weight:600}
+#sQ .pqComo p{margin:6px 0}
+#sQ .pqDec{margin:4px 0;padding-left:18px;font-size:13px;line-height:1.45}
+#sQ .pqDec li.ok{color:#bff3d4}
+#sQ .pqGanador{margin:6px 0;font-size:15px}
+#sQ .pqC{font-family:ui-monospace,Menlo,monospace}
+#sQ .pqRivales{display:grid;gap:8px;margin:6px 0 4px}
+#sQ .pqRivFila{display:grid;grid-template-columns:72px 140px minmax(0,1fr);gap:8px;align-items:center}
+#sQ .pqRivFila select{background:#120e19;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px;font:600 14px inherit;font-family:inherit;min-height:44px}
+#sQ .pqRivFila .sub{margin:0}
+#sQ .pqAviso{color:#ffd2c6;font-size:13px}
+#sQ .pqBarra{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#sQ .pqBarra .pick{margin:0;flex:1 1 220px}
+#sQ .pqLeido,#sQ .pqVer{font-size:12.5px;color:var(--dim);margin:8px 0 2px;line-height:1.45}
+#sQ .pqVer b{color:var(--tx)}
+#sQ .pqChk{display:flex;gap:8px;align-items:center;font-size:13px;margin:8px 0;min-height:32px;cursor:pointer}
+#sQ .pqChk input{width:18px;height:18px;accent-color:var(--mag,#ff5ecb)}
+#sQ .pqDebug{display:block;width:100%;border-radius:8px;margin-top:6px}
+#sQ .pqUltima{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+#sQ button:focus-visible,#sQ select:focus-visible,#sQ input:focus-visible,#sQ a:focus-visible{outline:2px solid var(--mag,#ff5ecb);outline-offset:2px}
+html.wide #sQ .pqGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:18px;align-items:start}
+html.wide #sQ .pqLado .card:first-child{margin-top:6px}
+/* en escritorio la mesa se queda a la vista al bajar por el panel (si no, la grabación no la ve entera) */
+html.wide #sQ #pqMesaCol{position:sticky;top:58px}
+@media (max-width:420px){
+  #sQ .pqRivFila{grid-template-columns:64px minmax(0,1fr)}
+  #sQ .pqRivFila .sub{grid-column:1/-1}
+  #sQ .pqB{font-size:13.5px}
+}
 @media print{body{background:#fff;color:#000}nav{display:none}section{display:block!important}}
 </style>
 </head>
@@ -566,7 +629,7 @@ h2::before{content:"♠";
 
 <header>
   <div class="hrow"><h1><span class="mark" aria-hidden="true"><b class="sp">♠</b><b class="hr">♥</b></span>Poker Tutor · Texas Hold'em</h1><div class="modeSw" id="modeSw"><button data-v="compact">Móvil</button><button data-v="wide">Escritorio</button></div></div>
-  <p>Manos iniciales · Análisis de flop · Entrenador · Tu juego · Partida con amigos</p>
+  <p>Manos iniciales · Análisis de flop · Entrenador · Tu juego · Partida con amigos · Mesa de práctica</p>
 </header>
 
 <nav>
@@ -576,6 +639,7 @@ h2::before{content:"♠";
   <button data-t="s8">Mi juego</button>
   <button data-t="s7">Diccionario</button>
   <button data-t="sP" data-slug="partida">Partida con amigos</button>
+  <button data-t="sQ" data-slug="practica">Mesa de práctica</button>
 </nav>
 
 <main>
@@ -1280,6 +1344,28 @@ h2::before{content:"♠";
   <div id="ptMesa"></div>
   <div id="ptCaja" hidden></div>
   <div id="ptHist" hidden></div>
+</section>
+
+
+<!-- ============ MESA DE PRÁCTICA ============ -->
+<section id="sQ">
+  <h2>Mesa de práctica</h2>
+  <p class="sub" style="margin-bottom:8px">Juega contra la máquina, sin dinero. Mientras juegas te digo tu probabilidad
+  de ganar, lo que pide el bote y qué haría yo, explicado. En un ordenador puedes además grabar la pantalla y dejar
+  que la app lea la mesa sola.</p>
+  <div id="pqConf"></div>
+  <div id="pqJuego" hidden>
+    <div class="pqTop">
+      <div id="pqRes" class="pqRes"></div>
+      <div class="pqTopBtns"><button class="pqSec" id="pqAjBtn">Ajustes</button><button class="pqSec peligro" id="pqNueva">Nueva partida</button></div>
+    </div>
+    <div id="pqAjustes" class="card" hidden></div>
+    <div class="pqGrid">
+      <div id="pqMesaCol"><canvas id="pqCanvas" role="img" aria-label="Mesa de póker: el detalle de tu mano está en el panel de análisis"></canvas>
+        <div id="pqAcc" aria-live="polite"></div><div id="pqFin"></div></div>
+      <div class="pqLado"><div id="pqAna" class="card" aria-live="polite"></div><div id="pqVis" class="card"></div></div>
+    </div>
+  </div>
 </section>
 
 </main>
@@ -5705,6 +5791,1758 @@ sec.addEventListener("keydown", function(ev){
 pinta();
 /* gancho de pruebas: el motor puro, para compararlo con un calculo independiente */
 window.__ptPartida={botes:botes, resuelve:resuelve, paga:paga, liquida:liquida};
+})();
+</script>
+<script>
+(function(){
+/* ============================================================================
+   Mesa de práctica · motor (sin DOM)
+
+   Cartas: entero 0..51. Rango = c>>2 (0 = 2 … 12 = A). Palo = c&3
+   (0 ♠, 1 ♥, 2 ♦, 3 ♣).
+   ========================================================================= */
+var M = (function(){
+"use strict";
+
+var RANGOS = "23456789TJQKA";
+var RANGO_TXT = ["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+var PALOS = "shdc";
+var PALO_TXT = ["♠","♥","♦","♣"];
+
+/* ------------------------------------------------------------ azar */
+/* sfc32 (Chris Doty-Humphrey): generador de 32 bits de buena calidad y
+   reproducible si se le da semilla (para las pruebas). */
+var sa, sb, sc, sd;
+function semilla(n){
+  sa=0x9e3779b9; sb=0x243f6a88; sc=0xb7e15162; sd=(n>>>0)^0xdeadbeef;
+  for(var i=0;i<15;i++) azar();
+}
+function azar(){
+  sa>>>=0; sb>>>=0; sc>>>=0; sd>>>=0;
+  var t=(sa+sb)|0; sa=sb^(sb>>>9); sb=(sc+(sc<<3))|0; sc=(sc<<21)|(sc>>>11);
+  sd=(sd+1)|0; t=(t+sd)|0; sc=(sc+t)|0;
+  return (t>>>0)/4294967296;
+}
+semilla((Math.random()*4294967296)>>>0);
+function entero(n){ return Math.floor(azar()*n); }
+
+function nombreCarta(c){ return RANGO_TXT[c>>2]+PALO_TXT[c&3]; }
+function cartaDeTexto(t){ /* "As", "Td", "10h" */
+  t=String(t).trim(); var p=t.slice(-1).toLowerCase(), r=t.slice(0,-1).toUpperCase();
+  if(r==="10") r="T"; var ri=RANGOS.indexOf(r), pi=PALOS.indexOf(p);
+  if(ri<0||pi<0||r.length!==1) throw new Error("carta no válida: "+t);
+  return ri*4+pi;
+}
+
+/* --------------------------------------------------------- evaluador */
+/* Devuelve un entero: más alto = mejor mano. Categoría en los bits 20-23:
+   0 carta alta, 1 pareja, 2 dobles parejas, 3 trío, 4 escalera, 5 color,
+   6 full, 7 póker, 8 escalera de color. Debajo, los rangos que desempatan.
+   Acepta de 1 a 7 cartas (con menos de 5 no hay ni escalera ni color). */
+var CAT_TXT = ["Carta alta","Pareja","Dobles parejas","Trío","Escalera","Color","Full","Póker","Escalera de color"];
+var _rc = new Int32Array(13), _sc = new Int32Array(4), _sm = new Int32Array(4);
+
+function escalera(m){ /* m: máscara de rangos (bit r). Devuelve rango alto o -1 */
+  var x = (m<<1) | ((m>>12)&1);          /* el as también vale como 1 */
+  for(var h=13; h>=4; h--){
+    if(((x>>(h-4))&31)===31) return h-1; /* h-1 vuelve a la escala 0..12 */
+  }
+  return -1;
+}
+function evalua(cs, n){
+  if(n===undefined) n=cs.length;
+  var i, r, s, rm=0;
+  for(i=0;i<13;i++) _rc[i]=0;
+  _sc[0]=_sc[1]=_sc[2]=_sc[3]=0; _sm[0]=_sm[1]=_sm[2]=_sm[3]=0;
+  for(i=0;i<n;i++){ r=cs[i]>>2; s=cs[i]&3; _rc[r]++; _sc[s]++; _sm[s]|=1<<r; rm|=1<<r; }
+  var fs=-1; for(s=0;s<4;s++) if(_sc[s]>=5) fs=s;
+  if(fs>=0){ var ef=escalera(_sm[fs]); if(ef>=0) return (8<<20)|ef; }
+  var q=-1, t1=-1, t2=-1, p1=-1, p2=-1, p3=-1;
+  for(r=12;r>=0;r--){
+    var k=_rc[r];
+    if(k===4) q=r;
+    else if(k===3){ if(t1<0) t1=r; else if(t2<0) t2=r; }
+    else if(k===2){ if(p1<0) p1=r; else if(p2<0) p2=r; else if(p3<0) p3=r; }
+  }
+  var kick=function(cuantos, excl){ /* los 'cuantos' rangos más altos que no estén en excl */
+    var v=0, c=0;
+    for(var rr=12; rr>=0 && c<cuantos; rr--){
+      if(!_rc[rr] || excl.indexOf(rr)>=0) continue;
+      v=(v<<4)|rr; c++;
+    }
+    while(c<cuantos){ v=v<<4; c++; }
+    return v;
+  };
+  if(q>=0) return (7<<20)|(q<<16)|(kick(1,[q])<<12);
+  if(t1>=0 && (t2>=0 || p1>=0)){
+    var par = Math.max(t2, p1);
+    return (6<<20)|(t1<<16)|(par<<12);
+  }
+  if(fs>=0){
+    var v=0, c=0;
+    for(r=12;r>=0&&c<5;r--) if(_sm[fs]&(1<<r)){ v=(v<<4)|r; c++; }
+    return (5<<20)|v;
+  }
+  var e=escalera(rm); if(e>=0) return (4<<20)|(e<<16);
+  if(t1>=0) return (3<<20)|(t1<<16)|(kick(2,[t1])<<8);
+  if(p1>=0 && p2>=0) return (2<<20)|(p1<<16)|(p2<<12)|(kick(1,[p1,p2])<<8);
+  if(p1>=0) return (1<<20)|(p1<<16)|(kick(3,[p1])<<4);
+  return kick(5,[]);
+}
+function categoria(v){ return v>>20; }
+
+/* ----------------------------------------- las 169 manos iniciales */
+/* Orden por equidad contra UNA mano al azar (calculada con este mismo
+   evaluador, 200.000 repartos por mano; ver test/tabla169.js). Se usa para
+   construir rangos "el x % mejor". */
+var ORDEN169 = ["AA", "KK", "QQ", "JJ", "TT", "99", "88", "AKs", "77", "AQs", "AJs", "AKo", "ATs", "AQo", "KQs", "AJo", "66", "ATo", "A9s", "KJs", "KTs", "A8s", "KQo", "A7s", "A9o", "KJo", "55", "QJs", "K9s", "A5s", "A6s", "KTo", "A8o", "QTs", "A4s", "A7o", "K8s", "QJo", "A3s", "K9o", "A6o", "Q9s", "A2s", "A5o", "K7s", "QTo", "JTs", "44", "A4o", "K6s", "K8o", "Q8s", "A3o", "K5s", "J9s", "Q9o", "K7o", "JTo", "K4s", "A2o", "Q7s", "T9s", "J8s", "K6o", "K3s", "Q6s", "33", "Q8o", "J9o", "K5o", "K2s", "Q5s", "J7s", "K4o", "T8s", "Q7o", "Q4s", "J8o", "T9o", "K3o", "Q3s", "Q6o", "98s", "K2o", "J6s", "T7s", "22", "J5s", "Q2s", "Q5o", "J7o", "T8o", "97s", "T6s", "Q4o", "J4s", "98o", "J3s", "Q3o", "87s", "T7o", "J6o", "Q2o", "J2s", "96s", "T5s", "J5o", "T4s", "86s", "97o", "J4o", "T6o", "95s", "T3s", "76s", "J3o", "87o", "96o", "85s", "T2s", "J2o", "T5o", "94s", "T4o", "75s", "93s", "86o", "65s", "84s", "95o", "T3o", "92s", "76o", "74s", "T2o", "54s", "85o", "64s", "83s", "94o", "75o", "82s", "93o", "73s", "65o", "63s", "53s", "84o", "92o", "43s", "74o", "72s", "54o", "64o", "52s", "62s", "83o", "82o", "42s", "73o", "32s", "53o", "63o", "43o", "72o", "52o", "62o", "42o", "32o"];
+var EQ169 = [0.8506,0.8247,0.7999,0.7751,0.7513,0.7188,0.6911,0.6704,0.6629,0.6628,0.6532,0.6527,0.6462,0.6459,0.6347,0.6345,0.6334,0.6292,0.6287,0.6246,0.6186,0.6182,0.6150,0.6107,0.6081,0.6071,0.6032,0.6024,0.6008,0.5992,0.5989,0.5981,0.5969,0.5959,0.5903,0.5875,0.5828,0.5824,0.5824,0.5793,0.5773,0.5764,0.5759,0.5752,0.5751,0.5745,0.5737,0.5702,0.5679,0.5659,0.5600,0.5597,0.5592,0.5576,0.5547,0.5524,0.5517,0.5515,0.5492,0.5480,0.5445,0.5421,0.5414,0.5404,0.5398,0.5383,0.5381,0.5346,0.5332,0.5321,0.5320,0.5289,0.5244,0.5229,0.5227,0.5191,0.5190,0.5179,0.5143,0.5138,0.5120,0.5113,0.5083,0.5066,0.5061,0.5054,0.5039,0.5004,0.5000,0.4998,0.4970,0.4964,0.4941,0.4910,0.4910,0.4906,0.4829,0.4824,0.4805,0.4794,0.4788,0.4785,0.4746,0.4741,0.4733,0.4725,0.4699,0.4652,0.4617,0.4609,0.4594,0.4580,0.4577,0.4558,0.4535,0.4505,0.4493,0.4449,0.4448,0.4447,0.4425,0.4422,0.4385,0.4372,0.4371,0.4340,0.4333,0.4314,0.4272,0.4267,0.4261,0.4234,0.4228,0.4198,0.4175,0.4164,0.4158,0.4140,0.4077,0.4068,0.4048,0.4024,0.4018,0.4016,0.3984,0.3975,0.3964,0.3946,0.3894,0.3855,0.3852,0.3827,0.3810,0.3803,0.3801,0.3768,0.3746,0.3696,0.3678,0.3670,0.3603,0.3600,0.3581,0.3519,0.3463,0.3439,0.3410,0.3310,0.3217];
+function claseDe(a,b){ /* "AKs", "T9o", "QQ" */
+  var ra=a>>2, rb=b>>2; if(ra<rb){ var t=ra; ra=rb; rb=t; }
+  if(ra===rb) return RANGOS[ra]+RANGOS[rb];
+  return RANGOS[ra]+RANGOS[rb]+(((a&3)===(b&3))?"s":"o");
+}
+function combosDeClase(k){ return k.length===2 ? 6 : (k[2]==="s" ? 4 : 12); }
+var POS169 = {}, PCT169 = {};   /* posición en el orden y percentil acumulado (centro de la clase) */
+(function(){
+  var acum=0;
+  for(var i=0;i<ORDEN169.length;i++){
+    var k=ORDEN169[i], c=combosDeClase(k);
+    POS169[k]=i; PCT169[k]=(acum + c/2)/1326; acum+=c;
+  }
+})();
+function percentil(a,b){ return PCT169[claseDe(a,b)]; }   /* 0 = la mejor (AA), 1 = la peor */
+
+/* Todos los combos (1326) como pares [a,b] con su clase */
+var COMBOS = [];
+(function(){ for(var a=0;a<52;a++) for(var b=a+1;b<52;b++) COMBOS.push([b,a,claseDe(a,b)]); })();
+
+/* Rango: Float64Array(1326) de pesos 0..1. 'desde' y 'hasta' en fracción
+   de combos (0..1): incluye las manos cuyo percentil cae dentro. La clase
+   del borde entra con peso parcial para que el % sea exacto. */
+function rangoFranja(desde, hasta){
+  var w = new Float64Array(1326);
+  var acum=0, lim=[desde*1326, hasta*1326];
+  var pesoClase={};
+  for(var i=0;i<ORDEN169.length;i++){
+    var k=ORDEN169[i], c=combosDeClase(k);
+    var ini=acum, fin=acum+c;
+    var dentro=Math.max(0, Math.min(fin,lim[1]) - Math.max(ini,lim[0]));
+    pesoClase[k]=dentro/c; acum=fin;
+  }
+  for(var j=0;j<1326;j++) w[j]=pesoClase[COMBOS[j][2]];
+  return w;
+}
+function rangoTop(x){ return rangoFranja(0, Math.max(0,Math.min(1,x))); }
+
+/* ------------------------------------------------ fuerza después del flop */
+/* Clasifica lo que tiene un jugador con sus 2 cartas sobre la mesa, en 4
+   escalones (lo usan los bots para decidir y el análisis para estimar
+   rangos, con la misma tabla, así que contra los bots el modelo es fiel):
+   3 fuerte  : dobles parejas o más que mejoran la mesa
+   2 buena   : pareja de las cartas propias igual o por encima de la carta
+               más alta de la mesa (pareja alta o sobrepareja)
+   1 algo    : otra pareja con carta propia, o proyecto de color o de
+               escalera abierta (solo antes del river)
+   0 nada                                                                  */
+var _tmp = new Int32Array(7);
+function fuerza(h, board){
+  var n=board.length, i;
+  for(i=0;i<n;i++) _tmp[i]=board[i];
+  var vb = evalua(_tmp, n);
+  _tmp[n]=h[0]; _tmp[n+1]=h[1];
+  var vm = evalua(_tmp, n+2);
+  var cm=vm>>20, cb=vb>>20;
+  if(cm>=4 && vm>vb) return 3;                 /* escalera, color, full… que mejoran la mesa */
+  if(cm===3 && cb<3) return 3;                  /* trío con carta propia */
+  if(cm===2 && cb===0) return 3;                /* dobles parejas con las dos cartas propias */
+  var alta=-1; for(i=0;i<n;i++) alta=Math.max(alta, board[i]>>2);
+  var r0=h[0]>>2, r1=h[1]>>2;
+  var cuenta=function(r){ var c=0; for(var j=0;j<n;j++) if((board[j]>>2)===r) c++; return c; };
+  var parPropia=-1;
+  if(r0===r1 && cuenta(r0)===0) parPropia=r0;                   /* pareja en mano */
+  else { if(cuenta(r0)>=1) parPropia=Math.max(parPropia,r0); if(cuenta(r1)>=1) parPropia=Math.max(parPropia,r1); }
+  if(parPropia>=0 && parPropia>=alta) return 2;
+  if(parPropia>=0) return 1;
+  if(n<5 && proyecto(h, board)) return 1;
+  return 0;
+}
+function proyecto(h, board){
+  var n=board.length, sc=[0,0,0,0], i, m=0, mb=0;
+  for(i=0;i<n;i++){ sc[board[i]&3]++; mb|=1<<(board[i]>>2); }
+  var s0=h[0]&3, s1=h[1]&3;
+  var col = (s0===s1) ? sc[s0]+2>=4 : (sc[s0]+1>=4 || sc[s1]+1>=4);
+  if(col) return "color";
+  m = mb | (1<<(h[0]>>2)) | (1<<(h[1]>>2));
+  var x=(m<<1)|((m>>12)&1), xb=(mb<<1)|((mb>>12)&1);
+  for(var lo=0; lo<=10; lo++){                  /* 4 seguidas con hueco por los dos lados */
+    var seg=(x>>lo)&15;
+    if(seg===15 && ((xb>>lo)&15)!==15){
+      var abajo = lo>0, arriba = lo+4<=13;
+      if(abajo && arriba) return "escalera";
+    }
+  }
+  return "";
+}
+var FUERZA_TXT = ["nada","algo (pareja baja o proyecto)","pareja alta","fuerte (dobles parejas o más)"];
+
+/* ------------------------------------------------- estilos de los bots */
+/* Antes del flop (mesa de 6 como referencia):
+     pfr  : % de manos con las que sube si nadie ha subido
+     vpip : % de manos que juega
+     limp : 1 si entra pagando la ciega con las que no sube
+     tres : % con el que resube una subida
+     pagaF: qué parte de su vpip usa para pagar una subida
+   Después del flop, post[f] según la fuerza f (0..3):
+     ap: probabilidad de apostar si nadie ha apostado
+     pa: probabilidad de pagar una apuesta (si no la sube)
+     su: probabilidad de subir una apuesta
+   tam: tamaño de su apuesta, en fracción del bote.
+   Estas MISMAS tablas sirven para estimar el rango de cada bot en el
+   análisis, así que contra ellos la estimación es fiel por construcción. */
+var ESTILOS = {
+  roca:     {nom:"Roca",      desc:"juega poco y casi nunca se tira faroles", vpip:.14, pfr:.10, tres:.03, pagaF:.70, limp:0,
+             tam:.55, post:[{ap:.04,pa:.05,su:.00},{ap:.20,pa:.35,su:.00},{ap:.55,pa:.80,su:.05},{ap:.85,pa:1,su:.45}]},
+  solido:   {nom:"Sólido",    desc:"juega pocas manos pero las juega fuerte", vpip:.22, pfr:.18, tres:.06, pagaF:.65, limp:0,
+             tam:.66, post:[{ap:.22,pa:.10,su:.04},{ap:.40,pa:.55,su:.05},{ap:.75,pa:.92,su:.12},{ap:.90,pa:1,su:.55}]},
+  agresivo: {nom:"Agresivo",  desc:"juega muchas manos y apuesta mucho", vpip:.34, pfr:.28, tres:.11, pagaF:.60, limp:0,
+             tam:.75, post:[{ap:.45,pa:.18,su:.15},{ap:.65,pa:.60,su:.20},{ap:.85,pa:.95,su:.25},{ap:.95,pa:1,su:.65}]},
+  pagatodo: {nom:"Paga todo", desc:"entra en casi todo y paga demasiado; casi nunca sube", vpip:.55, pfr:.06, tres:.02, pagaF:1, limp:1,
+             tam:.50, post:[{ap:.08,pa:.45,su:.00},{ap:.25,pa:.92,su:.01},{ap:.45,pa:1,su:.04},{ap:.65,pa:1,su:.20}]},
+  maniaco:  {nom:"Maníaco",   desc:"sube y apuesta casi siempre, con cualquier cosa", vpip:.62, pfr:.45, tres:.22, pagaF:.80, limp:0,
+             tam:.90, post:[{ap:.60,pa:.35,su:.30},{ap:.75,pa:.70,su:.35},{ap:.90,pa:.97,su:.40},{ap:.97,pa:1,su:.70}]}
+};
+/* Término medio, para cuando no se conoce el estilo (lo que ve la cámara) */
+ESTILOS.medio = {nom:"Desconocido", desc:"estilo desconocido: término medio", vpip:.30, pfr:.18, tres:.07, pagaF:.70, limp:0,
+             tam:.66, post:[{ap:.28,pa:.25,su:.08},{ap:.45,pa:.65,su:.08},{ap:.70,pa:.95,su:.15},{ap:.88,pa:1,su:.50}]};
+
+/* Factor de posición: cuanta menos gente queda por hablar detrás, más
+   manos se juegan. 'detras' = jugadores que aún hablan después antes del
+   flop. Mesa de 6 = referencia (UTG tiene 5 detrás).                     */
+function factorPos(detras, n){
+  if(n===2) return 3.0;                            /* mano a mano: se juega casi todo */
+  /* detras: 0 = BB (defiende), 1 = SB, 2 = botón, 3 = CO, 4 = HJ, 5 = UTG, 6+ */
+  var t = [1.6, 2.0, 2.2, 1.4, 1.05, 0.8, 0.7, 0.65, 0.6];
+  return t[Math.min(detras, t.length-1)];
+}
+
+/* Umbrales (en percentil, 0 = AA) con los que juega un estilo antes del
+   flop. nSub = subidas que ya ha habido en la calle antes de que hable.  */
+function umbrales(est, detras, n){
+  var E = ESTILOS[est] || ESTILOS.medio, f = factorPos(detras, n);
+  var abre = Math.min(.92, E.pfr*f);
+  var juega = Math.min(.98, Math.max(abre, E.vpip*f));
+  var tres = Math.min(.40, E.tres*(n===2?1.8:1)*Math.max(1, f*0.8));
+  var paga = Math.max(tres, Math.min(.95, juega*E.pagaF));
+  return {abre:abre, limp: E.limp ? juega : abre, tres:tres, paga:paga,
+          cuatro: tres*0.4, paga3: Math.max(tres*0.4, tres*1.25)};
+}
+
+/* Rango de un jugador por sus acciones ANTES del flop. Cada acción lleva
+   {tipo, est, detras, n}. Tipos: "sube", "limp", "pasaBB", "resube",
+   "paga", "cuatro", "paga3". Se multiplican las franjas de todas.
+   Devuelve {w, txt, pct} (pct = % de manos que quedan).                  */
+function rangoPreflop(acciones){
+  var w = new Float64Array(1326).fill(1), txt=[];
+  var pct=function(x){ return (x<0.1? (Math.round(x*1000)/10).toString().replace(".",",") : Math.round(x*100))+" %"; };
+  (acciones||[]).forEach(function(a){
+    var U = umbrales(a.est, a.detras, a.n), f=null, t="";
+    switch(a.tipo){
+      case "sube":   f=rangoTop(U.abre);  t="ha subido primero → su "+pct(U.abre)+" mejor"; break;
+      case "limp":   f=rangoFranja(U.abre, U.limp); t="ha entrado pagando la ciega → manos entre su "+pct(U.abre)+" y su "+pct(U.limp); break;
+      case "pasaBB": f=rangoFranja(U.abre, 1); t="ha pasado en la ciega grande → no tiene sus "+pct(U.abre)+" mejores"; break;
+      case "resube": f=rangoTop(U.tres);  t="ha resubido → su "+pct(U.tres)+" mejor"; break;
+      case "paga":   f=rangoFranja(U.tres, U.paga); t="ha pagado una subida → entre su "+pct(U.tres)+" y su "+pct(U.paga); break;
+      case "cuatro": f=rangoTop(U.cuatro); t="ha vuelto a subir → su "+pct(U.cuatro)+" mejor"; break;
+      case "paga3":  f=rangoFranja(U.cuatro, U.paga3); t="ha pagado una resubida → entre su "+pct(U.cuatro)+" y su "+pct(U.paga3); break;
+    }
+    if(f){ for(var k=0;k<1326;k++) w[k]*=f[k]; txt.push(t); }
+  });
+  var s=0; for(var k=0;k<1326;k++) s+=w[k];
+  if(s<=0.5){ w.fill(1); s=1326; txt.push("(lo que ha hecho no encaja con su estilo: se usa cualquier mano)"); }
+  return {w:w, txt:txt.length? txt.join("; ") : "no ha mostrado nada antes del flop (ciega) → cualquier mano", pct:s/1326};
+}
+
+/* Probabilidad de que un estilo haga 'acc' con fuerza f. ratio = apuesta
+   que paga / bote antes de pagarla. La usan los bots para decidir y el
+   análisis para estimar: es la misma fórmula.                            */
+function probPost(est, f, acc, ratio){
+  var t = (ESTILOS[est] || ESTILOS.medio).post[f];
+  var adj = ratio>0.75 ? (f<=1 ? 0.6 : 0.9) : 1;
+  if(acc==="apuesta") return t.ap;
+  if(acc==="pasa")    return 1-t.ap;
+  if(acc==="sube")    return t.su;
+  if(acc==="paga")    return (1-t.su)*Math.min(1, t.pa*adj);
+  if(acc==="pagaFin") return Math.min(1, t.pa*adj);   /* pagó sin poder subir (all-in delante) */
+  return 1;
+}
+
+/* ------------------------------------------------------------ equidad */
+/* Monte Carlo. heroe: [c,c]; mesa: 0-5 cartas; rivales: lista de
+   {w: pesos 1326, filtro: función(h) -> probabilidad 0..1 de que encaje
+   con lo que ha hecho después del flop (o null)}. Devuelve
+   {eq, gana, empata, n, err} con eq en 0..1 y err = error típico.        */
+function equidad(heroe, mesa, rivales, iter){
+  iter = iter || 3000;
+  var muerta = new Uint8Array(52), i, j;
+  heroe.forEach(function(c){ muerta[c]=1; }); mesa.forEach(function(c){ muerta[c]=1; });
+  /* acumulados de pesos por rival (sin combos que chocan con lo conocido) */
+  var acums = rivales.map(function(rv){
+    var a=new Float64Array(1326), s=0;
+    for(var k=0;k<1326;k++){ var cb=COMBOS[k]; if(!muerta[cb[0]] && !muerta[cb[1]]) s+=rv.w[k]; a[k]=s; }
+    if(s<=0){ s=0; for(k=0;k<1326;k++){ var cc=COMBOS[k]; if(!muerta[cc[0]]&&!muerta[cc[1]]) s+=1; a[k]=s; } }
+    return a;
+  });
+  var mazo=[]; for(i=0;i<52;i++) if(!muerta[i]) mazo.push(i);
+  var suma=0, ganadas=0, empates=0, sumaCuad=0, validas=0;
+  var usada=new Uint8Array(52), mano=new Int32Array(7), manosR=[], b=new Int32Array(5);
+  for(var it=0; it<iter; it++){
+    for(i=0;i<52;i++) usada[i]=muerta[i];
+    var ok=true;
+    manosR.length=0;
+    for(j=0;j<rivales.length;j++){
+      var a=acums[j], tot=a[1325], h=null;
+      for(var intento=0; intento<60; intento++){
+        var x=azar()*tot, lo=0, hi=1325;
+        while(lo<hi){ var md=(lo+hi)>>1; if(a[md]>x) hi=md; else lo=md+1; }
+        var cb=COMBOS[lo];
+        if(usada[cb[0]]||usada[cb[1]]) continue;
+        h=cb; break;
+      }
+      if(!h){ ok=false; break; }
+      usada[h[0]]=usada[h[1]]=1; manosR.push(h);
+    }
+    if(!ok) continue;
+    /* completar la mesa */
+    for(i=0;i<mesa.length;i++) b[i]=mesa[i];
+    for(i=mesa.length;i<5;i++){
+      var c; do { c=mazo[entero(mazo.length)]; } while(usada[c]);
+      usada[c]=1; b[i]=c;
+    }
+    /* filtros por la acción después del flop: se aceptan o rechazan los
+       rivales según la probabilidad de que hubieran jugado así */
+    var peso=1;
+    for(j=0;j<rivales.length;j++) if(rivales[j].filtro) peso*=rivales[j].filtro(manosR[j]);
+    if(peso<=0) continue;
+    for(i=0;i<5;i++) mano[i]=b[i];
+    mano[5]=heroe[0]; mano[6]=heroe[1];
+    var vh=evalua(mano,7), mejor=vh, nEmp=1, pierde=false;
+    for(j=0;j<manosR.length;j++){
+      mano[5]=manosR[j][0]; mano[6]=manosR[j][1];
+      var vr=evalua(mano,7);
+      if(vr>vh){ pierde=true; break; }
+      if(vr===vh) nEmp++;
+    }
+    var parte = pierde ? 0 : 1/nEmp;
+    suma+=peso*parte; sumaCuad+=peso*parte*parte; validas+=peso;
+    if(!pierde && nEmp===1) ganadas+=peso; else if(!pierde) empates+=peso;
+  }
+  if(validas<=0) return {eq:NaN, gana:NaN, empata:NaN, n:0, err:NaN};
+  var eq=suma/validas, varz=Math.max(0, sumaCuad/validas - eq*eq);
+  /* tamaño efectivo de la muestra con pesos (Kish) aproximado por 'validas' */
+  return {eq:eq, gana:ganadas/validas, empata:empates/validas, n:Math.round(validas), err:Math.sqrt(varz/Math.max(1,validas))};
+}
+
+/* Filtro de rango después del flop. acciones: [{mesa:[cartas visibles en
+   ese momento], acc:"apuesta"|"pasa"|"sube"|"paga", ratio}]. Devuelve una
+   función h -> probabilidad de que esa mano hubiera jugado así.          */
+function filtroPost(est, acciones){
+  if(!acciones || !acciones.length) return null;
+  return function(h){
+    var p=1;
+    for(var i=0;i<acciones.length && p>0;i++){
+      var a=acciones[i];
+      p*=probPost(est, fuerza(h, a.mesa), a.acc, a.ratio||0);
+    }
+    return p;
+  };
+}
+
+/* =============================================================== juego */
+/* G: la partida. Asientos en el sentido de las agujas del reloj; el 0 eres
+   tú. G.mano: la mano en curso.                                          */
+function nuevaPartida(conf){
+  var jug=[{id:0, nom:conf.nombre||"Tú", est:null, stack:conf.fichas, compras:1}];
+  conf.bots.forEach(function(b,i){ jug.push({id:i+1, nom:b.nom, est:b.est, stack:conf.fichas, compras:1}); });
+  return {v:1, sb:conf.sb, bb:conf.bb, fichas:conf.fichas, jug:jug, boton:entero(jug.length),
+          nMano:0, mano:null, res:{manos:0, neto:0, inicio:Date.now()}};
+}
+function sig(n, i, cond){ for(var k=1;k<=n;k++){ var j=(i+k)%n; if(cond(j)) return j; } return -1; }
+function bote(m){ var s=0; for(var i=0;i<m.puesto.length;i++) s+=m.puesto[i]; return s; }
+function pon(G, i, x){
+  var m=G.mano, j=G.jug[i]; x=Math.min(x, j.stack);
+  j.stack-=x; m.ap[i]+=x; m.puesto[i]+=x;
+  if(j.stack===0) m.allin[i]=true;
+  return x;
+}
+function activosNoAllin(m){ var c=0; for(var i=0;i<m.fuera.length;i++) if(!m.fuera[i] && !m.allin[i]) c++; return c; }
+function vivos(m){ var r=[]; for(var i=0;i<m.fuera.length;i++) if(!m.fuera[i]) r.push(i); return r; }
+function debeActuar(m, i){
+  if(m.fuera[i] || m.allin[i]) return false;
+  if(m.actuo[i] && m.ap[i]>=m.apMax) return false;
+  if(m.ap[i]>=m.apMax){                     /* igualado y sin rivales que puedan responder */
+    var otros=0; for(var j=0;j<m.fuera.length;j++) if(j!==i && !m.fuera[j] && !m.allin[j]) otros++;
+    if(otros===0) return false;
+  }
+  return true;
+}
+/* Orden de habla antes del flop: del de la izquierda de la ciega grande a la ciega grande */
+function ordenPre(G){
+  var m=G.mano, n=G.jug.length, o=[], i=m.bbI;
+  for(var k=0;k<n;k++){ i=(i+1)%n; if(m.en[i]) o.push(i); }
+  return o;
+}
+/* Jugadores que aún hablan detrás de i antes del flop (sin contar retirados) */
+function detras(G, i){
+  var m=G.mano, o=ordenPre(G), p=o.indexOf(i), c=0;
+  for(var k=p+1;k<o.length;k++) if(!m.fuera[o[k]]) c++;
+  return c;
+}
+function barajar(){
+  var a=[]; for(var i=0;i<52;i++) a.push(i);
+  for(i=51;i>0;i--){ var j=entero(i+1), t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function empiezaMano(G){
+  var n=G.jug.length, recompras=[];
+  G.jug.forEach(function(j){ if(j.est && j.stack<=0){ j.stack=G.fichas; j.compras++; recompras.push(j.nom); } });
+  if(G.jug[0].stack<=0) return {error:"sinFichas"};
+  var en=G.jug.map(function(j){ return j.stack>0; });
+  var nj=en.filter(Boolean).length;
+  if(nj<2) return {error:"pocos"};
+  var sentado=function(i){ return en[i]; };
+  G.boton = sig(n, G.boton, sentado);
+  var sbI = nj===2 ? G.boton : sig(n, G.boton, sentado), bbI = sig(n, sbI, sentado);
+  var cero=function(v){ var a=[]; for(var i=0;i<n;i++) a.push(v); return a; };
+  var m = G.mano = {n:++G.nMano, boton:G.boton, sbI:sbI, bbI:bbI, nJug:nj, en:en,
+    fuera:en.map(function(e){ return !e; }), allin:cero(false), ap:cero(0), puesto:cero(0),
+    actuo:cero(false), cerro:cero(false), hole:cero(null), mesa:[], calle:0, apMax:0, subMin:G.bb,
+    nSub:0, turno:-1, log:[], pre:cero(null).map(function(){ return []; }), post:cero(null).map(function(){ return []; }),
+    fin:null, recompras:recompras, inicio:G.jug.map(function(j){ return j.stack; })};
+  m.mazo = barajar();
+  var i=G.boton;
+  for(var r=0;r<2;r++) for(var k=0;k<n;k++){ i=(i+1)%n; if(!en[i]) continue; if(!m.hole[i]) m.hole[i]=[]; m.hole[i].push(m.mazo.pop()); }
+  var a=pon(G, sbI, G.sb), b=pon(G, bbI, G.bb);
+  m.log.push({i:sbI, calle:0, tipo:"ciega", cant:a}); m.log.push({i:bbI, calle:0, tipo:"ciega", cant:b});
+  m.apMax = Math.max(m.ap[sbI], m.ap[bbI]);
+  m.turno = sig(n, bbI, function(j){ return debeActuar(m, j); });
+  if(m.turno<0) cierraCalle(G);
+  return {ok:true};
+}
+function opciones(G){
+  var m=G.mano, i=m.turno; if(!m || i<0 || m.fin) return null;
+  var j=G.jug[i], falta=m.apMax-m.ap[i], otros=0;
+  for(var k=0;k<m.fuera.length;k++) if(k!==i && !m.fuera[k] && !m.allin[k]) otros++;
+  var maxT=m.ap[i]+j.stack;
+  return {i:i, falta:Math.min(falta, j.stack), pasar: falta<=0,
+          subir: j.stack>falta && !m.cerro[i] && otros>0,
+          minT: Math.min(m.apMax + m.subMin, maxT), maxT:maxT, bote:bote(m), ap:m.ap[i], apMax:m.apMax};
+}
+function actua(G, tipo, total){
+  var m=G.mano, i=m.turno, o=opciones(G);
+  if(!o) throw new Error("no hay turno");
+  if(tipo==="pasa" && !o.pasar) tipo = "paga";
+  if(tipo==="paga" && o.falta<=0) tipo = "pasa";
+  if(tipo==="sube" && !o.subir) tipo = o.pasar ? "pasa" : "paga";
+  var nsAntes=m.nSub, apMaxAntes=m.apMax, boteAntes=bote(m), dt=m.calle===0 ? detras(G,i) : 0;
+  var est=G.jug[i].est || "medio", cant=0;
+  if(tipo==="retira"){ m.fuera[i]=true; }
+  else if(tipo==="pasa"){ }
+  else if(tipo==="paga"){ cant=pon(G, i, o.falta); }
+  else if(tipo==="sube"){
+    total=Math.round(total);
+    total=Math.max(o.minT, Math.min(total, o.maxT));
+    cant=pon(G, i, total-m.ap[i]);
+    var r=m.ap[i]-m.apMax;
+    if(r>=m.subMin){
+      m.subMin=r;
+      for(var k=0;k<m.fuera.length;k++) if(k!==i){ m.cerro[k]=false; m.actuo[k]=false; }
+    }
+    if(m.ap[i]>m.apMax){ m.apMax=m.ap[i]; m.nSub++; }
+  } else throw new Error("acción desconocida: "+tipo);
+  m.actuo[i]=true; m.cerro[i]=true;
+  /* lo que ha hecho, para estimar su rango */
+  if(m.calle===0){
+    var t=null;
+    if(tipo==="sube") t = nsAntes===0 ? "sube" : nsAntes===1 ? "resube" : "cuatro";
+    else if(tipo==="paga") t = nsAntes===0 ? "limp" : nsAntes===1 ? "paga" : "paga3";
+    else if(tipo==="pasa" && i===m.bbI && nsAntes===0) t="pasaBB";
+    if(t) m.pre[i].push({tipo:t, est:est, detras:dt, n:m.nJug});
+  } else if(tipo!=="retira"){
+    var acc = apMaxAntes===0 ? (tipo==="sube" ? "apuesta" : "pasa")
+            : (tipo==="sube" ? "sube" : (o.subir ? "paga" : "pagaFin"));
+    m.post[i].push({mesa:m.mesa.slice(), acc:acc, ratio: apMaxAntes>0 ? o.falta/Math.max(1,boteAntes) : 0, calle:m.calle});
+  }
+  m.log.push({i:i, calle:m.calle, tipo:tipo, cant:cant, total:m.ap[i], allin:m.allin[i]});
+  avanza(G, i);
+}
+function avanza(G, desde){
+  var m=G.mano, n=G.jug.length;
+  if(vivos(m).length===1){ termina(G); return; }
+  var s = sig(n, desde, function(j){ return debeActuar(m, j); });
+  if(s>=0){ m.turno=s; return; }
+  cierraCalle(G);
+}
+function cierraCalle(G){
+  var m=G.mano, n=G.jug.length;
+  for(;;){
+    for(var i=0;i<n;i++){ m.ap[i]=0; m.actuo[i]=false; m.cerro[i]=false; }
+    m.apMax=0; m.subMin=G.bb; m.nSub=0;
+    if(m.calle>=3){ termina(G); return; }
+    m.calle++;
+    var nc = m.calle===1 ? 3 : 1;
+    for(var k=0;k<nc;k++) m.mesa.push(m.mazo.pop());
+    m.log.push({calle:m.calle, tipo:"reparto", cartas:m.mesa.slice(-nc)});
+    if(activosNoAllin(m)>=2){
+      m.turno = sig(n, m.boton, function(j){ return debeActuar(m, j); });
+      if(m.turno>=0) return;
+    }
+    /* nadie más puede apostar: se reparten las calles que faltan */
+  }
+}
+/* Botes por capas (igual que en "Partida con amigos") */
+function botes(puesto, vivo){
+  var ids=[], i;
+  for(i=0;i<puesto.length;i++) if(puesto[i]>0) ids.push(i);
+  var niv=[]; ids.forEach(function(k){ if(niv.indexOf(puesto[k])<0) niv.push(puesto[k]); });
+  niv.sort(function(a,b){ return a-b; });
+  var out=[], prev=0;
+  niv.forEach(function(nv){
+    var aportan=ids.filter(function(k){ return puesto[k]>=nv; });
+    var importe=(nv-prev)*aportan.length;
+    var opta=aportan.filter(function(k){ return vivo[k]; });
+    var tipo= aportan.length===1 ? "devolucion" : "bote";
+    var u=out[out.length-1];
+    var mismo = u && u.tipo===tipo && (tipo==="bote" ? u.opta.join()===opta.join() : u.aportan[0]===aportan[0]);
+    if(mismo) u.importe+=importe; else out.push({tipo:tipo, importe:importe, opta:opta, aportan:aportan});
+    prev=nv;
+  });
+  /* una capa sin nadie vivo que opte (todos los que pusieron se retiraron) se suma al bote anterior */
+  for(i=out.length-1;i>0;i--) if(out[i].tipo==="bote" && !out[i].opta.length){ out[i-1].importe+=out[i].importe; out.splice(i,1); }
+  return out;
+}
+function termina(G){
+  var m=G.mano, n=G.jug.length, i;
+  m.turno=-1; m.calle=Math.max(m.calle, 0);
+  var vivo=m.fuera.map(function(f){ return !f; }), v=vivos(m);
+  var val=[], cat=[];
+  var muestra = v.length>1;
+  if(muestra) while(m.mesa.length<5) m.mesa.push(m.mazo.pop());
+  for(i=0;i<n;i++){
+    val.push(-1); cat.push("");
+    if(vivo[i] && m.hole[i] && muestra){ var cs=m.mesa.concat(m.hole[i]); val[i]=evalua(cs); cat[i]=CAT_TXT[val[i]>>20]; }
+  }
+  var bs=botes(m.puesto, vivo), ganado=[], orden=[];
+  for(i=0;i<n;i++) ganado.push(0);
+  for(i=1;i<=n;i++) orden.push((m.boton+i)%n);
+  var detalle=[];
+  bs.forEach(function(b){
+    if(b.tipo==="devolucion"){ ganado[b.aportan[0]]+=b.importe; detalle.push({tipo:"devolucion", importe:b.importe, ganan:[b.aportan[0]]}); return; }
+    var opta=b.opta, ganan;
+    if(opta.length===1) ganan=opta.slice();
+    else { var mx=-1; opta.forEach(function(k){ mx=Math.max(mx, val[k]); }); ganan=opta.filter(function(k){ return val[k]===mx; }); }
+    var parte=Math.floor(b.importe/ganan.length), resto=b.importe-parte*ganan.length;
+    ganan.forEach(function(k){ ganado[k]+=parte; });
+    orden.forEach(function(k){ if(resto>0 && ganan.indexOf(k)>=0){ ganado[k]++; resto--; } });
+    detalle.push({tipo:"bote", importe:b.importe, ganan:ganan, opta:opta});
+  });
+  var neto=[];
+  for(i=0;i<n;i++){ G.jug[i].stack+=ganado[i]; neto.push(ganado[i]-m.puesto[i]); }
+  m.calle=4;
+  m.fin={botes:detalle, ganado:ganado, neto:neto, muestra:muestra, val:val, cat:cat};
+  G.res.manos++; G.res.neto+=neto[0];
+}
+/* --------------------------------------------------------------- bots */
+function decideBot(G){
+  var m=G.mano, i=m.turno, o=opciones(G), j=G.jug[i], E=ESTILOS[j.est]||ESTILOS.medio, h=m.hole[i];
+  var bb=G.bb, todo=function(){ return {tipo:"sube", total:o.maxT}; };
+  var subeA=function(t){
+    t=Math.round(t);
+    if(t>=o.maxT*0.6 || t>=o.maxT) return todo();
+    return {tipo:"sube", total:Math.max(o.minT, t)};
+  };
+  var nada = o.pasar ? {tipo:"pasa"} : {tipo:"retira"};
+  if(m.calle===0){
+    var p=percentil(h[0],h[1]), U=umbrales(j.est, detras(G,i), m.nJug), ns=m.nSub;
+    var limpers=0; m.pre.forEach(function(a){ if(a.length && a[a.length-1].tipo==="limp") limpers++; });
+    if(ns===0){
+      if(p<U.abre && o.subir) return subeA(i===m.bbI ? bb*4+bb*limpers : bb*2.5+bb*limpers);
+      if(o.pasar) return {tipo:"pasa"};
+      if(p<U.limp) return {tipo:"paga"};
+      return nada;
+    }
+    if(ns===1){
+      if(p<U.tres && o.subir) return subeA(m.apMax*3);
+      if(p<U.paga) return o.pasar ? {tipo:"pasa"} : {tipo:"paga"};
+      return nada;
+    }
+    if(p<U.cuatro && o.subir) return subeA(m.apMax*2.3);
+    if(p<U.paga3) return o.pasar ? {tipo:"pasa"} : {tipo:"paga"};
+    return nada;
+  }
+  var f=fuerza(h, m.mesa), pot=o.bote;
+  if(o.pasar){
+    if(o.subir && azar()<probPost(j.est, f, "apuesta", 0)) return subeA(Math.max(bb, E.tam*pot));
+    return {tipo:"pasa"};
+  }
+  var ratio=o.falta/Math.max(1,pot);
+  if(o.subir && azar()<probPost(j.est, f, "sube", ratio)) return subeA(Math.max(o.minT, m.apMax*2.8));
+  var t=E.post[f], adj = ratio>0.75 ? (f<=1 ? 0.6 : 0.9) : 1;
+  if(azar()<Math.min(1, t.pa*adj)) return {tipo:"paga"};
+  return {tipo:"retira"};
+}
+
+/* ============================================================ análisis */
+/* Lo que el análisis supone de un rival k: rango por sus acciones antes
+   del flop + filtro por lo que ha hecho después. */
+function rangoDe(G, k){
+  var m=G.mano, est=G.jug[k].est || "medio", rp=rangoPreflop(m.pre[k]);
+  var acc=m.post[k], txtPost=[];
+  var nomAcc={apuesta:"apostó", pasa:"pasó", sube:"subió", paga:"pagó", pagaFin:"pagó"};
+  var calles=["","flop","turn","river"];
+  acc.forEach(function(a){ txtPost.push(nomAcc[a.acc]+" en el "+calles[a.calle]); });
+  return {w:rp.w, filtro:filtroPost(est, acc), est:est, pct:rp.pct,
+          txt: rp.txt + (txtPost.length ? "; después del flop "+txtPost.join(", ")+" → se descartan las manos con las que un "+(ESTILOS[est]||ESTILOS.medio).nom.toLowerCase()+" no lo habría hecho (en proporción)" : "")};
+}
+function descMano(h, mesa){
+  if(mesa.length<3) {
+    var k=claseDe(h[0],h[1]);
+    return k + " · tu "+String(Math.max(1,Math.round(PCT169[k]*100)))+" % mejor de las manos iniciales";
+  }
+  var v=evalua(mesa.concat(h)), f=fuerza(h, mesa), pr=mesa.length<5 ? proyecto(h, mesa) : "";
+  var t=CAT_TXT[v>>20];
+  if((v>>20)===1 || (v>>20)===2) t += " ("+["","pareja","dobles parejas"][v>>20]+" "+(f>=2?"buena":"floja")+")";
+  if(pr) t += " + proyecto de "+pr;
+  return t;
+}
+/* Recomendación para el asiento 0 (tú) cuando le toca. Todo es una
+   heurística explicada: equidad contra el rango estimado y precio del
+   bote. No es una solución de teoría de juegos (GTO).                    */
+function analiza(G, iter){
+  var m=G.mano, o=opciones(G);
+  if(!o || o.i!==0) return null;
+  var yo=m.hole[0], riv=vivos(m).filter(function(k){ return k!==0; });
+  var R=riv.map(function(k){ var r=rangoDe(G,k); r.k=k; r.nom=G.jug[k].nom; return r; });
+  var E=equidad(yo, m.mesa, R, iter||4000);
+  var pot=o.bote, falta=o.falta, nec= falta>0 ? falta/(pot+falta) : 0;
+  var efectivo=0; riv.forEach(function(k){ efectivo=Math.max(efectivo, G.jug[k].stack + m.ap[k]); });
+  efectivo=Math.min(efectivo, G.jug[0].stack + m.ap[0]);
+  var spr = pot>0 ? efectivo/pot : 0;
+  var eq=E.eq, err=E.err, bb=G.bb, por=[], rec;
+  var pctTxt=function(x){ return (Math.round(x*1000)/10).toString().replace(".",",")+" %"; };
+  var subeA=function(t){ t=Math.round(t); if(t>=o.maxT*0.6) t=o.maxT; return Math.max(o.minT, Math.min(o.maxT, t)); };
+  var hayEstacion = riv.some(function(k){ return G.jug[k].est==="pagatodo"; });
+  if(m.calle===0){
+    var pc=percentil(yo[0],yo[1]), dt=detras(G,0), U=umbrales("solido", dt, m.nJug);
+    var limpers=0; m.pre.forEach(function(a){ if(a.length && a[a.length-1].tipo==="limp") limpers++; });
+    if(m.nSub===0){
+      por.push("Nadie ha subido. Tu mano está en tu "+Math.max(1,Math.round(pc*100))+" % mejor; desde aquí ("+dt+" por hablar detrás) un jugador sólido sube su "+pctTxt(U.abre)+" mejor.");
+      if(pc<U.abre && o.subir){
+        var t0 = (m.bbI===0 ? 4*bb : 2.5*bb) + limpers*bb;
+        rec={tipo:"sube", total:subeA(t0), txt:"Subir a "+subeA(t0)};
+        por.push(limpers ? "Hay "+limpers+" que solo han pagado la ciega: se sube un poco más (una ciega grande por cada uno)." : "Tamaño habitual: 2,5 ciegas grandes"+(m.bbI===0?" (4 desde la ciega grande)":"")+".");
+      } else if(o.pasar){ rec={tipo:"pasa", txt:"Pasar"}; por.push("No hace falta poner nada: ves el flop gratis."); }
+      else { rec={tipo:"retira", txt:"Retirarte"}; por.push("Está fuera de ese rango: entrar solo pagando suele perder dinero a la larga."); }
+    } else {
+      por.push("Contra lo que estimo que llevan, tu equidad es "+pctTxt(eq)+". Para pagar "+falta+" con "+pot+" en el bote necesitas al menos "+pctTxt(nec)+".");
+      if(eq>=0.55 && o.subir){
+        var t1 = m.nSub===1 ? m.apMax*3 : o.maxT;
+        rec={tipo:"sube", total:subeA(t1), txt: (subeA(t1)===o.maxT ? "All-in ("+o.maxT+")" : "Resubir a "+subeA(t1))};
+        por.push("Vas por delante de su rango: subir para que paguen manos peores.");
+      } else if(eq>=nec+0.04){
+        rec={tipo:o.pasar?"pasa":"paga", txt:o.pasar?"Pasar":"Pagar "+falta};
+        por.push("Tienes más de lo que pide el bote (dejo 4 puntos de margen porque antes del flop aún queda mucho por jugar).");
+      } else if(o.pasar){ rec={tipo:"pasa", txt:"Pasar"}; }
+      else { rec={tipo:"retira", txt:"Retirarte"}; por.push("No te llega para el precio que te piden."); }
+    }
+  } else {
+    var mia=fuerza(yo, m.mesa), pr = m.mesa.length<5 ? proyecto(yo, m.mesa) : "";
+    if(falta===0){
+      por.push("Nadie ha apostado. Tu equidad contra lo que estimo que llevan: "+pctTxt(eq)+".");
+      if(eq>=0.60 && o.subir){
+        var tv=subeA(pot*0.66);
+        rec={tipo:"sube", total:tv, txt:(tv===o.maxT?"All-in ("+tv+")":"Apostar "+tv)};
+        por.push("Vas por delante: apuesta de valor de unos dos tercios del bote.");
+      } else if(eq>=0.5 && riv.length===1 && o.subir){
+        var tb=subeA(pot*0.5);
+        rec={tipo:"sube", total:tb, txt:"Apostar "+tb};
+        por.push("Ligeramente por delante contra uno solo: apuesta media para cobrar a manos peores y no regalar cartas.");
+      } else if(pr && eq>=0.30 && riv.length<=2 && !hayEstacion && m.calle<3 && o.subir){
+        var ts=subeA(pot*0.5);
+        rec={tipo:"sube", total:ts, txt:"Apostar "+ts+" (semifarol)"};
+        por.push("Tienes proyecto de "+pr+": si se retiran ganas ya, y si pagan aún puedes ligar.");
+      } else {
+        rec={tipo:"pasa", txt:"Pasar"};
+        if(pr && hayEstacion) por.push("Con proyecto, pero hay un «Paga todo»: los faroles contra él no funcionan.");
+        else por.push("No tienes suficiente para apostar por valor.");
+      }
+    } else {
+      por.push("Te apuestan "+falta+" con "+pot+" en el bote: necesitas ganar al menos "+pctTxt(nec)+" de las veces. Tu equidad estimada: "+pctTxt(eq)+".");
+      if(eq>=0.70 && o.subir){
+        var tr=subeA(m.apMax*3);
+        rec={tipo:"sube", total:tr, txt:(tr===o.maxT?"All-in ("+tr+")":"Subir a "+tr)};
+        por.push("Muy por delante de su rango: subir por valor.");
+      } else if(eq>=nec){
+        rec={tipo:"paga", txt:"Pagar "+falta};
+        por.push("Tu equidad supera lo que pide el bote: pagar gana dinero a la larga.");
+      } else if(pr && eq>=nec-0.05 && spr>2 && m.calle<3){
+        rec={tipo:"paga", txt:"Pagar "+falta+" (justo)"};
+        por.push("Te faltan unos puntos, pero con proyecto de "+pr+" y fichas detrás, si ligas puedes cobrar más (cuotas implícitas).");
+      } else {
+        rec={tipo:"retira", txt:"Retirarte"};
+        por.push("No te llega: pagar aquí pierde dinero a la larga.");
+      }
+    }
+  }
+  /* "ajustada" solo cuando la decisión sale de comparar equidad y precio */
+  var porPrecio = falta>0 && !(m.calle===0 && m.nSub===0);
+  var ajustada = porPrecio && Math.abs(eq-nec) < Math.max(0.03, 2*err);
+  return {eq:eq, err:err, n:E.n, gana:E.gana, empata:E.empata, nec:nec, pot:pot, falta:falta, spr:spr,
+          mano:descMano(yo, m.mesa), rivales:R.map(function(r){ return {k:r.k, nom:r.nom, est:r.est, txt:r.txt, pct:r.pct}; }),
+          rec:rec, porque:por, ajustada:ajustada, calle:m.calle};
+}
+
+return {
+  RANGOS:RANGOS, RANGO_TXT:RANGO_TXT, PALO_TXT:PALO_TXT, CAT_TXT:CAT_TXT, FUERZA_TXT:FUERZA_TXT,
+  ESTILOS:ESTILOS, ORDEN169:ORDEN169, EQ169:EQ169, PCT169:PCT169, COMBOS:COMBOS,
+  semilla:semilla, azar:azar, entero:entero, nombreCarta:nombreCarta, cartaDeTexto:cartaDeTexto,
+  evalua:evalua, categoria:categoria, claseDe:claseDe, percentil:percentil,
+  rangoTop:rangoTop, rangoFranja:rangoFranja, rangoPreflop:rangoPreflop, factorPos:factorPos, umbrales:umbrales, probPost:probPost,
+  fuerza:fuerza, proyecto:proyecto, equidad:equidad, filtroPost:filtroPost,
+  nuevaPartida:nuevaPartida, empiezaMano:empiezaMano, opciones:opciones, actua:actua, decideBot:decideBot,
+  botes:botes, bote:bote, detras:detras, vivos:vivos, analiza:analiza, rangoDe:rangoDe, descMano:descMano
+};
+})();
+
+
+/* ============================================================================
+   Mesa de práctica · dibujo de la mesa (canvas)
+
+   Todo se dibuja en un sistema de 1000 × 700 unidades. El reconocimiento por
+   pantalla usa exactamente estas mismas funciones y medidas para fabricar sus
+   plantillas, así que "sabe" cómo es esta mesa, y solo esta.
+   ========================================================================= */
+var DIB = (function(){
+"use strict";
+var W=1000, H=700;
+var FUENTE = "Arial, Helvetica, sans-serif";
+var COL = {
+  fondo:"#16121e", tapete1:"#3b2a4d", tapete2:"#241a31", borde:"#120e19",
+  caja:"#2b2239", cajaBorde:"#4b3d63", turno:"#ffd84a", gana:"#45d38a",
+  texto:"#f4ecf8", tenue:"#a89ab6", apuesta:"#ffd84a", bote:"#ffffff",
+  marca:"#00e5ff", marcaDentro:"#0a0a14",
+  cara:"#f7f3ea", caraBorde:"#cfc6b8",
+  dorso:"#6b2a5e", dorsoRaya:"#8f3a7d", dorsoBorde:"#c35aa8",
+  palo:["#1d1d24","#d3243b","#2d6cdf","#1f9e4a"]      /* ♠ negro, ♥ rojo, ♦ azul, ♣ verde */
+};
+var RANGO = ["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+var PALO = ["♠","♥","♦","♣"];
+
+/* Marcas de las esquinas (centro) y su tamaño */
+var MARCAS = [[20,20],[980,20],[20,680],[980,680]], MARCA_L=26;
+/* Cartas comunitarias */
+var MESA = {x0:304, y:312, w:72, h:100, dx:80};
+/* Bote: caja de cifras y etiqueta */
+var BOTE = {cx:500, cy:282, w:180, h:34, f:30}, BOTE_LBL = {x:500, y:250};
+/* Seis sitios. caja: centro y tamaño; cartas: posición de la primera; ap: centro de la apuesta; bt: botón */
+var SITIOS = [
+  {cx:500, cy:636, bw:220, bh:66, cartas:{x:424, y:497, w:72, h:100, dx:80}, ap:{cx:500, cy:462}, bt:{x:648, y:590}},
+  {cx:130, cy:526, bw:210, bh:66, cartas:{x:84,  y:427, w:44, h:62, dx:48}, ap:{cx:300, cy:462}, bt:{x:262, y:600}},
+  {cx:130, cy:214, bw:210, bh:66, cartas:{x:84,  y:115, w:44, h:62, dx:48}, ap:{cx:305, cy:262}, bt:{x:265, y:160}},
+  {cx:500, cy:74,  bw:210, bh:66, cartas:{x:454, y:111, w:44, h:62, dx:48}, ap:{cx:500, cy:212}, bt:{x:635, y:74}},
+  {cx:870, cy:214, bw:210, bh:66, cartas:{x:824, y:115, w:44, h:62, dx:48}, ap:{cx:690, cy:275}, bt:{x:735, y:160}},
+  {cx:870, cy:526, bw:210, bh:66, cartas:{x:824, y:427, w:44, h:62, dx:48}, ap:{cx:700, cy:462}, bt:{x:738, y:600}}
+];
+/* Qué sitios se usan según cuántos jugadores hay (el 0 eres tú, abajo) */
+var REPARTO = {2:[0,3], 3:[0,2,4], 4:[0,1,3,5], 5:[0,1,2,4,5], 6:[0,1,2,3,4,5]};
+/* Cajas de cifras: fichas dentro de la caja del sitio; apuesta */
+function cajaFichas(s){ return {cx:s.cx, cy:s.cy+12, w:s.bw-30, h:30, f:30}; }
+function cajaApuesta(s){ return {cx:s.ap.cx, cy:s.ap.cy, w:130, h:30, f:26}; }
+var BT_R = 18;
+
+function redondo(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y); ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y); ctx.closePath();
+}
+/* Carta boca arriba (c = 0..51), boca abajo (c = "dorso") */
+function carta(ctx, x, y, w, h, c){
+  if(c==="dorso"){
+    redondo(ctx, x, y, w, h, w*0.1); ctx.fillStyle=COL.dorso; ctx.fill();
+    ctx.save(); redondo(ctx, x+3, y+3, w-6, h-6, w*0.07); ctx.clip();
+    ctx.strokeStyle=COL.dorsoRaya; ctx.lineWidth=w*0.08;
+    for(var d=-h; d<w+h; d+=w*0.22){ ctx.beginPath(); ctx.moveTo(x+d, y); ctx.lineTo(x+d+h, y+h); ctx.stroke(); }
+    ctx.restore();
+    redondo(ctx, x+3, y+3, w-6, h-6, w*0.07); ctx.strokeStyle=COL.dorsoBorde; ctx.lineWidth=2; ctx.stroke();
+    return;
+  }
+  var r=c>>2, p=c&3;
+  redondo(ctx, x, y, w, h, w*0.1); ctx.fillStyle=COL.cara; ctx.fill();
+  ctx.strokeStyle=COL.caraBorde; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle=COL.palo[p];
+  ctx.textAlign="left"; ctx.textBaseline="top";
+  ctx.font="bold "+(w*0.62)+"px "+FUENTE;
+  ctx.fillText(RANGO[r], x+w*0.08, y+h*0.06);
+  ctx.font=(w*0.46)+"px "+FUENTE;
+  ctx.fillText(PALO[p], x+w*0.10, y+h*0.53);
+  ctx.textAlign="right"; ctx.textBaseline="alphabetic";
+  ctx.font=(w*0.55)+"px "+FUENTE;
+  ctx.fillText(PALO[p], x+w*0.93, y+h*0.94);
+}
+/* Región donde está el rango de una carta (la que lee el reconocimiento) */
+function zonaRango(x, y, w, h){ return {x:x+w*0.04, y:y+h*0.03, w:w*0.80, h:h*0.45}; }
+
+function cifras(ctx, caja, n, color){
+  ctx.fillStyle=color; ctx.font="bold "+caja.f+"px "+FUENTE;
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(String(n), caja.cx, caja.cy);
+}
+function marca(ctx, cx, cy){
+  ctx.fillStyle=COL.marca; ctx.fillRect(cx-MARCA_L/2, cy-MARCA_L/2, MARCA_L, MARCA_L);
+  ctx.fillStyle=COL.marcaDentro; ctx.fillRect(cx-5, cy-5, 10, 10);
+}
+
+/* V: lo que hay que pintar.
+   {sitios:[{nom, etiqueta, fichas, apuesta, cartas:[c,c]|"dorso"|null, boton, turno, gana, fuera}], mesa:[], bote}
+   sitios[i] va al sitio REPARTO[n][i]. */
+function mesa(ctx, k, V){
+  ctx.setTransform(k,0,0,k,0,0);
+  ctx.fillStyle=COL.fondo; ctx.fillRect(0,0,W,H);
+  /* tapete */
+  ctx.save();
+  ctx.beginPath(); ctx.ellipse(500,350,462,282,0,0,Math.PI*2); ctx.fillStyle=COL.borde; ctx.fill();
+  var g=ctx.createRadialGradient(500,330,40,500,350,460); g.addColorStop(0,COL.tapete1); g.addColorStop(1,COL.tapete2);
+  ctx.beginPath(); ctx.ellipse(500,350,448,268,0,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
+  ctx.restore();
+  MARCAS.forEach(function(m){ marca(ctx, m[0], m[1]); });
+  /* bote */
+  ctx.fillStyle=COL.tenue; ctx.font="bold 17px "+FUENTE; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText("BOTE", BOTE_LBL.x, BOTE_LBL.y);
+  if(V.bote>0) cifras(ctx, BOTE, V.bote, COL.bote);
+  /* mesa */
+  for(var i=0;i<5;i++){
+    var x=MESA.x0+i*MESA.dx;
+    if(V.mesa[i]!==undefined) carta(ctx, x, MESA.y, MESA.w, MESA.h, V.mesa[i]);
+    else { redondo(ctx, x, MESA.y, MESA.w, MESA.h, 6); ctx.strokeStyle="rgba(255,255,255,.07)"; ctx.lineWidth=2; ctx.stroke(); }
+  }
+  var rep=REPARTO[V.sitios.length];
+  V.sitios.forEach(function(s, i){
+    var S=SITIOS[rep[i]];
+    /* caja */
+    redondo(ctx, S.cx-S.bw/2, S.cy-S.bh/2, S.bw, S.bh, 10);
+    ctx.fillStyle=COL.caja; ctx.fill();
+    ctx.lineWidth = s.turno||s.gana ? 5 : 2;
+    ctx.strokeStyle = s.turno ? COL.turno : s.gana ? COL.gana : COL.cajaBorde;
+    ctx.stroke();
+    ctx.fillStyle = s.fuera ? "rgba(168,154,182,.55)" : COL.tenue;
+    ctx.font="600 22px "+FUENTE; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(s.etiqueta, S.cx, S.cy-17, S.bw-16);
+    cifras(ctx, cajaFichas(S), s.fichas, COL.texto);
+    /* cartas */
+    var C=S.cartas;
+    if(s.cartas==="dorso"){ carta(ctx, C.x, C.y, C.w, C.h, "dorso"); carta(ctx, C.x+C.dx, C.y, C.w, C.h, "dorso"); }
+    else if(s.cartas){ carta(ctx, C.x, C.y, C.w, C.h, s.cartas[0]); carta(ctx, C.x+C.dx, C.y, C.w, C.h, s.cartas[1]); }
+    /* apuesta */
+    if(s.apuesta>0){
+      var A=cajaApuesta(S);
+      ctx.beginPath(); ctx.arc(A.cx-A.w/2-18, A.cy, 11, 0, Math.PI*2); ctx.fillStyle="#e23fae"; ctx.fill();
+      ctx.lineWidth=2.5; ctx.strokeStyle="#ffd1ef"; ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]);
+      cifras(ctx, A, s.apuesta, COL.apuesta);
+    }
+    /* botón */
+    if(s.boton){
+      ctx.beginPath(); ctx.arc(S.bt.x, S.bt.y, BT_R, 0, Math.PI*2); ctx.fillStyle="#ffffff"; ctx.fill();
+      ctx.lineWidth=2; ctx.strokeStyle="#8d8297"; ctx.stroke();
+      ctx.fillStyle="#16121e"; ctx.font="bold 18px "+FUENTE; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText("D", S.bt.x, S.bt.y+1);
+    }
+  });
+}
+
+return {W:W, H:H, COL:COL, FUENTE:FUENTE, RANGO:RANGO, PALO:PALO, MARCAS:MARCAS, MARCA_L:MARCA_L, MESA:MESA, BOTE:BOTE,
+        SITIOS:SITIOS, REPARTO:REPARTO, BT_R:BT_R, cajaFichas:cajaFichas, cajaApuesta:cajaApuesta,
+        carta:carta, zonaRango:zonaRango, cifras:cifras, mesa:mesa};
+})();
+
+/* ============================================================================
+   Mesa de práctica · reconocimiento por pantalla
+
+   Recibe una imagen (un fotograma de la grabación) y devuelve lo que se ve en
+   la mesa: cartas, fichas, apuestas, bote, botón y de quién es el turno.
+
+   1. Busca las cuatro marcas cian de las esquinas → sabe dónde está la mesa y
+      a qué escala (píxeles por unidad).
+   2. Con las medidas de dibujo.js sabe dónde mirar cada cosa.
+   3. Cartas y cifras: compara con plantillas pintadas en el momento con las
+      MISMAS funciones de dibujo y a la misma escala (correlación normalizada).
+   Solo sirve para esta mesa: no conoce el aspecto de ninguna otra.
+   ========================================================================= */
+var VIS = (function(){
+"use strict";
+var D = DIB;
+
+/* ------------------------------------------------------------- utilidades */
+function lienzo(w, h){
+  if(typeof OffscreenCanvas!=="undefined") return new OffscreenCanvas(Math.max(1,w), Math.max(1,h));
+  var c=document.createElement("canvas"); c.width=Math.max(1,w); c.height=Math.max(1,h); return c;
+}
+/* "tinta": cuánto se aparta un píxel del blanco de la carta (vale igual para
+   los cuatro colores de palo) o luminancia (cifras claras sobre fondo oscuro) */
+function recorte(img, x, y, w, h, modo){
+  x=Math.round(x); y=Math.round(y); w=Math.round(w); h=Math.round(h);
+  var out=new Float32Array(Math.max(0,w*h)), d=img.data, W=img.width, Hh=img.height;
+  for(var j=0;j<h;j++){
+    var yy=y+j; if(yy<0||yy>=Hh) continue;
+    for(var i=0;i<w;i++){
+      var xx=x+i; if(xx<0||xx>=W) continue;
+      var p=(yy*W+xx)*4, r=d[p], g=d[p+1], b=d[p+2];
+      out[j*w+i] = modo==="tinta" ? 255-Math.min(r,g,Math.min(b,255)) : 0.299*r+0.587*g+0.114*b;
+    }
+  }
+  return {w:w, h:h, v:out, x:x, y:y};
+}
+/* Correlación normalizada entre la plantilla T y la imagen F desplazada (dx,dy) */
+function ncc(T, F, dx, dy){
+  var n=0, st=0, sf=0, stt=0, sff=0, stf=0;
+  for(var j=0;j<T.h;j++){
+    var fy=j+dy; if(fy<0||fy>=F.h) continue;
+    for(var i=0;i<T.w;i++){
+      var fx=i+dx; if(fx<0||fx>=F.w) continue;
+      var t=T.v[j*T.w+i], f=F.v[fy*F.w+fx];
+      n++; st+=t; sf+=f; stt+=t*t; sff+=f*f; stf+=t*f;
+    }
+  }
+  if(n<4) return -1;
+  var vt=stt-st*st/n, vf=sff-sf*sf/n;
+  if(vt<=1e-6||vf<=1e-6) return -1;
+  return (stf-st*sf/n)/Math.sqrt(vt*vf);
+}
+function mejorNcc(T, F, margen){
+  var m=-2;
+  for(var dy=0; dy<=2*margen; dy++) for(var dx=0; dx<=2*margen; dx++){ var v=ncc(T,F,dx,dy); if(v>m) m=v; }
+  return m;
+}
+
+/* ---------------------------------------------------------------- marcas */
+function esMarca(r,g,b){ return r<110 && g>170 && b>190 && g-r>90; }
+function marcas(img){
+  var W=img.width, H=img.height, d=img.data;
+  var paso = W*H>2500000 ? 2 : 1;
+  var w2=Math.ceil(W/paso), h2=Math.ceil(H/paso), m=new Uint8Array(w2*h2), i, j;
+  for(j=0;j<h2;j++) for(i=0;i<w2;i++){
+    var p=((j*paso)*W+i*paso)*4;
+    if(esMarca(d[p],d[p+1],d[p+2])) m[j*w2+i]=1;
+  }
+  /* componentes conexas (relleno por pila) */
+  var manchas=[], pila=new Int32Array(w2*h2);
+  for(var k=0;k<m.length;k++){
+    if(m[k]!==1) continue;
+    var top=0, n=0, sx=0, sy=0, x0=1e9, y0=1e9, x1=-1, y1=-1;
+    pila[top++]=k; m[k]=2;
+    while(top){
+      var q=pila[--top], qx=q%w2, qy=(q/w2)|0;
+      n++; sx+=qx; sy+=qy; if(qx<x0)x0=qx; if(qx>x1)x1=qx; if(qy<y0)y0=qy; if(qy>y1)y1=qy;
+      if(qx>0 && m[q-1]===1){ m[q-1]=2; pila[top++]=q-1; }
+      if(qx<w2-1 && m[q+1]===1){ m[q+1]=2; pila[top++]=q+1; }
+      if(qy>0 && m[q-w2]===1){ m[q-w2]=2; pila[top++]=q-w2; }
+      if(qy<h2-1 && m[q+w2]===1){ m[q+w2]=2; pila[top++]=q+w2; }
+    }
+    var bw=x1-x0+1, bh=y1-y0+1;
+    if(n<6 || bw<3 || bh<3) continue;
+    var asp=bw/bh, llen=n/(bw*bh);
+    if(asp<0.7 || asp>1.45 || llen<0.55 || llen>0.98) continue;
+    manchas.push({n:n, x:(x0+x1+1)/2*paso, y:(y0+y1+1)/2*paso, w:bw*paso, h:bh*paso});
+  }
+  if(manchas.length<4) return null;
+  manchas.sort(function(a,b){ return b.n-a.n; });
+  /* probar con las más grandes de tamaño parecido */
+  for(var a=0; a<Math.min(manchas.length,8); a++){
+    var ref=manchas[a];
+    var parec=manchas.filter(function(z){ return z.n>=ref.n*0.6 && z.n<=ref.n*1.6; });
+    if(parec.length<4) continue;
+    var tl=null, tr=null, bl=null, br=null;
+    parec.forEach(function(z){
+      if(!tl || z.x+z.y < tl.x+tl.y) tl=z;
+      if(!br || z.x+z.y > br.x+br.y) br=z;
+      if(!tr || z.x-z.y > tr.x-tr.y) tr=z;
+      if(!bl || z.x-z.y < bl.x-bl.y) bl=z;
+    });
+    var ancho=br.x-tl.x, alto=br.y-tl.y;
+    if(ancho<60 || alto<40) continue;
+    var tol=Math.max(3, ancho*0.02);
+    if(Math.abs(tl.y-tr.y)>tol || Math.abs(bl.y-br.y)>tol || Math.abs(tl.x-bl.x)>tol || Math.abs(tr.x-br.x)>tol) continue;
+    var esperado=(D.MARCAS[3][0]-D.MARCAS[0][0])/(D.MARCAS[3][1]-D.MARCAS[0][1]);
+    if(Math.abs(ancho/alto/esperado-1)>0.04) continue;
+    /* tamaño de la marca coherente con la escala */
+    var k=ancho/(D.MARCAS[3][0]-D.MARCAS[0][0]);
+    if(Math.abs(tl.w/(D.MARCA_L*k)-1)>0.35) continue;
+    return {tl:tl, tr:tr, bl:bl, br:br};
+  }
+  return null;
+}
+function mapa(mc){
+  var M0=D.MARCAS[0], M3=D.MARCAS[3];
+  var cx=(mc.tl.x+mc.bl.x)/2, cy=(mc.tl.y+mc.tr.y)/2, cx2=(mc.tr.x+mc.br.x)/2, cy2=(mc.bl.y+mc.br.y)/2;
+  var kx=(cx2-cx)/(M3[0]-M0[0]), ky=(cy2-cy)/(M3[1]-M0[1]);
+  var ox=cx-M0[0]*kx, oy=cy-M0[1]*ky;
+  return {kx:kx, ky:ky, ox:ox, oy:oy, X:function(x){ return ox+x*kx; }, Y:function(y){ return oy+y*ky; }};
+}
+
+/* ------------------------------------------------------------- plantillas */
+var cache={};
+function escalaClave(k){ return Math.round(k*40)/40; }
+/* plantillas del rango para cartas de ancho w (unidades) a escala k */
+function plantillasRango(w, h, k){
+  var clave="r|"+w+"|"+escalaClave(k);
+  if(cache[clave]) return cache[clave];
+  var z=D.zonaRango(0,0,w,h), cw=Math.ceil(w*k)+2, ch=Math.ceil(h*k)+2, out=[];
+  for(var r=0;r<13;r++){
+    var cv=lienzo(cw,ch), ctx=cv.getContext("2d");
+    ctx.setTransform(k,0,0,k,0,0); D.carta(ctx, 0, 0, w, h, r*4);
+    var img=ctx.getImageData(0,0,cw,ch);
+    out.push(recorte(img, z.x*k, z.y*k, z.w*k, z.h*k, "tinta"));
+  }
+  cache[clave]=out; return out;
+}
+/* plantillas de cifras: tamaño de letra f a escala k */
+function plantillasCifras(f, k){
+  var clave="d|"+f+"|"+escalaClave(k);
+  if(cache[clave]) return cache[clave];
+  var px=f*k, cv=lienzo(4,4), ctx=cv.getContext("2d");
+  ctx.font="bold "+px+"px "+D.FUENTE;
+  var av=ctx.measureText("0").width, hh=Math.ceil(px*0.95), ww=Math.ceil(av)+2, out=[];
+  for(var dgt=0; dgt<10; dgt++){
+    var c2=lienzo(ww,hh), x2=c2.getContext("2d");
+    x2.fillStyle="#000"; x2.fillRect(0,0,ww,hh);
+    x2.fillStyle="#fff"; x2.font="bold "+px+"px "+D.FUENTE; x2.textAlign="left"; x2.textBaseline="middle";
+    x2.fillText(String(dgt), 0, hh/2);
+    var t=recorte(x2.getImageData(0,0,ww,hh), 0, 0, Math.round(av), hh, "lum");
+    out.push(t);
+  }
+  out.av=av; out.hh=hh;
+  cache[clave]=out; return out;
+}
+
+/* ----------------------------------------------------------------- cartas */
+var PALO_RGB=[[29,29,36],[211,36,59],[45,108,223],[31,158,74]];
+function leeCarta(img, mp, x, y, w, h){
+  var X=mp.X(x), Y=mp.Y(y), Wp=w*mp.kx, Hp=h*mp.ky;
+  /* estado por color medio del interior */
+  var d=img.data, W=img.width, blancos=0, tot=0, sr=0, sg=0, sb=0;
+  var x0=Math.round(X+Wp*0.15), x1=Math.round(X+Wp*0.85), y0=Math.round(Y+Hp*0.15), y1=Math.round(Y+Hp*0.85);
+  var paso=Math.max(1, Math.floor((x1-x0)/14));
+  for(var yy=y0; yy<y1; yy+=paso) for(var xx=x0; xx<x1; xx+=paso){
+    if(xx<0||yy<0||xx>=W||yy>=img.height) continue;
+    var p=(yy*W+xx)*4; tot++; sr+=d[p]; sg+=d[p+1]; sb+=d[p+2];
+    if(Math.min(d[p],d[p+1],d[p+2])>200) blancos++;
+  }
+  if(!tot) return null;
+  sr/=tot; sg/=tot; sb/=tot;
+  if(blancos/tot>0.45){
+    /* rango: plantillas */
+    var T=plantillasRango(w, h, mp.kx), z=D.zonaRango(x,y,w,h), mg=2;
+    var F=recorte(img, mp.X(z.x)-mg, mp.Y(z.y)-mg, z.w*mp.kx+2*mg, z.h*mp.ky+2*mg, "tinta");
+    var mejor=-2, seg=-2, rk=-1;
+    for(var r=0;r<13;r++){ var v=mejorNcc(T[r], F, mg); if(v>mejor){ seg=mejor; mejor=v; rk=r; } else if(v>seg) seg=v; }
+    /* palo: color medio de la tinta de toda la carta */
+    var cr=0, cg=0, cb=0, n=0;
+    for(yy=Math.round(Y+2); yy<Math.round(Y+Hp-2); yy++) for(xx=Math.round(X+2); xx<Math.round(X+Wp-2); xx++){
+      if(xx<0||yy<0||xx>=W||yy>=img.height) continue;
+      p=(yy*W+xx)*4; var mn=Math.min(d[p],d[p+1],d[p+2]);
+      if(mn<130){ cr+=d[p]; cg+=d[p+1]; cb+=d[p+2]; n++; }
+    }
+    if(!n || rk<0) return {tipo:"?", conf:0};
+    cr/=n; cg/=n; cb/=n;
+    var pal=0, dm=1e9;
+    for(var s=0;s<4;s++){ var q=PALO_RGB[s], dd=(q[0]-cr)*(q[0]-cr)+(q[1]-cg)*(q[1]-cg)+(q[2]-cb)*(q[2]-cb); if(dd<dm){ dm=dd; pal=s; } }
+    return {tipo:"carta", c:rk*4+pal, conf:mejor, margen:mejor-seg};
+  }
+  if(sr>80 && sr-sg>35 && sb-sg>20) return {tipo:"dorso"};
+  return null;
+}
+
+/* ----------------------------------------------------------------- cifras */
+function otsu(v){
+  var hist=new Int32Array(256), i, n=v.length;
+  for(i=0;i<n;i++) hist[Math.max(0,Math.min(255,v[i]|0))]++;
+  var sum=0; for(i=0;i<256;i++) sum+=i*hist[i];
+  var sB=0, wB=0, best=0, th=128;
+  for(i=0;i<256;i++){
+    wB+=hist[i]; if(!wB) continue; var wF=n-wB; if(!wF) break;
+    sB+=i*hist[i]; var mB=sB/wB, mF=(sum-sB)/wF, b=wB*wF*(mB-mF)*(mB-mF);
+    if(b>best){ best=b; th=i; }
+  }
+  return th;
+}
+function leeCifras(img, mp, caja){
+  var k=mp.kx, T=plantillasCifras(caja.f, k), av=T.av, mg=2;
+  var F=recorte(img, mp.X(caja.cx-caja.w/2), mp.Y(caja.cy)-T.hh/2-mg, caja.w*k, T.hh+2*mg, "lum");
+  var mn=255, mx=0; for(var i=0;i<F.v.length;i++){ if(F.v[i]<mn) mn=F.v[i]; if(F.v[i]>mx) mx=F.v[i]; }
+  if(mx-mn<70) return null;                       /* no hay nada escrito */
+  var th=otsu(F.v), col=new Int32Array(F.w);
+  for(var y=0;y<F.h;y++){
+    /* una fila casi entera de tinta es un borde (p. ej. el de la caja con el turno), no una cifra */
+    var fila=0; for(var x=0;x<F.w;x++) if(F.v[y*F.w+x]>th) fila++;
+    if(fila>F.w*0.6) continue;
+    for(x=0;x<F.w;x++) if(F.v[y*F.w+x]>th) col[x]++;
+  }
+  var izq=-1, der=-1; for(x=0;x<F.w;x++) if(col[x]>0){ if(izq<0) izq=x; der=x; }
+  if(izq<0) return null;
+  var tinta=der-izq+1, cxF=mp.X(caja.cx)-F.x;
+  var mejor=null;
+  for(var nd=Math.max(1, Math.floor(tinta/av)); nd<=Math.min(7, Math.floor(tinta/av)+2); nd++){
+    var ini=cxF-nd*av/2, txt="", suma=0;
+    /* la tinta tiene que caer dentro del texto supuesto */
+    if(izq < ini-av*0.35 || der > ini+nd*av+av*0.35) continue;
+    for(var j=0;j<nd;j++){
+      var x0=Math.round(ini+j*av)-mg;
+      var sub={w:Math.round(av)+2*mg, h:F.h, v:new Float32Array((Math.round(av)+2*mg)*F.h)};
+      for(y=0;y<F.h;y++) for(x=0;x<sub.w;x++){ var xx=x0+x; sub.v[y*sub.w+x] = (xx>=0&&xx<F.w) ? F.v[y*F.w+xx] : mn; }
+      var bm=-2, bd=0;
+      for(var dg=0; dg<10; dg++){ var v=mejorNcc(T[dg], sub, mg); if(v>bm){ bm=v; bd=dg; } }
+      txt+=bd; suma+=bm;
+    }
+    var media=suma/nd;
+    if(!mejor || media>mejor.conf) mejor={n:parseInt(txt,10), txt:txt, conf:media};
+  }
+  return mejor;
+}
+function blancoEn(img, mp, x, y, r){
+  var d=img.data, W=img.width, b=0, t=0, R=r*mp.kx;
+  for(var yy=Math.round(mp.Y(y)-R); yy<=Math.round(mp.Y(y)+R); yy++) for(var xx=Math.round(mp.X(x)-R); xx<=Math.round(mp.X(x)+R); xx++){
+    if(xx<0||yy<0||xx>=W||yy>=img.height) continue;
+    if((xx-mp.X(x))*(xx-mp.X(x))+(yy-mp.Y(y))*(yy-mp.Y(y))>R*R) continue;
+    var p=(yy*W+xx)*4; t++; if(Math.min(d[p],d[p+1],d[p+2])>200) b++;
+  }
+  return t ? b/t : 0;
+}
+function amarilloBorde(img, mp, S){
+  var d=img.data, W=img.width, a=0, t=0;
+  var pts=[];
+  for(var f=0.1; f<=0.9; f+=0.05){ pts.push([S.cx-S.bw/2+S.bw*f, S.cy-S.bh/2]); pts.push([S.cx-S.bw/2+S.bw*f, S.cy+S.bh/2]); }
+  pts.forEach(function(q){
+    var xx=Math.round(mp.X(q[0])), y0=Math.round(mp.Y(q[1])), si=false;
+    if(xx<0||xx>=W) return;
+    t++;
+    for(var dy=-2; dy<=2 && !si; dy++){
+      var yy=y0+dy; if(yy<0||yy>=img.height) continue;
+      var p=(yy*W+xx)*4;
+      if(d[p]>190 && d[p+1]>160 && d[p+2]<150 && d[p]-d[p+2]>70) si=true;
+    }
+    if(si) a++;
+  });
+  return t ? a/t : 0;
+}
+/* --------------------------------------------------------------- lectura */
+function lee(img){
+  var t0=Date.now();
+  var mc=marcas(img);
+  if(!mc) return {ok:false, motivo:"No encuentro las cuatro marcas de las esquinas de la mesa."};
+  var mp=mapa(mc);
+  if(mp.kx<0.25) return {ok:false, motivo:"La mesa se ve demasiado pequeña para leerla."};
+  var R={ok:true, escala:mp.kx, mapa:mp, sitios:[], mesa:[], bote:null, dudas:[]};
+  /* qué sitios hay */
+  /* un asiento existe si su caja muestra las fichas (todo el que está sentado
+     tiene un número, aunque sea 0); el color de la caja se parece demasiado
+     al del tapete para fiarse de él */
+  var usados=[], fichasLeidas={};
+  for(var s=0;s<6;s++){
+    var fl=leeCifras(img, mp, D.cajaFichas(D.SITIOS[s]));
+    if(fl && fl.conf>0.6){ usados.push(s); fichasLeidas[s]=fl; }
+  }
+  /* comprobar que es un reparto válido */
+  var n=usados.length, rep=D.REPARTO[n];
+  if(!rep || rep.join()!==usados.join()) return {ok:false, motivo:"No reconozco la disposición de los asientos."};
+  R.mapaSitios=rep;
+  var M=D.MESA;
+  for(var i=0;i<5;i++){
+    var c=leeCarta(img, mp, M.x0+i*M.dx, M.y, M.w, M.h);
+    if(c && c.tipo==="carta"){ R.mesa.push(c.c); if(c.conf<0.8) R.dudas.push("carta "+(i+1)+" de la mesa"); }
+    else break;
+  }
+  var b=leeCifras(img, mp, D.BOTE); R.bote = b ? b.n : 0;
+  rep.forEach(function(si, idx){
+    var S=D.SITIOS[si], C=S.cartas, out={sitio:si, idx:idx};
+    var f=fichasLeidas[si]; out.fichas = f ? f.n : null;
+    var a=leeCifras(img, mp, D.cajaApuesta(S)); out.apuesta = a ? a.n : 0;
+    var c1=leeCarta(img, mp, C.x, C.y, C.w, C.h), c2=leeCarta(img, mp, C.x+C.dx, C.y, C.w, C.h);
+    if(c1 && c1.tipo==="carta" && c2 && c2.tipo==="carta") out.cartas=[c1.c, c2.c];
+    else if(c1 && c1.tipo==="dorso") out.cartas="dorso";
+    else out.cartas=null;
+    out.boton = blancoEn(img, mp, S.bt.x, S.bt.y, 12) > 0.45;
+    out.turno = amarilloBorde(img, mp, S) > 0.5;
+    R.sitios.push(out);
+  });
+  R.ms=Date.now()-t0;
+  return R;
+}
+
+return {lee:lee, marcas:marcas, mapa:mapa, leeCifras:leeCifras, leeCarta:leeCarta};
+})();
+
+/* ============================================================================
+   Mesa de práctica · interfaz
+   ========================================================================= */
+(function(){
+"use strict";
+var LS="pt.practica.v1";
+var NOMBRES=["Laura","Marcos","Irene","Toni","Nerea"];
+var EST_DEF=["agresivo","pagatodo","roca","solido","maniaco"];
+var EST_ORDEN=["roca","solido","agresivo","pagatodo","maniaco"];
+var VEL={lenta:1300, normal:750, rapida:300};
+
+var G=null;                    /* partida */
+var A={ayuda:"siempre", vel:"normal", fuente:"juego"};   /* ajustes */
+var ST={dec:0, coinc:0};       /* tus decisiones vs la recomendación */
+var decMano=[];                /* decisiones de la mano en curso */
+var conf={nBots:3, est:EST_DEF.slice(), cbb:100};
+var timer=null, armado=null, armadoT=null;
+var anaCache={clave:"", A:null}, anaPendiente=null;
+var ultimaV=null, tPintado=0;
+
+function el(i){ return document.getElementById(i); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function pct(x, d){ if(isNaN(x)) return "–"; return (x*100).toFixed(d==null?1:d).replace(".",",")+" %"; }
+function num(x){ return (Math.round(x*10)/10).toString().replace(".",","); }
+function cartaHtml(c){
+  var p=c&3, col=["#e9e3f0","#ff6b80","#7fb0ff","#5fdc8f"][p];
+  return '<b class="pqC" style="color:'+col+'">'+M.RANGO_TXT[c>>2]+M.PALO_TXT[p]+'</b>';
+}
+function cartasHtml(cs){ return cs.map(cartaHtml).join(" "); }
+
+/* ---------------------------------------------------------------- guardar */
+function guarda(){
+  try{ localStorage.setItem(LS, JSON.stringify({v:1, G:G, A:A, ST:ST, conf:conf, decMano:decMano})); }catch(e){}
+}
+function carga(){
+  try{
+    var o=JSON.parse(localStorage.getItem(LS)||"null");
+    if(!o || o.v!==1) return;
+    if(o.A) A=Object.assign(A, o.A);
+    if(o.ST) ST=o.ST; if(o.conf) conf=Object.assign(conf, o.conf);
+    if(o.G && o.G.jug){ G=o.G; decMano=o.decMano||[]; }
+  }catch(e){}
+  A.fuente="juego";
+}
+
+/* ------------------------------------------------------- vista de la mesa */
+function vista(){
+  var m=G.mano, n=G.jug.length, sitios=[];
+  for(var i=0;i<n;i++){
+    var j=G.jug[i], s={nom:j.nom, etiqueta: i===0 ? "Tú" : j.nom,
+      fichas:j.stack, apuesta:0, cartas:null, boton:false, turno:false, gana:false, fuera:true};
+    if(m){
+      s.boton = m.boton===i;
+      s.fuera = !!m.fuera[i];
+      if(m.en[i] && !m.fuera[i]){
+        if(i===0) s.cartas=m.hole[0];
+        else if(m.fin && m.fin.muestra) s.cartas=m.hole[i];
+        else s.cartas="dorso";
+      }
+      if(!m.fin){ s.apuesta=m.ap[i]; s.turno = m.turno===i; }
+      else s.gana = m.fin.ganado[i]>0 && m.fin.neto[i]>0;
+      if(m.allin[i] && !m.fin) s.etiqueta += " · all-in";
+    }
+    sitios.push(s);
+  }
+  var bote=0;
+  if(m){
+    if(m.fin) bote=0;
+    else { bote=M.bote(m); for(i=0;i<n;i++) bote-=m.ap[i]; }
+  }
+  return {sitios:sitios, mesa: m ? m.mesa.slice() : [], bote:bote};
+}
+
+/* ---------------------------------------------------------------- lienzo */
+function pintaMesa(){
+  var cv=el("pqCanvas"); if(!cv || !G) return;
+  var cssW=cv.parentNode.clientWidth || 360, dpr=Math.min(3, window.devicePixelRatio||1);
+  var w=Math.round(cssW*dpr), h=Math.round(cssW*0.7*dpr);
+  if(cv.width!==w || cv.height!==h){ cv.width=w; cv.height=h; }
+  cv.style.width=cssW+"px"; cv.style.height=Math.round(cssW*0.7)+"px";
+  var V=vista();
+  DIB.mesa(cv.getContext("2d"), w/DIB.W, V);
+  ultimaV=V; tPintado=Date.now();
+}
+
+/* -------------------------------------------------------------- análisis */
+function claveEstado(){ var m=G&&G.mano; return m ? m.n+"|"+m.log.length+"|"+m.calle : ""; }
+function analisisActual(){
+  var m=G && G.mano; if(!m || m.fin || m.turno!==0) return null;
+  var k=claveEstado();
+  if(anaCache.clave!==k){ anaCache={clave:k, A:M.analiza(G, 4000)}; }
+  return anaCache.A;
+}
+/* equidad mientras no es tu turno (más rápida) */
+var eqEspera={clave:"", r:null};
+function equidadEspera(){
+  var m=G && G.mano; if(!m || m.fin || m.fuera[0] || !m.en[0]) return null;
+  var k=claveEstado();
+  if(eqEspera.clave!==k){
+    var riv=M.vivos(m).filter(function(i){ return i!==0; }).map(function(i){ return M.rangoDe(G,i); });
+    eqEspera={clave:k, r: riv.length ? M.equidad(m.hole[0], m.mesa, riv, 2000) : null};
+  }
+  return eqEspera.r;
+}
+
+function verdictoClase(t){ return t==="sube" ? "v-rai" : t==="retira" ? "v-fld" : "v-cal"; }
+function htmlAnalisis(An, titulo){
+  if(!An) return "";
+  var calles=["Antes del flop","Flop","Turn","River"];
+  var h='<div class="pqAnaCab">'+esc(titulo||calles[An.calle])+'</div>';
+  h+='<div class="pqMano">Tu mano: '+esc(An.mano)+'</div>';
+  h+='<div class="stats pqStats">'+
+     '<div class="stat"><div class="n">'+pct(An.eq)+'</div><div class="k">probabilidad de ganar<br>(± '+num(An.err*100*2)+' pts)</div></div>'+
+     '<div class="stat"><div class="n">'+(An.falta>0?pct(An.nec):"–")+'</div><div class="k">'+(An.falta>0?"necesitas para pagar "+An.falta:"nadie ha apostado")+'</div></div>'+
+     '<div class="stat"><div class="n">'+An.pot+'</div><div class="k">bote · SPR '+num(An.spr)+'</div></div>'+
+     '</div>';
+  h+='<div class="verdict '+verdictoClase(An.rec.tipo)+'"><p class="act">'+esc(An.rec.txt)+'</p>'+
+     (An.ajustada?'<p class="why"><b>Decisión ajustada:</b> la diferencia es pequeña frente al error del cálculo.</p>':'')+
+     '<p class="why">'+An.porque.map(esc).join("<br>")+'</p></div>';
+  if(An.rivales.length){
+    h+='<div class="lbl">Qué supongo que lleva cada rival</div><ul class="pqRiv">';
+    An.rivales.forEach(function(r){
+      h+='<li><b>'+esc(r.nom)+'</b> <span class="pqEst">'+esc(M.ESTILOS[r.est].nom)+'</span>: '+esc(r.txt)+'.</li>';
+    });
+    h+='</ul>';
+  }
+  h+='<details class="pqComo"><summary>Cómo se calcula</summary><p>Simulo '+An.n.toLocaleString("es-ES")+
+     ' repartos de las cartas que faltan. A cada rival le doy manos según lo que ha hecho y su estilo, y descarto, en proporción, las que no encajan con sus apuestas después del flop. '+
+     'El ± es el margen de la simulación (dos errores típicos). "Necesitas" = lo que te piden ÷ (bote + lo que te piden). '+
+     'SPR = fichas efectivas ÷ bote.</p><p>La recomendación es una regla sencilla y explicada (equidad frente a precio del bote, y rangos de apertura habituales antes del flop), '+
+     '<b>no una solución de teoría de juegos (GTO)</b>. Contra estos bots el rango estimado es fiel porque juegan con las mismas tablas; contra personas reales no lo sería.</p></details>';
+  return h;
+}
+
+/* ------------------------------------------------------------- pintar todo */
+function pinta(){
+  var sec=el("sQ"); if(!sec) return;
+  el("pqConf").hidden = !!G; el("pqJuego").hidden = !G;
+  if(!G){ pintaConf(); return; }
+  pintaMesa(); pintaAcciones(); pintaPanel(); pintaResumen(); pintaFin();
+}
+function pintaResumen(){
+  var r=G.res, bb=G.bb, h='';
+  var neto=r.neto, nbb=neto/bb, por100 = r.manos ? nbb/r.manos*100 : 0;
+  h+='<span>Manos <b>'+r.manos+'</b></span>';
+  h+='<span>Resultado <b class="'+(neto>=0?"pos":"neg")+'">'+(neto>0?"+":"")+neto+'</b> fichas ('+(nbb>0?"+":"")+num(nbb)+' ciegas grandes'+(r.manos>=20?' · '+(por100>0?"+":"")+num(por100)+' por cada 100 manos':'')+')</span>';
+  if(ST.dec) h+='<span>Sigues mi recomendación en <b>'+pct(ST.coinc/ST.dec,0)+'</b> de '+ST.dec+' decisiones</span>';
+  el("pqRes").innerHTML=h;
+}
+function pintaAcciones(){
+  var box=el("pqAcc"), m=G.mano;
+  if(!m || m.fin){ box.innerHTML=""; return; }
+  var o=M.opciones(G);
+  if(!o){ box.innerHTML=""; return; }
+  if(o.i!==0){
+    box.innerHTML='<p class="pqEspera">'+(m.fuera[0]?"Te has retirado. ":"")+'Le toca a <b>'+esc(G.jug[o.i].nom)+'</b>…</p>';
+    return;
+  }
+  var An = A.ayuda==="siempre" ? analisisActual() : null;
+  var sug = o.subir ? (An && An.rec.tipo==="sube" ? An.rec.total : Math.min(o.maxT, Math.max(o.minT, Math.round(o.apMax===0 ? o.bote*0.66 : o.apMax*3)))) : 0;
+  var verbo = o.apMax===0 ? "Apostar" : "Subir a";
+  var h='<div class="pqBotones">';
+  h+='<button class="pqB retira" data-a="retira">Retirarte</button>';
+  h+= o.pasar ? '<button class="pqB pasa" data-a="pasa">Pasar</button>'
+              : '<button class="pqB paga" data-a="paga">Pagar '+o.falta+(o.falta>=G.jug[0].stack?' (all-in)':'')+'</button>';
+  if(o.subir) h+='<button class="pqB sube" data-a="sube" id="pqSubeBtn">'+verbo+' <span id="pqSubeN">'+sug+'</span></button>';
+  h+='</div>';
+  if(o.subir){
+    h+='<div class="pqSubir"><input type="range" id="pqSl" min="'+o.minT+'" max="'+o.maxT+'" step="1" value="'+sug+'" aria-label="Cantidad">'+
+       '<input type="number" id="pqNum" class="pqNum" min="'+o.minT+'" max="'+o.maxT+'" value="'+sug+'" inputmode="numeric" aria-label="Cantidad exacta"></div>';
+    var pre=[["½ bote",0.5],["⅔ bote",0.66],["Bote",1]];
+    h+='<div class="pqPre">';
+    pre.forEach(function(p){
+      var t = o.apMax===0 ? Math.round(o.bote*p[1]) : Math.round(o.apMax + (o.bote+o.apMax-o.ap)*p[1]);
+      t=Math.max(o.minT, Math.min(o.maxT, t));
+      h+='<button data-t="'+t+'">'+p[0]+'</button>';
+    });
+    h+='<button data-t="'+o.maxT+'">All-in</button></div>';
+  }
+  box.innerHTML=h;
+  box.querySelectorAll(".pqB").forEach(function(b){ b.onclick=function(){
+    var t=b.dataset.a, total=null;
+    if(t==="sube") total=parseInt(el("pqNum").value,10)||o.minT;
+    heroeActua(t, total);
+  }; });
+  if(o.subir){
+    var sl=el("pqSl"), nm=el("pqNum"), lab=el("pqSubeN");
+    var fija=function(v){ v=Math.max(o.minT, Math.min(o.maxT, v|0)); sl.value=v; nm.value=v; lab.textContent=v+(v===o.maxT?" (all-in)":""); };
+    sl.oninput=function(){ fija(+sl.value); };
+    nm.onchange=function(){ fija(+nm.value); };
+    box.querySelectorAll(".pqPre button").forEach(function(b){ b.onclick=function(){ fija(+b.dataset.t); }; });
+    fija(sug);
+  }
+}
+function pintaPanel(){
+  var box=el("pqAna"), m=G.mano, h='';
+  if(A.fuente==="camara"){ box.innerHTML=htmlVisionAnalisis(); return; }
+  if(!m){ box.innerHTML='<p class="sub">Pulsa «Repartir» para empezar.</p>'; return; }
+  if(m.fin){ box.innerHTML=htmlRevision(); return; }
+  var o=M.opciones(G);
+  if(o && o.i===0){
+    if(A.ayuda==="siempre") h=htmlAnalisis(analisisActual());
+    else h='<div class="pqAnaCab">Modo examen</div><p class="sub">Decide tú. En cuanto actúes te enseño qué habría hecho yo y por qué.</p>';
+  } else if(m.fuera[0]){
+    h='<div class="pqAnaCab">Te has retirado</div><p class="sub">La mano sigue entre los demás.</p>';
+  } else {
+    var r=equidadEspera();
+    h='<div class="pqAnaCab">Mientras esperas</div>';
+    if(r) h+='<div class="stats pqStats"><div class="stat"><div class="n">'+pct(r.eq)+'</div><div class="k">tu probabilidad de ganar ahora<br>(± '+num(r.err*200)+' pts)</div></div></div>'+
+             '<p class="sub">Contra lo que estimo que lleva cada rival, si se repartieran ya todas las cartas.</p>';
+  }
+  if(decMano.length && A.ayuda!=="siempre"){
+    var d=decMano[decMano.length-1];
+    if(d.An) h+='<div class="pqUltima">'+htmlAnalisis(d.An, "Tu última decisión: "+d.hizo)+'</div>';
+  }
+  box.innerHTML=h;
+}
+function htmlRevision(){
+  var m=G.mano, f=m.fin, h='<div class="pqAnaCab">Mano '+m.n+' terminada</div>';
+  f.botes.forEach(function(b){
+    if(b.tipo==="devolucion"){ h+='<p class="sub">Se devuelven '+b.importe+' a '+esc(G.jug[b.ganan[0]].nom)+' (nadie igualó esa parte).</p>'; return; }
+    var q=b.ganan.map(function(k){ return esc(G.jug[k].nom)+(f.muestra && f.cat[k]?' ('+esc(f.cat[k])+')':''); }).join(" y ");
+    h+='<p class="pqGanador"><b>'+q+'</b> '+(b.ganan.length>1?"se reparten":"se lleva")+' '+b.importe+'</p>';
+  });
+  if(f.muestra){
+    h+='<ul class="pqRiv">';
+    M.vivos(m).forEach(function(k){ h+='<li>'+esc(G.jug[k].nom)+': '+cartasHtml(m.hole[k])+' → '+esc(f.cat[k])+'</li>'; });
+    h+='</ul>';
+  }
+  var yo=f.neto[0];
+  h+='<p>Tú: <b class="'+(yo>=0?"pos":"neg")+'">'+(yo>0?"+":"")+yo+'</b> fichas.</p>';
+  if(decMano.length){
+    var calles=["antes del flop","flop","turn","river"];
+    h+='<div class="lbl">Tus decisiones en esta mano</div><ul class="pqDec">';
+    decMano.forEach(function(d){
+      h+='<li class="'+(d.coincide?"ok":"no")+'"><b>'+calles[d.calle]+'</b>: hiciste <b>'+esc(d.hizo)+'</b>; yo: <b>'+esc(d.rec)+'</b>'+
+         (d.falta>0?' (tenías '+pct(d.eq)+', necesitabas '+pct(d.nec)+')':' (tenías '+pct(d.eq)+')')+(d.coincide?' ✓':'')+'</li>';
+    });
+    h+='</ul><p class="sub">Coincidir o no con la recomendación no dice si la mano salió bien: dice si la decisión encajaba con los números.</p>';
+  }
+  return h;
+}
+function pintaFin(){
+  var box=el("pqFin"), m=G.mano, h='';
+  if(!m || m.fin){
+    if(G.jug[0].stack<=0){
+      h='<p class="pqAviso">Te has quedado sin fichas.</p><button class="pqBig" id="pqRecarga">Recargar '+G.fichas+' fichas</button>';
+    } else h='<button class="pqBig" id="pqSig">'+(m?"Siguiente mano":"Repartir")+'</button>';
+  }
+  box.innerHTML=h;
+  var b=el("pqSig"); if(b) b.onclick=siguienteMano;
+  var r=el("pqRecarga"); if(r) r.onclick=function(){ G.jug[0].stack=G.fichas; G.jug[0].compras++; guarda(); pinta(); };
+}
+
+/* ------------------------------------------------------------- acciones */
+function siguienteMano(){
+  decMano=[];
+  var r=M.empiezaMano(G);
+  if(r.error==="sinFichas"){ pinta(); return; }
+  guarda(); pinta(); programaBot();
+}
+function heroeActua(tipo, total){
+  var o=M.opciones(G); if(!o || o.i!==0) return;
+  var An=analisisActual();
+  var t=tipo; if(t==="sube" && !o.subir) t=o.pasar?"pasa":"paga";
+  var hizo = t==="retira" ? "retirarte" : t==="pasa" ? "pasar" : t==="paga" ? "pagar "+o.falta
+           : (o.apMax===0 ? "apostar " : "subir a ")+Math.max(o.minT, Math.min(o.maxT, total));
+  if(An){
+    var coincide = An.rec.tipo===t || (An.rec.tipo==="pasa" && t==="paga" && o.falta===0);
+    decMano.push({calle:G.mano.calle, hizo:hizo, rec:An.rec.txt, coincide:coincide, eq:An.eq, nec:An.nec, falta:An.falta, An:An});
+    ST.dec++; if(coincide) ST.coinc++;
+  }
+  M.actua(G, t, total);
+  guarda(); pinta(); programaBot();
+}
+function programaBot(){
+  clearTimeout(timer);
+  var m=G && G.mano; if(!m || m.fin) return;
+  if(m.turno===0) return;
+  timer=setTimeout(function(){
+    if(!G || !G.mano || G.mano.fin || G.mano.turno===0) return;
+    var d=M.decideBot(G); M.actua(G, d.tipo, d.total);
+    guarda(); pinta(); programaBot();
+  }, VEL[A.vel]||750);
+}
+
+/* ------------------------------------------------------------ configurar */
+function pintaConf(){
+  var h='<div class="lbl">Cuántos rivales</div><div class="pick" id="pqNB">';
+  for(var i=1;i<=5;i++) h+='<button data-v="'+i+'"'+(conf.nBots===i?' class="on"':'')+'>'+i+'</button>';
+  h+='</div><div class="pqRivales">';
+  for(i=0;i<conf.nBots;i++){
+    h+='<div class="pqRivFila"><b>'+NOMBRES[i]+'</b><select data-i="'+i+'" aria-label="Estilo de '+NOMBRES[i]+'">';
+    EST_ORDEN.forEach(function(e){ h+='<option value="'+e+'"'+(conf.est[i]===e?' selected':'')+'>'+M.ESTILOS[e].nom+'</option>'; });
+    h+='</select><span class="sub">'+esc(M.ESTILOS[conf.est[i]].desc)+'</span></div>';
+  }
+  h+='</div><div class="lbl">Fichas de cada uno al empezar (ciegas 1/2)</div><div class="pick" id="pqCbb">';
+  [[50,"50 ciegas"],[100,"100 ciegas"],[200,"200 ciegas"]].forEach(function(x){ h+='<button data-v="'+x[0]+'"'+(conf.cbb===x[0]?' class="on"':'')+'>'+x[1]+'</button>'; });
+  h+='</div>'+pickAjustes()+'<button class="pqBig" id="pqEmpieza">Empezar</button>';
+  el("pqConf").innerHTML=h;
+  el("pqNB").querySelectorAll("button").forEach(function(b){ b.onclick=function(){ conf.nBots=+b.dataset.v; pintaConf(); }; });
+  el("pqCbb").querySelectorAll("button").forEach(function(b){ b.onclick=function(){ conf.cbb=+b.dataset.v; pintaConf(); }; });
+  el("pqConf").querySelectorAll("select").forEach(function(s){ s.onchange=function(){ conf.est[+s.dataset.i]=s.value; pintaConf(); }; });
+  enlazaAjustes(el("pqConf"));
+  el("pqEmpieza").onclick=function(){
+    var bots=[]; for(var k=0;k<conf.nBots;k++) bots.push({nom:NOMBRES[k], est:conf.est[k]});
+    G=M.nuevaPartida({bots:bots, sb:1, bb:2, fichas:conf.cbb*2});
+    ST={dec:0, coinc:0}; decMano=[];
+    siguienteMano();
+  };
+}
+function pickAjustes(){
+  var h='<div class="lbl">Análisis</div><div class="pick" data-aj="ayuda">'+
+    '<button data-v="siempre"'+(A.ayuda==="siempre"?' class="on"':'')+'>Siempre a la vista</button>'+
+    '<button data-v="despues"'+(A.ayuda==="despues"?' class="on"':'')+'>Después de decidir (modo examen)</button></div>';
+  h+='<div class="lbl">Velocidad de los bots</div><div class="pick" data-aj="vel">';
+  [["lenta","Lenta"],["normal","Normal"],["rapida","Rápida"]].forEach(function(x){ h+='<button data-v="'+x[0]+'"'+(A.vel===x[0]?' class="on"':'')+'>'+x[1]+'</button>'; });
+  return h+'</div>';
+}
+function enlazaAjustes(raiz){
+  raiz.querySelectorAll("[data-aj]").forEach(function(p){
+    p.querySelectorAll("button").forEach(function(b){ b.onclick=function(){
+      A[p.dataset.aj]=b.dataset.v; guarda();
+      p.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
+      if(G) pinta();
+    }; });
+  });
+}
+function arma(id, fn){
+  var b=el(id);
+  if(armado===id){ clearTimeout(armadoT); armado=null; b.classList.remove("armado"); fn(); return; }
+  armado=id; b.classList.add("armado"); b.dataset.txt=b.textContent; b.textContent="Toca otra vez para confirmar";
+  clearTimeout(armadoT); armadoT=setTimeout(function(){ armado=null; b.classList.remove("armado"); b.textContent=b.dataset.txt; }, 3500);
+}
+
+/* ======================================================= grabar pantalla */
+var REC={stream:null, video:null, lienzo:null, ctx:null, intervalo:null, ultimo:null, grabador:null, trozos:[], url:null,
+         cmp:{n:0, campos:{cartas:[0,0], cifras:[0,0], boton:[0,0], turno:[0,0]}, fallos:[]}, verLee:false, guardar:false, err:""};
+var puedeGrabar = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+
+function empiezaGrabar(){
+  REC.err="";
+  var op={video:{frameRate:5}, audio:false, preferCurrentTab:true, selfBrowserSurface:"include", surfaceSwitching:"include"};
+  navigator.mediaDevices.getDisplayMedia(op).then(function(st){
+    REC.stream=st;
+    var v=document.createElement("video"); v.muted=true; v.playsInline=true; v.srcObject=st;
+    v.play().catch(function(){});
+    REC.video=v;
+    REC.lienzo=document.createElement("canvas"); REC.ctx=REC.lienzo.getContext("2d", {willReadFrequently:true});
+    st.getVideoTracks()[0].addEventListener("ended", paraGrabar);
+    if(REC.guardar && window.MediaRecorder){
+      REC.trozos=[]; if(REC.url){ URL.revokeObjectURL(REC.url); REC.url=null; }
+      try{
+        REC.grabador=new MediaRecorder(st);
+        REC.grabador.ondataavailable=function(e){ if(e.data && e.data.size) REC.trozos.push(e.data); };
+        REC.grabador.onstop=function(){ var b=new Blob(REC.trozos, {type:"video/webm"}); REC.url=URL.createObjectURL(b); REC.tam=b.size; pintaVision(); };
+        REC.grabador.start(1000);
+      }catch(e){ REC.grabador=null; }
+    }
+    REC.intervalo=setInterval(procesa, 700);
+    pintaVision();
+  }).catch(function(e){
+    REC.err = e && e.name==="NotAllowedError" ? "Has cancelado la grabación o el navegador no ha dado permiso." : "No se ha podido empezar a grabar: "+(e && e.message || e);
+    pintaVision();
+  });
+}
+function paraGrabar(){
+  clearInterval(REC.intervalo); REC.intervalo=null;
+  if(REC.grabador && REC.grabador.state!=="inactive"){ try{ REC.grabador.stop(); }catch(e){} }
+  REC.grabador=null;
+  if(REC.stream) REC.stream.getTracks().forEach(function(t){ t.stop(); });
+  REC.stream=null; REC.video=null;
+  if(A.fuente==="camara"){ A.fuente="juego"; }
+  pinta(); pintaVision();
+}
+function procesa(){
+  var v=REC.video; if(!v || !v.videoWidth) return;
+  var tAntes=tPintado, Vref=ultimaV;
+  var w=v.videoWidth, h=v.videoHeight;
+  if(REC.lienzo.width!==w || REC.lienzo.height!==h){ REC.lienzo.width=w; REC.lienzo.height=h; }
+  REC.ctx.drawImage(v, 0, 0);
+  var img=REC.ctx.getImageData(0,0,w,h);
+  var R=VIS.lee(img);
+  REC.ultimo=R; REC.dim=[w,h];
+  /* comprobar solo si la mesa llevaba quieta un rato (el vídeo llega con algo de retraso) */
+  var ahora=Date.now();
+  if(R.ok && Vref && tAntes===tPintado && ahora-tPintado>900) compara(R, Vref);
+  if(REC.verLee) pintaDebug(img, R);
+  pintaVision();
+  if(A.fuente==="camara") el("pqAna").innerHTML=htmlVisionAnalisis();
+}
+function igualCartas(a, b){
+  if(a===b) return true;
+  if(!a || !b || a==="dorso" || b==="dorso") return false;
+  return a[0]===b[0] && a[1]===b[1];
+}
+function compara(R, V){
+  var C=REC.cmp, f=[];
+  var nota=function(campo, ok, txt){ C.campos[campo][1]++; if(ok) C.campos[campo][0]++; else f.push(txt); };
+  if(R.sitios.length!==V.sitios.length){ f.push("asientos: leídos "+R.sitios.length+", hay "+V.sitios.length); }
+  else {
+    R.sitios.forEach(function(s, i){
+      var t=V.sitios[i], nom=t.nom;
+      nota("cifras", s.fichas===t.fichas, nom+": fichas leídas "+s.fichas+", eran "+t.fichas);
+      nota("cifras", (s.apuesta||0)===(t.apuesta||0), nom+": apuesta leída "+(s.apuesta||0)+", era "+(t.apuesta||0));
+      nota("cartas", igualCartas(s.cartas, t.cartas), nom+": cartas leídas "+txtCartas(s.cartas)+", eran "+txtCartas(t.cartas));
+      nota("boton", s.boton===t.boton, nom+": botón "+(s.boton?"sí":"no")+", era "+(t.boton?"sí":"no"));
+      nota("turno", s.turno===t.turno, nom+": turno "+(s.turno?"sí":"no")+", era "+(t.turno?"sí":"no"));
+    });
+  }
+  for(var i=0;i<Math.max(R.mesa.length, V.mesa.length);i++) nota("cartas", R.mesa[i]===V.mesa[i], "mesa "+(i+1)+": leída "+txtCartas([R.mesa[i]])+", era "+txtCartas([V.mesa[i]]));
+  nota("cifras", (R.bote||0)===(V.bote||0), "bote leído "+R.bote+", era "+V.bote);
+  C.n++;
+  f.forEach(function(x){ C.fallos.unshift(x); });
+  C.fallos=C.fallos.slice(0,8);
+}
+function txtCartas(c){
+  if(c==null) return "ninguna"; if(c==="dorso") return "boca abajo";
+  return c.map(function(x){ return x==null ? "–" : M.nombreCarta(x); }).join(" ");
+}
+/* Análisis hecho SOLO con lo leído en la imagen */
+function analizaLeido(R){
+  if(!R || !R.ok) return {nota: R ? R.motivo : "Aún no hay imagen."};
+  var s=R.sitios, n=s.length, yo=s[0];
+  if(!yo.cartas || yo.cartas==="dorso") return {nota:"No veo tus cartas (no estás en la mano o aún no se han repartido)."};
+  var bb=G ? G.bb : 2, ib=-1;
+  s.forEach(function(x,i){ if(x.boton) ib=i; });
+  if(ib<0) return {nota:"No veo el botón del repartidor."};
+  var en=s.map(function(x){ return x.fichas>0 || !!x.cartas || x.apuesta>0; });
+  var nj=en.filter(Boolean).length;
+  var sigEn=function(i){ for(var k=1;k<=n;k++){ var j=(i+k)%n; if(en[j]) return j; } return -1; };
+  var sbI = nj===2 ? ib : sigEn(ib), bbI=sigEn(sbI);
+  var ap=s.map(function(x){ return x.apuesta||0; }), apMax=Math.max.apply(null, ap);
+  var niveles=ap.filter(function(a,i,arr){ return a>bb && arr.indexOf(a)===i; }).sort(function(a,b){ return a-b; });
+  var calle = R.mesa.length===0 ? 0 : R.mesa.length-2;
+  var cero=function(v){ return s.map(function(){ return v; }); };
+  var FG={sb:Math.max(1,bb/2), bb:bb, fichas:200, jug:s.map(function(x,i){ return {nom: i===0?"Tú":(G&&G.jug[i]?G.jug[i].nom:"Asiento "+i), est: i===0?null:"medio", stack:x.fichas||0}; }),
+          boton:ib, res:{manos:0,neto:0}};
+  var m={n:0, boton:ib, sbI:sbI, bbI:bbI, nJug:nj, en:en, fuera:s.map(function(x,i){ return i===0 ? false : !x.cartas; }),
+         allin:s.map(function(x){ return x.fichas===0 && !!x.cartas; }), ap:ap.slice(), puesto:ap.slice(), actuo:cero(false), cerro:cero(false),
+         hole:s.map(function(x,i){ return i===0 ? x.cartas : null; }), mesa:R.mesa.slice(), calle:calle, apMax:apMax,
+         subMin: Math.max(bb, niveles.length>1 ? niveles[niveles.length-1]-niveles[niveles.length-2] : apMax-bb),
+         nSub: calle===0 ? niveles.length : (apMax>0?1:0), turno:0, log:[], pre:cero(null).map(function(){ return []; }), post:cero(null).map(function(){ return []; }), fin:null};
+  m.puesto[0]+=R.bote||0;
+  FG.mano=m;
+  for(var i=1;i<n;i++){
+    if(m.fuera[i]) continue;
+    if(calle===0){
+      var lv=niveles.indexOf(ap[i]);
+      if(lv===0) m.pre[i].push({tipo:"sube", est:"medio", detras:M.detras(FG,i), n:nj});
+      else if(lv>=1) m.pre[i].push({tipo:"resube", est:"medio", detras:M.detras(FG,i), n:nj});
+    } else if(ap[i]>0){
+      var otro=ap.some(function(a,k){ return k!==i && a>0 && a<ap[i]; });
+      m.post[i].push({mesa:R.mesa.slice(), acc: otro?"sube":"apuesta", ratio:0, calle:calle});
+    }
+  }
+  var An=M.analiza(FG, 3000);
+  return {An:An, turno:yo.turno};
+}
+function htmlVisionAnalisis(){
+  var R=REC.ultimo, h='<div class="pqAnaCab">Análisis con lo que ve la grabación</div>';
+  if(!REC.stream) return h+'<p class="sub">No estás grabando.</p>';
+  var r=analizaLeido(R);
+  if(r.nota) return h+'<p class="sub">'+esc(r.nota)+'</p>';
+  if(!r.turno) h+='<p class="sub">No es tu turno: el cálculo es como si lo fuera.</p>';
+  h+=htmlAnalisis(r.An, "Leído de la imagen");
+  h+='<p class="sub">Con solo una imagen no sé lo que ha pasado antes en la mano ni el estilo de cada uno: supongo un jugador «Desconocido» y solo tengo en cuenta las apuestas que se ven ahora. Por eso puede diferir del análisis con el estado real.</p>';
+  var real = (G && G.mano && !G.mano.fin && G.mano.turno===0) ? analisisActual() : null;
+  if(real) h+='<p class="sub">Con el estado real del juego: <b>'+pct(real.eq)+'</b> y la recomendación sería <b>'+esc(real.rec.txt)+'</b>.</p>';
+  return h;
+}
+function pintaVision(){
+  var box=el("pqVis"); if(!box) return;
+  if(!puedeGrabar){
+    box.innerHTML='<div class="lbl">Grabar la pantalla</div><p class="sub">Este navegador no permite grabar la pantalla (en el móvil no se puede). Ábrelo en un ordenador con Chrome, Edge o Firefox.</p>';
+    return;
+  }
+  var h='<div class="lbl">Grabar la pantalla y leer la mesa</div>';
+  if(!REC.stream){
+    h+='<p class="sub">Al pulsar, el navegador te pregunta qué grabar: elige <b>esta pestaña</b>. La app busca la mesa en la imagen por las cuatro marcas de las esquinas, lee cartas, fichas, apuestas y botón, y puede calcular el análisis solo con eso. Solo funciona con esta mesa de práctica. La imagen no sale de tu ordenador.</p>';
+    h+='<label class="pqChk"><input type="checkbox" id="pqGuarda"'+(REC.guardar?' checked':'')+'> Guardar también el vídeo de la grabación</label>';
+    h+='<button class="pqSec" id="pqRecOn">Empezar a grabar</button>';
+    if(REC.err) h+='<p class="pqAviso">'+esc(REC.err)+'</p>';
+  } else {
+    var R=REC.ultimo;
+    h+='<div class="pqBarra"><button class="pqSec peligro" id="pqRecOff">Parar</button>'+
+       '<div class="pick" id="pqFuente"><button data-v="juego"'+(A.fuente==="juego"?' class="on"':'')+'>Análisis con el juego</button>'+
+       '<button data-v="camara"'+(A.fuente==="camara"?' class="on"':'')+'>Análisis con la imagen</button></div></div>';
+    if(!R) h+='<p class="sub">Esperando la primera imagen…</p>';
+    else if(!R.ok) h+='<p class="pqAviso">'+esc(R.motivo)+' Deja la mesa entera a la vista en la pestaña que grabas.</p>';
+    else {
+      var yo=R.sitios[0];
+      if(R.escala<0.45) h+='<p class="pqAviso">La mesa se ve pequeña en la grabación ('+num(R.escala)+' píxeles por unidad): por debajo de 0,45 empiezan los errores con las cifras. Agranda la ventana o usa la vista Escritorio.</p>';
+      h+='<p class="pqLeido">Leído en '+R.ms+' ms ('+REC.dim[0]+'×'+REC.dim[1]+' px, '+num(R.escala)+' px por unidad): '+
+         'tus cartas '+txtCartas(yo.cartas)+' · mesa '+(R.mesa.length?txtCartas(R.mesa):"vacía")+' · bote '+R.bote+
+         ' · botón: '+esc(R.sitios.filter(function(x){return x.boton;}).map(function(x){ return x.idx===0?"tú":(G&&G.jug[x.idx]?G.jug[x.idx].nom:"asiento "+x.idx); }).join(", ")||"no visto")+'</p>';
+    }
+    var C=REC.cmp, cs=C.campos;
+    if(C.n){
+      var lin=[["cartas","Cartas"],["cifras","Cifras"],["boton","Botón"],["turno","Turno"]].map(function(x){
+        var c=cs[x[0]]; return x[1]+' <b>'+(c[1]?pct(c[0]/c[1],1):"–")+'</b> ('+c[0]+'/'+c[1]+')'; });
+      h+='<div class="lbl">Modo verificación: lo leído frente a lo real</div><p class="pqVer">'+C.n+' imágenes comprobadas · '+lin.join(" · ")+'</p>';
+      if(C.fallos.length) h+='<details><summary>Últimos fallos</summary><ul class="pqRiv">'+C.fallos.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></details>';
+    }
+    h+='<label class="pqChk"><input type="checkbox" id="pqVerLee"'+(REC.verLee?' checked':'')+'> Ver lo que lee</label>';
+    if(REC.verLee) h+='<canvas id="pqDebug" class="pqDebug"></canvas>';
+  }
+  if(REC.url) h+='<p><a class="pqSec" id="pqBaja" href="'+REC.url+'" download="mesa-de-practica.webm">Descargar la grabación ('+num(REC.tam/1048576)+' MB)</a></p>';
+  var dbg=el("pqDebug"), viejo = dbg && REC.verLee ? dbg : null;
+  box.innerHTML=h;
+  if(viejo && el("pqDebug")) el("pqDebug").replaceWith(viejo);
+  var on=el("pqRecOn"); if(on) on.onclick=empiezaGrabar;
+  var off=el("pqRecOff"); if(off) off.onclick=paraGrabar;
+  var gu=el("pqGuarda"); if(gu) gu.onchange=function(){ REC.guardar=gu.checked; };
+  var vl=el("pqVerLee"); if(vl) vl.onchange=function(){ REC.verLee=vl.checked; pintaVision(); };
+  var fu=el("pqFuente"); if(fu) fu.querySelectorAll("button").forEach(function(b){ b.onclick=function(){ A.fuente=b.dataset.v; pinta(); pintaVision(); }; });
+}
+/* Miniatura en grises (sin el cian de las marcas, para no confundirse a sí misma) con lo leído encima */
+function pintaDebug(img, R){
+  var cv=el("pqDebug"); if(!cv) return;
+  var w=cv.parentNode.clientWidth||300, esc2=w/img.width, h=Math.round(img.height*esc2);
+  cv.width=w; cv.height=h; var ctx=cv.getContext("2d");
+  var tmp=document.createElement("canvas"); tmp.width=img.width; tmp.height=img.height;
+  tmp.getContext("2d").putImageData(img,0,0);
+  ctx.filter="grayscale(1) brightness(.7)"; ctx.drawImage(tmp,0,0,w,h); ctx.filter="none";
+  if(!R.ok) return;
+  var mp=R.mapa, X=function(x){ return mp.X(x)*esc2; }, Y=function(y){ return mp.Y(y)*esc2; };
+  ctx.strokeStyle="#ff5ecb"; ctx.lineWidth=1.5; ctx.fillStyle="#ff9fd6"; ctx.font="bold 11px sans-serif";
+  var caja=function(x,y,w2,h2,txt){ ctx.strokeRect(X(x),Y(y),(w2)*mp.kx*esc2,(h2)*mp.ky*esc2); if(txt) ctx.fillText(txt, X(x), Y(y)-2); };
+  var Mz=DIB.MESA;
+  for(var i=0;i<5;i++) caja(Mz.x0+i*Mz.dx, Mz.y, Mz.w, Mz.h, R.mesa[i]!=null ? M.nombreCarta(R.mesa[i]) : "");
+  caja(DIB.BOTE.cx-DIB.BOTE.w/2, DIB.BOTE.cy-DIB.BOTE.h/2, DIB.BOTE.w, DIB.BOTE.h, "bote "+R.bote);
+  R.sitios.forEach(function(s){
+    var S=DIB.SITIOS[s.sitio], C=S.cartas, F=DIB.cajaFichas(S), Ap=DIB.cajaApuesta(S);
+    caja(F.cx-F.w/2, F.cy-F.h/2, F.w, F.h, String(s.fichas)+(s.turno?" · turno":""));
+    caja(C.x, C.y, C.w*2+C.dx-C.w, C.h, txtCartas(s.cartas));
+    if(s.apuesta) caja(Ap.cx-Ap.w/2, Ap.cy-Ap.h/2, Ap.w, Ap.h, "apuesta "+s.apuesta);
+    if(s.boton){ ctx.beginPath(); ctx.arc(X(S.bt.x), Y(S.bt.y), DIB.BT_R*mp.kx*esc2, 0, Math.PI*2); ctx.stroke(); }
+  });
+}
+
+/* ------------------------------------------------------------- arranque */
+function iniciar(){
+  carga();
+  el("pqNueva").onclick=function(){ arma("pqNueva", function(){ clearTimeout(timer); G=null; decMano=[]; guarda(); pinta(); }); };
+  el("pqAjBtn").onclick=function(){ var b=el("pqAjustes"); b.hidden=!b.hidden; if(!b.hidden){ b.innerHTML=pickAjustes(); enlazaAjustes(b); } };
+  pinta(); pintaVision(); programaBot();
+  if(window.ResizeObserver){ new ResizeObserver(function(){ if(G) pintaMesa(); }).observe(el("pqMesaCol")); }
+  else window.addEventListener("resize", function(){ if(G) pintaMesa(); });
+  /* al volver a la pestaña, repintar (el tamaño puede haber cambiado mientras estaba oculta) */
+  document.querySelectorAll('nav button[data-t="sQ"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(function(){ if(G) pinta(); }, 0); }); });
+  window.addEventListener("hashchange", function(){ setTimeout(function(){ if(G && el("sQ").classList.contains("on")) pinta(); }, 0); });
+}
+/* para las pruebas */
+window.__ptPractica={M:M, DIB:DIB, VIS:VIS, estado:function(){ return G; }, vista:function(){ return ultimaV; },
+  analizaLeido:analizaLeido, pinta:pinta, heroeActua:heroeActua, siguienteMano:siguienteMano,
+  fija:function(g){ G=g; pinta(); }, ajustes:A};
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
+
 })();
 </script>
 <script>
