@@ -1,7 +1,7 @@
 {
   "name": "Poker Tutor · Texas Hold'em",
   "short_name": "Poker Tutor",
-  "description": "Asesor de manos, análisis de flop, narrador por voz y seguimiento de tu juego.",
+  "description": "Manos iniciales, análisis con la mesa, entrenador, partida con amigos y mesa de práctica.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
