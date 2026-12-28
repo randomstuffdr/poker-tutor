@@ -343,11 +343,6 @@ details.ref[open]>summary::before{transform:rotate(90deg)}
 details.ref>.in{padding:0 13px 12px}
 details.ref h2{display:none}
 
-/* ---- seccion personal ---- */
-html.sinPersonal nav button[data-t="s8"]{display:none}
-.swPers{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.swPers button{background:var(--bg3);color:var(--dim);border:1px solid var(--line);
-  border-radius:7px;padding:5px 10px;font:600 11.5px inherit;cursor:pointer;font-family:inherit;margin-left:8px}
 
 /* ---- modo pila corta dentro de "Con la mesa" ---- */
 #fkCortoBox{display:none}
@@ -920,30 +915,134 @@ html.ptAb,html.ptAb body{overflow:hidden}
 @media (min-width:641px){.ttInvita{display:none!important}}
 #ptT.inv .ttLado.solo{margin-top:12px} #ptT.inv .ttTabla,#ptT.inv .ttClas{width:100%}
 @media (max-width:420px){.ttF{font-size:14.5px!important;gap:3px!important;padding-left:4px!important;padding-right:4px!important}}
+/* ============ menú lateral y un tono por parte (v16) ============ */
+html{--tr:255,94,203;--tinta:#2a0620;--canto:#9c2579}
+html[data-sec="sP"]{--blu:#5fe0a4;--mag:#5fe0a4;--mag2:#aef3cf;--mag3:#2fae78;--tr:80,214,150;--tinta:#062417;--canto:#1d7a53;--metal:linear-gradient(180deg,#a4f5cb,#5fe0a4 48%,#35b881)}
+html[data-sec="sQ"]{--blu:#74b8ff;--mag:#74b8ff;--mag2:#bcdcff;--mag3:#3f86d6;--tr:104,172,255;--tinta:#061b33;--canto:#265d9c;--metal:linear-gradient(180deg,#b5d9ff,#74b8ff 48%,#4790e0)}
+html[data-sec="s4"]{--blu:#b9a0ff;--mag:#b9a0ff;--mag2:#ddd0ff;--mag3:#8466dd;--tr:170,140,255;--tinta:#190b3a;--canto:#5a3fae;--metal:linear-gradient(180deg,#d9ccff,#b9a0ff 48%,#9277e6)}
+html[data-sec="s9"]{--blu:#ffae6b;--mag:#ffae6b;--mag2:#ffd7b3;--mag3:#d97f38;--tr:255,164,92;--tinta:#331701;--canto:#9c5620;--metal:linear-gradient(180deg,#ffd6ad,#ffae6b 48%,#ec8e45)}
+html[data-sec="s7"]{--blu:#5cd9d4;--mag:#5cd9d4;--mag2:#aef0ed;--mag3:#2fa29d;--tr:82,212,206;--tinta:#04282a;--canto:#1f7975;--metal:linear-gradient(180deg,#aef3ef,#5cd9d4 48%,#37b3ae)}
+html[data-sec="s8"]{--blu:#ff9a94;--mag:#ff9a94;--mag2:#ffcfcb;--mag3:#d9645e;--tr:255,138,130;--tinta:#360a07;--canto:#9e403b;--metal:linear-gradient(180deg,#ffcdc9,#ff9a94 48%,#ea766f)}
+body{background-image:
+    radial-gradient(900px 460px at 60% -80px, rgba(var(--tr),.17), transparent 66%),
+    radial-gradient(760px 400px at 108% 6%, rgba(var(--tr),.09), transparent 62%),
+    linear-gradient(180deg,#1b1526 0%, #17131f 42%, #131019 100%)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){ h2{background:linear-gradient(92deg,var(--mag2),var(--mag) 60%);-webkit-background-clip:text;background-clip:text} }
+.card{border-color:rgba(var(--tr),.2);background-image:linear-gradient(168deg,rgba(var(--tr),.13),rgba(var(--tr),.025) 42%,rgba(var(--tr),.04))}
+.cols2>.card+.card,.card:nth-of-type(even){background-color:#1f1c30;border-color:rgba(var(--tr),.14);background-image:linear-gradient(168deg,rgba(var(--tr),.07),rgba(127,176,255,.045))}
+.note{background:linear-gradient(95deg,rgba(var(--tr),.17),rgba(var(--tr),.05));border-left-color:var(--mag)}
+#menu nav button.on,.pick button.on,.fkgrid button.on,.modeSw button.on,#grid .cell.on{background-color:var(--mag)!important;color:var(--tinta)!important;border-color:var(--mag2)!important;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 4px 16px -5px rgba(var(--tr),.6)}
+nav button:not(.on):hover,.pick button:not(.on):hover{border-color:rgba(var(--tr),.5)}
+#sQ .pqBig,#sP .ptBig{color:var(--tinta);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 3px 0 var(--canto),0 14px 26px -12px rgba(var(--tr),.65)}
+#sQ .pqB.sube{color:var(--tinta);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 3px 0 var(--canto),0 12px 22px -10px rgba(var(--tr),.6)}
+#ptT .ttG.su{color:var(--tinta);border-color:var(--mag2)}
+
+/* barra de arriba (móvil) */
+body>header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;max-width:none!important;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));
+  background:linear-gradient(180deg,rgba(var(--tr),.2),rgba(var(--tr),.07)),#1b1526;border-bottom:1px solid rgba(var(--tr),.3)}
+#mnB{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:13px;border:1px solid rgba(var(--tr),.45);background:rgba(var(--tr),.16);color:#fff;font-family:inherit;font-weight:700;font-size:15px;line-height:1;cursor:pointer}
+#mnB svg{width:20px;height:20px}
+body>header h1{font-size:17px;line-height:1.2;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#donde{display:block;font-size:12.5px;font-weight:600;color:var(--mag2)}
+/* el menú */
+#menu{position:fixed;inset:0 auto 0 0;z-index:50;width:min(304px,86vw);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px max(14px,env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#2a2140,#1c1629 60%);border-right:1px solid rgba(214,170,255,.2);box-shadow:20px 0 50px -20px #000;transform:translateX(-102%);visibility:hidden}
+#menu nav,html.wide #menu nav{position:static;display:block;overflow:visible;padding:0!important;max-width:none;margin:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+#menu .mnG{margin:16px 8px 6px;font-size:12.5px;font-weight:700;color:#b9a9c9}
+#menu .mnG:first-child{margin-top:4px}
+#menu nav button{--c:255,94,203;display:grid;grid-template-columns:38px 1fr;gap:0 11px;align-items:center;width:100%;min-height:52px;margin:0 0 5px;padding:6px 10px 6px 7px;text-align:left;white-space:normal;border-radius:14px;
+  border:1px solid rgba(var(--c),.2);background:rgba(var(--c),.075);color:#f1e8f7;font-size:15px;line-height:1.2}
+#menu nav button i{display:grid;place-items:center;grid-row:1/3;width:38px;height:38px;border-radius:11px;background:rgba(var(--c),.2);color:rgb(var(--c))}
+#menu nav button svg{width:21px;height:21px} #menu nav button span{align-self:end} #menu nav button small{align-self:start;font-size:12px;font-weight:500;color:#bcaecb}
+#menu nav button.on small{color:inherit;opacity:.86} #menu nav button.on i{background:rgba(255,255,255,.42);color:inherit}
+#menu button[data-t=sI]{--c:255,132,214} #menu button[data-t=s0]{--c:255,110,206} #menu button[data-t=s4]{--c:185,160,255} #menu button[data-t=s9]{--c:255,174,107}
+#menu button[data-t=s7]{--c:92,217,212} #menu button[data-t=s8]{--c:255,154,148} #menu button[data-t=sP]{--c:95,224,164} #menu button[data-t=sQ]{--c:116,184,255}
+#menu .mnPie{margin-top:auto;padding:16px 8px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:#b9a9c9} #menu .modeSw{margin:0} #menu .modeSw button{min-height:36px}
+#mnVelo{position:fixed;inset:0;z-index:45;background:rgba(10,6,18,.62);opacity:0;visibility:hidden}
+html.mnAb #menu{transform:none;visibility:visible} html.mnAb #mnVelo{opacity:1;visibility:visible} html.mnAb body{overflow:hidden}
+#mnB:focus-visible,#menu button:focus-visible,.inC:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){#menu{transition:transform .22s cubic-bezier(.2,.8,.3,1),visibility .22s} #mnVelo{transition:opacity .2s,visibility .2s} body>header h1{animation:none}}
+@media (min-width:900px){
+  body{padding-left:256px} #menu{width:256px;transform:none;visibility:visible;box-shadow:none;padding-top:72px} #mnVelo,#mnB,#donde{display:none}
+  body>header{position:fixed;left:0;top:0;z-index:51;width:255px;height:66px;padding:0 16px;background:#2f2548;border-bottom:1px solid rgba(214,170,255,.2)} body>header h1{font-size:18px}
+  main{padding:26px 24px}
+}
+@media (min-width:900px) and (max-height:780px){#menu nav button{min-height:44px;padding-top:3px;padding-bottom:3px} #menu .mnG{margin-top:9px}}
+
+@media (max-width:899px){#menu .mnPie{display:none}}
+/* portada */
+.inG{display:grid;gap:12px;margin:14px 0 6px} @media (min-width:700px){.inG{grid-template-columns:1fr 1fr}}
+.inC{--c:95,224,164;display:grid;grid-template-columns:58px 1fr;gap:3px 14px;align-content:center;min-height:118px;padding:16px;border-radius:20px;text-decoration:none;color:#fff;border:1px solid rgba(var(--c),.42);
+  background:linear-gradient(150deg,rgba(var(--c),.3),rgba(var(--c),.09)),#1d1829;box-shadow:var(--sube)}
+.inC:hover{border-color:rgb(var(--c))} .inC i{grid-row:1/3;align-self:center;display:grid;place-items:center;width:58px;height:58px;border-radius:17px;background:rgba(var(--c),.24);color:rgb(var(--c))} .inC svg{width:31px;height:31px}
+.inC b{align-self:end;font-size:18.5px;line-height:1.2} .inC span{font-size:14px;line-height:1.35;color:#dfd3e9}
+.inM{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px} .inM .inC{min-height:62px;grid-template-columns:40px 1fr;padding:10px 12px;border-radius:15px} .inM .inC i{grid-row:1;width:40px;height:40px;border-radius:12px} .inM .inC svg{width:22px;height:22px} .inM .inC b{align-self:center;font-size:15px}
+
+/* entrar en la mesa */
+.ptDos{display:grid;gap:10px;margin:4px 0 12px} @media (min-width:560px){.ptDos{grid-template-columns:1fr 1fr}}
+.ptDos button{display:grid;grid-template-columns:44px 1fr;gap:1px 12px;align-items:center;min-height:78px;padding:11px 14px;text-align:left;border-radius:17px;border:2px solid rgba(var(--tr),.24);background:rgba(var(--tr),.07);color:#f4ecf8;font:inherit;cursor:pointer}
+.ptDos button i{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:rgba(var(--tr),.18);color:var(--mag2)} .ptDos svg{width:25px;height:25px}
+.ptDos b{align-self:end;font-size:16px;line-height:1.2} .ptDos small{align-self:start;font-size:13px;line-height:1.35;color:#cfc2da}
+.ptDos button[aria-pressed=true]{border-color:var(--mag);background:rgba(var(--tr),.24)} .ptDos button[aria-pressed=true] i{background:var(--metal);color:var(--tinta)}
+.ptPasos{counter-reset:p;list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px} .ptPasos li{counter-increment:p;display:grid;grid-template-columns:32px 1fr;gap:11px;align-items:center;line-height:1.4}
+.ptPasos li::before{content:counter(p);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(var(--tr),.24);color:var(--mag2);font-weight:800}
+.ptUne{display:flex;gap:8px;margin-top:8px} .ptUne input{flex:1;min-width:0;min-height:48px}
+.ttEntra{display:grid;grid-template-columns:minmax(120px,168px) 1fr;gap:4px 14px;align-items:center;margin-bottom:12px;padding:12px;border-radius:18px;background:rgba(95,224,164,.12);border:1px solid rgba(95,224,164,.42)}
+.ttEntra .ttQr{width:100%;margin:0;border:0;cursor:pointer;border-radius:14px;padding:3px} .ttEntra h3{margin:0 0 4px;font-size:19px;line-height:1.2} .ttEntra p{margin:0;font-size:14.5px;line-height:1.4;color:#e3d8ec} .ttEntra p+p{margin-top:6px}
+.ttEntra .ttP{grid-column:1/-1;margin-top:8px} .ttEntra.sin{grid-template-columns:1fr}
+.ttCod{text-align:center;font-size:14px;color:#d9cbe6} .ttCod b{font-size:18px;letter-spacing:.06em;color:#fff}
+#ptT #ttMov{border-color:rgba(95,224,164,.55);background:#23594e;color:#e6fff3}
+
+/* importar manos */
+.mgImp{display:grid;gap:10px;margin:10px 0} @media (min-width:560px){.mgImp{grid-template-columns:1fr 1fr}}
+.mgImp button{--c:255,120,110;min-height:66px;padding:10px 14px;border-radius:16px;border:1px solid rgba(var(--c),.55);background:linear-gradient(160deg,rgba(var(--c),.34),rgba(var(--c),.13));color:#fff;font-family:inherit;font-weight:700;font-size:16.5px;line-height:1.3;text-align:left;cursor:pointer;box-shadow:var(--sube)}
+.mgImp button small{display:block;font-weight:500;font-size:13px;color:#eadfea} .mgImp button.wx{--c:255,190,110} .mgImp button:active{transform:translateY(2px)}
+#mgCarga.suelta{outline:3px dashed var(--mag);outline-offset:-6px}
+.mgRes{margin-top:10px;padding:11px 13px;border-radius:13px;background:rgba(95,224,164,.13);border:1px solid rgba(95,224,164,.36)} .mgRes.ojo{background:rgba(232,177,60,.13);border-color:rgba(232,177,60,.4)} .mgRes p{margin:0} .mgRes p+p{margin-top:5px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="hrow"><h1><span class="mark" aria-hidden="true"><b class="sp">♠</b><b class="hr">♥</b></span>Poker Tutor · Texas Hold'em</h1><div class="modeSw" id="modeSw"><button data-v="compact">Móvil</button><button data-v="wide">Escritorio</button></div></div>
-  <p>Manos iniciales · Análisis de flop · Entrenador · Tu juego · Partida con amigos · Mesa de práctica</p>
+  <button id="mnB" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16M4 12h16M4 17.500h16"/></svg>Menú</button>
+  <h1><span class="mark" aria-hidden="true"><b class="sp">♠</b><b class="hr">♥</b></span>Poker Tutor<span id="donde"></span></h1>
 </header>
-
-<nav>
-  <button class="on" data-t="s0" data-slug="asesor">Antes del flop</button>
-  <button data-t="s4" data-slug="mi-mano">Con la mesa</button>
-  <button data-t="s9">Entrenador</button>
-  <button data-t="s8">Mi juego</button>
-  <button data-t="s7">Diccionario</button>
-  <button data-t="sP" data-slug="partida">Partida con amigos</button>
-  <button data-t="sQ" data-slug="practica">Mesa de práctica</button>
+<div id="mnVelo"></div>
+<aside id="menu" aria-label="Menú">
+<nav aria-label="Partes de la app">
+  <button data-t="sI" data-slug="inicio"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.500a.5.5 0 0 1-.5-.5z"/></svg></i><span style="grid-row:1/3;align-self:center">Inicio</span></button>
+  <p class="mnG">Jugar</p>
+  <button data-t="sP" data-slug="partida"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8.500" r="3.200"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2.500 19.500c0-3.300 2.400-5.500 5.500-5.500s5.500 2.200 5.500 5.500M15.500 14.200c3.300-.6 6 1.300 6 4.800"/></svg></i><span>Partida con amigos</span><small>Cartas de verdad, cada uno con su móvil</small></button>
+  <button data-t="sQ" data-slug="practica"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.500" ry="6.500"/><path d="M9 9.500h2.500v5H9zM13 9.500h2.500v5H13z"/></svg></i><span>Mesa de práctica</span><small>Contra la máquina, sin dinero</small></button>
+  <p class="mnG">Aprender</p>
+  <button data-t="s0" data-slug="asesor"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="9.500" height="14" rx="2"/><path d="m15.500 6.200 3.700 1a1.600 1.600 0 0 1 1.100 2l-2.600 9.300a1.600 1.600 0 0 1-2 1.100M8.200 9.500c1.500 1.600 2.300 2.300 2.300 3.300a1.200 1.200 0 0 1-2.300.4 1.200 1.200 0 0 1-2.200-.4c0-1 .8-1.700 2.200-3.300z"/></svg></i><span>Antes del flop</span><small>Qué manos jugar</small></button>
+  <button data-t="s4" data-slug="mi-mano"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span>Con la mesa</span><small>Si pagar, subir o retirarte</small></button>
+  <button data-t="s9" data-slug="entrenador"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><span>Entrenador</span><small>Ejercicios cortos</small></button>
+  <button data-t="s7" data-slug="diccionario"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg></i><span>Diccionario</span><small>Qué significa cada palabra</small></button>
+  <p class="mnG">Tus partidas</p>
+  <button data-t="s8" data-slug="mi-juego"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v10.500M8 10.500l4 4 4-4M4 15.500V19a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 20 19v-3.500"/></svg></i><span>Mi historial</span><small>Importa de PokerStars y Winamax</small></button>
 </nav>
+<div class="mnPie"><span>Vista</span><div class="modeSw" id="modeSw"><button data-v="compact">Estrecho</button><button data-v="wide">Ancho</button></div></div>
+</aside>
 
 <main>
 
 
+<!-- ============ INICIO ============ -->
+<section id="sI" class="on">
+  <h2>¿Qué quieres hacer?</h2>
+  <div class="inG">
+    <a class="inC" href="#partida" style="--c:95,224,164"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8.500" r="3.200"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2.500 19.500c0-3.300 2.400-5.500 5.500-5.500s5.500 2.200 5.500 5.500M15.500 14.200c3.300-.6 6 1.300 6 4.800"/></svg></i><b>Jugar con amigos</b><span>Con cartas de verdad. La tablet lleva la mesa y cada uno apuesta desde su móvil.</span></a>
+    <a class="inC" href="#practica" style="--c:116,184,255"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.500" ry="6.500"/><path d="M9 9.500h2.500v5H9zM13 9.500h2.500v5H13z"/></svg></i><b>Practicar contra la máquina</b><span>Sin dinero, y te digo qué haría yo en cada mano.</span></a>
+    <a class="inC" href="#asesor" style="--c:255,110,206"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="9.500" height="14" rx="2"/><path d="m15.500 6.200 3.700 1a1.600 1.600 0 0 1 1.100 2l-2.600 9.300a1.600 1.600 0 0 1-2 1.100M8.200 9.500c1.500 1.600 2.300 2.300 2.300 3.300a1.200 1.200 0 0 1-2.300.4 1.200 1.200 0 0 1-2.200-.4c0-1 .8-1.700 2.200-3.300z"/></svg></i><b>Saber si juego una mano</b><span>Toca tus dos cartas y te digo qué hacer.</span></a>
+    <a class="inC" href="#mi-juego" style="--c:255,154,148"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v10.500M8 10.500l4 4 4-4M4 15.500V19a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 20 19v-3.500"/></svg></i><b>Importar mi historial</b><span>Tus manos de PokerStars o Winamax, con lo que haces bien y lo que te cuesta.</span></a>
+  </div>
+  <h2>También tienes</h2>
+  <div class="inM"><a class="inC" href="#mi-mano" style="--c:185,160,255"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><b>Con la mesa</b></a><a class="inC" href="#entrenador" style="--c:255,174,107"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><b>Entrenador</b></a><a class="inC" href="#diccionario" style="--c:92,217,212"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg></i><b>Diccionario</b></a></div>
+</section>
+
 <!-- ============ 0. ASESOR ============ -->
-<section id="s0" class="on">
+<section id="s0">
   <h2>Antes del flop</h2>
   <p>Elige mesa, posición y situación, y toca <b>tus 2 cartas</b> en la rejilla. ¿Ya hay cartas en la mesa? Ve a <a href="#mi-mano">Con la mesa</a>.</p>
 
@@ -1533,8 +1632,25 @@ html.ptAb,html.ptAb body{overflow:hidden}
 @media(max-width:560px){.tscroll table{min-width:520px}}
 </style>
 <section id="s8">
-  <h2>Mi juego</h2>
-  <p>Tus partidas, medidas. Todo sale de los archivos de historial de PokerStars.</p>
+  <h2>Mi historial</h2>
+  <div class="card" id="mgCarga">
+    <p style="margin:0" id="mgCargaTxt"></p>
+    <div class="mgImp"><button id="mgPS">Importar de PokerStars<small>Elige uno o varios archivos .txt</small></button><button id="mgWX" class="wx">Importar de Winamax<small>Elige uno o varios archivos .txt</small></button></div>
+    <div class="pick">
+      <button id="mgDirB" style="flex:0 0 auto">Importar una carpeta entera</button>
+      <button id="mgDemoBtn" style="flex:0 0 auto;display:none">Ver el ejemplo</button>
+      <button id="mgBorrarBtn" style="flex:0 0 auto;display:none">Borrar lo importado</button>
+    </div>
+    <input id="mgFile" type="file" accept=".txt,.log,text/plain" multiple hidden>
+    <input id="mgDir" type="file" webkitdirectory multiple hidden>
+    <div id="mgCargaOut"></div>
+    <details><summary>¿Dónde están mis archivos?</summary>
+      <p class="sub"><b>PokerStars.</b> En los ajustes del programa del ordenador, busca el historial de manos. Ahí se activa guardarlo en tu equipo y se ve la carpeta. Ponlo en inglés, que es como lo sé leer.</p>
+      <p class="sub"><b>Winamax.</b> En el ordenador suele estar en Documentos, dentro de <code>Winamax Poker/accounts/tu cuenta/history</code>.</p>
+      <p class="sub">En el móvil, pásate antes los archivos desde el ordenador.</p>
+    </details>
+    <p class="sub" style="margin-top:8px">Tus manos <b>no salen de este dispositivo</b>.</p>
+  </div>
 
   <div class="stats">
     <div class="stat"><div class="n" id="mgAvg">–</div><div class="k" data-tip="La media de tus notas, dando más peso a las partidas con más manos. Mide <b>decisiones</b>, no resultados: se puede ganar un torneo con nota baja."><span>nota media<br>sobre 100</span></div></div>
@@ -1546,18 +1662,6 @@ html.ptAb,html.ptAb body{overflow:hidden}
   <h2>Según el tipo de partida</h2>
   <p>El tipo sale de tu archivo, no del nombre de la partida.</p>
   
-  <div class="card" id="mgCarga">
-    <div class="lbl">Tus manos</div>
-    <p class="sub" style="margin:4px 0 8px" id="mgCargaTxt"></p>
-    <div class="pick">
-      <button id="mgCargaBtn" style="flex:0 0 auto">Cargar mis manos</button>
-      <button id="mgDemoBtn" style="flex:0 0 auto;display:none">Volver a los datos de ejemplo</button>
-      <button id="mgBorrarBtn" style="flex:0 0 auto;display:none">Borrar lo cargado</button>
-    </div>
-    <input id="mgFile" type="file" accept=".txt,.log,text/plain" multiple style="display:none">
-    <div id="mgCargaOut"></div>
-    <p class="sub" style="margin-top:8px">Tu historial <b>no sale de este dispositivo</b>.</p>
-  </div>
   <div class="mgcats" id="mgCats"></div>
 
   <h2>Evolución</h2>
@@ -1625,7 +1729,7 @@ html.ptAb,html.ptAb body{overflow:hidden}
 <!-- ============ PARTIDA CON AMIGOS ============ -->
 <section id="sP">
   <h2>Partida con amigos</h2>
-  <p class="sub" style="margin-bottom:8px">Para jugar con cartas y fichas de verdad. Apuntas las apuestas en la tableta y te dice qué le toca a cada uno. Se guarda en este dispositivo.</p>
+  <p class="sub" style="margin-bottom:8px">Con cartas de verdad. La app lleva las apuestas, los turnos y las cuentas.</p>
   <div class="pick" id="ptVista">
     <button data-v="mesa" class="on">Mesa</button>
     <button data-v="caja">Caja</button>
@@ -1666,7 +1770,6 @@ html.ptAb,html.ptAb body{overflow:hidden}
   La tabla de <b>jugada final con 7 cartas</b> es la única cifra <b>simulada</b>: 2.000.000 de manos aleatorias, margen de error &lt; ±0,07 puntos al 95 %.<br><br>
   Los <b>puntos Chen</b> aplican la fórmula de Bill Chen publicada en thepokerbank.com; verificada contra sus 5 ejemplos (AKs=12, TT=10, 75s=6, 72o=−1, AA=20).<br><br>  Las <b>equities por número de jugadores</b> son simulación propia: 20.000 repartos por mano, con 8 rivales de cartas aleatorias y las 5 comunitarias; de cada reparto se leen a la vez todos los tamaños de mesa. Margen ≈ ±0,4 puntos. Los botes repartidos se dividen entre los ganadores. Son <b>rivales al azar</b>: en la práctica quien sigue en el bote tiene mejores cartas que la media, así que la equity real es algo menor.<br><br>  Los <b>% de apertura por posición</b> son exactos: cuentan las combinaciones del rango definido sobre 1.326. El rango en sí es convención. Los rangos de <b>mesa de 4 y de 3</b> se añadieron el 21/08/2026 siguiendo el mismo criterio: cuanto menos gente, más manos se abren.<br><br>  Las <b>tablas de manos iniciales y de posición</b> no son cálculos: son convenciones estratégicas de uso común y admiten discusión.
 </div></details>
-<div class="swPers"><b>Mi juego</b> puntúa tus partidas de PokerStars.<button id="swPers">Mostrar</button></div>
 </footer>
 
 <script>
@@ -1870,7 +1973,7 @@ var GLOS=[
 ["Fuga (leak)","Un error que repites sistemáticamente y que te va costando fichas poco a poco, aunque no lo notes en una mano suelta.","estadisticas"],
 ["Mesa corta (6-max)","Mesa de 6 jugadores. Al haber menos gente, se juegan más manos que en una de 9.","mesa"],
 ["Mesa llena (full ring)","Mesa de 9 jugadores. Hay que jugar mucho más selectivo: cuantos más rivales, más probable que alguien tenga algo bueno.","mesa"],
-["Historial de manos","El archivo de texto que PokerStars guarda con todo lo que pasó en cada mano. Es lo que leo para analizar tu juego.","estadisticas"]
+["Historial de manos","El archivo de texto que PokerStars o Winamax guardan con todo lo que pasó en cada mano. Es lo que leo para analizar tu juego.","estadisticas"]
 ];
 var GC={acciones:"Acciones",basico:"Lo básico",posicion:"Posiciones",calles:"Rondas y cartas",manos:"Tipos de mano",numeros:"Números",estadisticas:"Estadísticas",mesa:"Tipos de mesa"};
 function drawGlos(f){
@@ -4230,7 +4333,7 @@ pinta(); pintaVozBtn();
 </script>
 <script>
 (function(){
-var btns=[].slice.call(document.querySelectorAll('nav button'));
+var btns=[].slice.call(document.querySelectorAll('#menu nav button'));
 // Cada pestana tiene una direccion propia (#entrenador, #mi-mano...). Asi el boton
 // "atras" funciona, al recargar sigues donde estabas, y se puede compartir el enlace
 // de una seccion concreta -- util para ensenarla en clase.
@@ -4254,6 +4357,10 @@ function activa(b, scroll){
   b.classList.add('on');
   var sec=document.getElementById(b.dataset.t);
   if(sec) sec.classList.add('on');
+  btns.forEach(function(x){ x===b?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'); });
+  document.documentElement.dataset.sec=b.dataset.t;
+  document.getElementById('donde').textContent=b.querySelector('span').textContent;
+  if(window.__menu) window.__menu(false);
   if(scroll) window.scrollTo({top:0,behavior:'instant'});
 }
 function desdeHash(scroll){
@@ -4304,35 +4411,19 @@ window.addEventListener('hashchange',function(){
   if(aplicando) return;
   normaliza(true);
 });
+/* el menú en móviles y tabletas en vertical: se abre con el botón y se cierra al elegir, fuera o con Esc */
+(function(){
+  var H=document.documentElement, b=document.getElementById('mnB'), m=document.getElementById('menu'), an=matchMedia('(min-width:900px)');
+  function fijo(){ var ab=H.classList.contains('mnAb'); if(an.matches && ab){ H.classList.remove('mnAb'); ab=false; b.setAttribute('aria-expanded','false'); } document.querySelector('main').inert=ab; }
+  window.__menu=function(on){ var ab=H.classList.contains('mnAb'); if(on===ab) return; H.classList.toggle('mnAb',on); b.setAttribute('aria-expanded',on); fijo();
+    if(on){ var x=m.querySelector('button.on'); if(x) setTimeout(function(){ x.focus(); },30); } else b.focus({preventScroll:true}); };
+  b.onclick=function(){ window.__menu(!H.classList.contains('mnAb')); };
+  document.getElementById('mnVelo').onclick=function(){ window.__menu(false); };
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') window.__menu(false); });
+  an.addEventListener('change',fijo);
+})();
 // al abrir: si la direccion trae seccion, esa; si no, la primera
 normaliza(false);
-})();
-</script>
-<script>
-(function(){
-  var H=document.documentElement, LL="pt.personal";
-  function leer(){ try{ return localStorage.getItem(LL)==="1"; }catch(e){ return false; } }
-  function pinta(on){
-    H.classList.toggle("sinPersonal", !on);
-    var b=document.getElementById("swPers");
-    if(b) b.textContent = on ? "Ocultar" : "Mostrar";
-  }
-  var on=leer();
-  // Si alguien llega con el enlace directo a la seccion, se muestra: ha venido a eso.
-  if((location.hash||"")==="#mi-juego") on=true;
-  pinta(on);
-  // tambien si el hash cambia sin recargar (un enlace dentro de la propia app)
-  window.addEventListener("hashchange",function(){
-    if((location.hash||"")==="#mi-juego" && !on){ on=true; pinta(true); }
-  });
-  var b=document.getElementById("swPers");
-  if(b) b.onclick=function(){
-    on=!on;
-    try{ localStorage.setItem(LL, on?"1":"0"); }catch(e){}
-    pinta(on);
-    if(!on && document.querySelector('nav button[data-t="s8"]').classList.contains("on"))
-      document.querySelector("nav button").click();
-  };
 })();
 </script>
 <script>
@@ -4352,7 +4443,7 @@ normaliza(false);
 <script>
 (function(){
 /* ============================================================================
-   Lector de historiales de PokerStars, en el propio navegador.
+   Lector de historiales de PokerStars y Winamax, en el propio navegador.
    Reproduce la misma rúbrica que usé en Python para las partidas de ejemplo,
    con una diferencia declarada: NO calcula el criterio 6 (pagos después del
    flop), que necesita simular la equidad contra un rango. Las partidas que
@@ -4538,9 +4629,64 @@ function analiza(txt, HERO){
           betsPct:bets.map(function(x){return x.pct;}),
           tipo:(torneo?("Torneo #"+torneo):("Cash "+ciegas)),
           mesa:(nMesas>1?(nMesas+" mesas"):(seats?seats+" jug.":"—")),
-          res:n+" manos leídas", fecha:fecha, orden:(f?f[1]+f[2]+f[3]+f[4]:"")};
+          res:n+(n===1?" mano leída":" manos leídas"), fecha:fecha, orden:(f?f[1]+f[2]+f[3]+f[4]:"")};
 }
 function red(x){ return Math.round(x*10)/10; }
+
+/* ---------- qué archivo es y de qué sala ----------
+   El lector entiende el texto de PokerStars. Una mano de Winamax se pasa antes a esa
+   forma. Formato de Winamax: manos de dinero publicadas en pastebin.com/QyfE3bCc y
+   clubpoker.net (tema 221148). La cabecera de los torneos no está comprobada con un archivo real. */
+function manosWinamax(txt){
+  var out=[], otras=0;
+  txt.replace(/^\uFEFF/,"").replace(/\r/g,"").split(/\n(?=Winamax Poker - )/).forEach(function(b){
+    var L=b.trim().split("\n"), c=L[0].match(/^Winamax Poker - (.+?) - HandId: #?([\w-]+) - (.+?) \(([^)]*)\) - (\d{4}\/\d\d\/\d\d \d\d:\d\d:\d\d)/);
+    if(!c) return;
+    if(!/hold.?em/i.test(c[3])){ otras++; return; }
+    var cz=c[4].replace(/[^\d.,\/]/g,"").replace(/,/g,".").split("/").slice(-2), eur=/€/.test(c[4])?"€":/\$/.test(c[4])?"$":"";
+    if(cz.length<2) return;
+    var trn=/^Tournament/.test(c[1]), nomT=(c[1].match(/"([^"]*)"/)||[])[1]||"", mesa=null, nomes=[], res=[], pri=[], hole=false, cartas="", fuera=false;
+    function din(x){ return x.replace(/([\d.,]+)\s?(€|\$)/g,function(q,n,m){ return m+n.replace(",","."); }); }
+    L.slice(1).forEach(function(l){
+      l=l.replace(/\s+$/,""); var m;
+      if((m=l.match(/^Table: '(.*)' (\d+)-max.*Seat #(\d+) is the button/))){ mesa=m; return; }
+      if(!hole && (m=l.match(/^Seat (\d+): (.+) \(([\d.,]+)\s?(?:€|\$)?(?:, [^()]*)?\)$/))){ nomes.push(m[2]); pri.push("Seat "+m[1]+": "+m[2]+" ("+eur+m[3].replace(",",".")+" in chips)"); return; }
+      if((m=l.match(/^Dealt to (.+) \[(.+)\]$/))){ cartas=l; return; }
+      if(l.indexOf("*** ANTE")===0) return;
+      if(l.indexOf("*** PRE-FLOP")===0){ hole=true; res.push("*** HOLE CARDS ***"); if(cartas) res.push(cartas); return; }
+      if(l.indexOf("*** SUMMARY")===0) fuera=true;
+      if(l.indexOf("***")===0 || fuera){ res.push(l); return; }
+      var q=nomes.filter(function(n){ return l.indexOf(n+" ")===0; }).sort(function(x,y){ return y.length-x.length; })[0];
+      if(!q) return;
+      l=din(l.slice(q.length+1)).replace(/^posts ante /,"posts the ante ");
+      (hole?res:pri).push(q+": "+l);
+    });
+    if(!mesa || !hole || !nomes.length) return;
+    var t=mesa[1].match(/^(.*)\((\d+)\)#(\d+)$/), nm=t?t[2]+" "+(+t[3]+1):mesa[1];
+    out.push("PokerStars Hand #"+c[2]+": "+(trn?"Tournament #"+(t?t[2]:"0")+", ":"")+"Hold'em No Limit "+(trn?"- Level I ("+cz.join("/")+")":"("+eur+cz[0]+"/"+eur+cz[1]+")")+" - "+c[5]+"\n"+
+      "Table '"+nm.replace(/'/g,"")+"' "+mesa[2]+"-max Seat #"+mesa[3]+" is the button\n"+pri.join("\n")+"\n"+res.join("\n"));
+    out.titulo=trn?(nomT||"torneo"):"Cash "+c[4].replace(/\./g,",");
+  });
+  out.otras=otras; return out;
+}
+/* devuelve {r:resultado} o {no:motivo} */
+function leeArchivo(t){
+  var sala="PokerStars", tit=null;
+  if(/^\uFEFF?\s*Winamax Poker - Tournament summary/i.test(t)) return {no:"resumen"};
+  if(/^\uFEFF?\s*Winamax Poker - /.test(t)){
+    sala="Winamax"; var w=manosWinamax(t); if(!w.length) return {no:w.otras?"variante":"raro"}; tit=w.titulo; t=w.join("\n\n\n");
+  } else {
+    if(!/PokerStars/.test(t.slice(0,4000))) return {no:"raro"};
+    t=t.replace(/^\uFEFF/,"").replace(/\r/g,"").split(/\n\s*\n\s*\n+/);
+    var ho=t.filter(function(b){ return b.trim().indexOf("PokerStars")===0 && /Hold'em/.test(b.slice(0,300)); });
+    if(!ho.length) return {no:/Omaha|Stud|Razz|Draw/.test(t.join("").slice(0,4000))?"variante":/Dealt to/.test(t.join(""))?"raro":"sinmanos"};
+    t=ho.join("\n\n\n");
+  }
+  var H=heroDe(t); if(!H) return {no:"sinmanos"};
+  var r=analiza(t,H); if(!r) return {no:"sinmanos"};
+  r.sala=sala; r.una=(t.match(/Hand #([\w-]+)/)||[])[1]||""; if(sala==="Winamax") r.tipo="Winamax · "+tit;
+  return {r:r};
+}
 
 /* ---------- agregado ---------- */
 function agrega(ses){
@@ -4597,48 +4743,69 @@ function estado(){
   var hay=CACHE && CACHE.s.length;
   txt.innerHTML = hay
     ? "Viendo <b>tu historial</b>: "+CACHE.s.length+(CACHE.s.length===1?" partida, ":" partidas, ")+CACHE.tot.n+" manos."
-    : "Ves <b>partidas inventadas</b>, de ejemplo. Carga tus archivos de PokerStars y verás las tuyas.";
+    : "Lo de abajo es <b>un ejemplo inventado</b>. Importa tus manos y verás las tuyas.";
   document.getElementById("mgDemoBtn").style.display = hay?"":"none";
   document.getElementById("mgBorrarBtn").style.display = hay?"":"none";
 }
 function repinta(){ if(window.__mgPinta) window.__mgPinta(); estado(); }
 
-document.getElementById("mgCargaBtn").onclick=function(){ document.getElementById("mgFile").click(); };
-document.getElementById("mgFile").onchange=function(e){
-  var fs=[].slice.call(e.target.files), out=document.getElementById("mgCargaOut");
-  if(!fs.length) return;
-  out.innerHTML='<p class="sub">Leyendo '+fs.length+' archivo'+(fs.length>1?"s":"")+'…</p>';
-  var lineas=[], hechos=0;
-  fs.forEach(function(f){
-    var rd=new FileReader();
-    rd.onload=function(){
-      var t=String(rd.result||""), h=hash(t), HERO=heroDe(t), r=null;
-      if(!HERO) lineas.push('<div class="sub" style="color:var(--ylw)">'+f.name+' — no encuentro la línea “Dealt to”: ¿es un historial de PokerStars?</div>');
-      else {
-        try{ r=analiza(t,HERO); }
-        catch(err){ lineas.push('<div class="sub" style="color:var(--red)">'+f.name+' — no he podido leerlo: '+err.message+'</div>'); r=null; }
-        if(!r) lineas.push('<div class="sub" style="color:var(--ylw)">'+f.name+' — sin manos tuyas con decisión</div>');
-        else {
-          r.hash=h; r.archivo=f.name;
-          guardaSesion(r);
-          lineas.push('<div class="sub"><b style="color:var(--tx)">'+f.name+'</b> — '+r.n+' manos · nota '+r.score+' <span style="color:var(--dim2)">('+r.tipo+')</span></div>');
-        }
-      }
-      if(++hechos===fs.length){
-        out.innerHTML=lineas.join("");
-        todas().then(function(ss){ CACHE = ss.length?agrega(ss):null; repinta(); })
-               .catch(function(err){ out.innerHTML+='<div class="sub" style="color:var(--red)">No he podido guardarlo: '+err.message+'</div>'; });
-      }
-    };
-    rd.onerror=function(){ lineas.push('<div class="sub" style="color:var(--red)">'+f.name+' — no se pudo leer</div>');
-      if(++hechos===fs.length) out.innerHTML=lineas.join(""); };
-    rd.readAsText(f);
+function txEsc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function pl(n,a,b){ return n.toLocaleString("es-ES")+" "+(n===1?a:b); }
+function leeTexto(f){ return new Promise(function(si,no){ var rd=new FileReader(); rd.onload=function(){ si(String(rd.result||"")); }; rd.onerror=function(){ no(rd.error); }; rd.readAsText(f); }); }
+function importa(fs){
+  var out=document.getElementById("mgCargaOut"), total=fs.length;
+  fs=fs.filter(function(f){ return /\.(txt|log)$/i.test(f.name) || /^text\//.test(f.type); });
+  if(!total) return Promise.resolve();
+  var no={ya:0,resumen:0,variante:0,raro:total-fs.length,sinmanos:0,error:0}, ok=[], det=[], falloG=null;
+  function pon(i){ out.innerHTML='<p class="sub">Leyendo '+(i+1)+' de '+fs.length+'…</p>'; }
+  return todas().catch(function(){ return []; }).then(function(ya){
+    return fs.reduce(function(p,f,i){ return p.then(function(){ if(i%5===0) pon(i); return leeTexto(f); }).then(function(t){
+      var x=leeArchivo(t); if(!x.r){ no[x.no]++; return; }
+      var r=x.r; r.hash=hash(t); r.archivo=f.name;
+      /* el mismo archivo con más manos sustituye al de antes, para no contarlas dos veces */
+      var viejos=ya.concat(ok).filter(function(s){ return s.hash!==r.hash && r.una && s.una===r.una && s.sala===r.sala; });
+      if(viejos.some(function(s){ return s.n>r.n; })){ no.ya++; return; }
+      ok=ok.filter(function(s){ return viejos.indexOf(s)<0 && s.hash!==r.hash; }); ok.push(r);
+      return Promise.all(viejos.map(function(s){ return borraUna(s.hash); })).then(function(){ return guardaSesion(r); }).catch(function(e){ falloG=e; });
+    }).catch(function(){ no.error++; }); },Promise.resolve());
+  }).then(function(){
+    var m=ok.reduce(function(a,s){ return a+s.n; },0), h="", s=[];
+    if(ok.length){ var ps=ok.filter(function(x){ return x.sala==="PokerStars"; }).length, wx=ok.length-ps;
+      h='<div class="mgRes" role="status"><p><b>'+pl(m,"mano leída","manos leídas")+'</b> de '+pl(ok.length,"partida","partidas")+(ps&&wx?' ('+ps+' de PokerStars y '+wx+' de Winamax)':wx?' de Winamax':' de PokerStars')+'.</p>'; }
+    else h='<div class="mgRes ojo" role="status"><p>'+(no.ya?'<b>Esas manos ya las tenías.</b></p>':'<b>No he encontrado manos en '+(total===1?"ese archivo":"esos archivos")+'.</b> Mira abajo dónde los guarda cada sala. El historial tiene que estar en inglés.</p>');
+    if(no.ya && ok.length) s.push(pl(no.ya,"ya lo tenías","ya los tenías"));
+    if(no.resumen) s.push(pl(no.resumen,"es el resumen de un torneo","son resúmenes de torneos"));
+    if(no.variante) s.push(pl(no.variante,"es de otro juego, no de Hold'em","son de otros juegos, no de Hold'em"));
+    if(no.sinmanos) s.push(pl(no.sinmanos,"no trae cartas tuyas","no traen cartas tuyas"));
+    if(no.raro) s.push(pl(no.raro,"no es un historial que conozca","no son historiales que conozca"));
+    if(no.error) s.push(pl(no.error,"no se ha podido leer","no se han podido leer"));
+    if(s.length && (ok.length||no.ya||total>1)) h+='<p class="sub">Me he saltado '+pl((ok.length?no.ya:0)+no.resumen+no.variante+no.sinmanos+no.raro+no.error,"archivo","archivos")+'. '+s.join(", ")+'.</p>';
+    if(falloG) h+='<p class="sub">No he podido guardarlo en este dispositivo. Al cerrar la app tendrás que volver a importarlo.</p>';
+    h+='</div>';
+    if(ok.length) h+='<details><summary>Ver partida a partida</summary>'+ok.map(function(r){ return '<div class="sub"><b style="color:var(--tx)">'+txEsc(r.tipo)+'</b>, '+r.fecha+'. '+pl(r.n,"mano","manos")+', nota '+r.score+'</div>'; }).join("")+'</details>';
+    out.innerHTML=h;
+    return todas().catch(function(){ return ok; }).then(function(ss){ if(falloG && !ss.length) ss=ok; CACHE=ss.length?agrega(ss):null; repinta(); });
   });
-  e.target.value="";
-};
+}
+function borraUna(h){ return tx("readwrite").then(function(st){ return new Promise(function(si,no){ var r=st.delete(h); r.onsuccess=function(){si()}; r.onerror=function(){no(r.error)}; }); }); }
+(function(){
+  var f=document.getElementById("mgFile"), d=document.getElementById("mgDir"), c=document.getElementById("mgCarga"), ocupado=false;
+  function va(l){ if(ocupado||!l.length) return; ocupado=true; var fin=function(){ ocupado=false; }; importa([].slice.call(l)).then(fin,fin); }
+  document.getElementById("mgPS").onclick=document.getElementById("mgWX").onclick=function(){ f.click(); };
+  f.onchange=function(){ va([].slice.call(f.files)); f.value=""; };
+  d.onchange=function(){ va([].slice.call(d.files)); d.value=""; };
+  document.getElementById("mgDirB").onclick=function(){ d.click(); };
+  /* en móviles y tabletas no se puede elegir una carpeta entera */
+  if(!("webkitdirectory" in d) || !matchMedia("(pointer:fine)").matches) document.getElementById("mgDirB").style.display="none";
+  c.addEventListener("dragover",function(e){ e.preventDefault(); c.classList.add("suelta"); });
+  c.addEventListener("dragleave",function(e){ if(!c.contains(e.relatedTarget)) c.classList.remove("suelta"); });
+  c.addEventListener("drop",function(e){ e.preventDefault(); c.classList.remove("suelta"); va(e.dataTransfer.files); });
+})();
+/* para las pruebas */
+window.__mgLee=leeArchivo;
 document.getElementById("mgDemoBtn").onclick=function(){
   CACHE=null; repinta();
-  document.getElementById("mgCargaOut").innerHTML='<p class="sub">Volviendo a los datos de ejemplo. Tus archivos siguen guardados: pulsa “Cargar mis manos” y vuelve a elegirlos, o recarga la página.</p>';
+  document.getElementById("mgCargaOut").innerHTML='<p class="sub">Esto es el ejemplo. Tus manos siguen guardadas y vuelven al recargar la página.</p>';
 };
 document.getElementById("mgBorrarBtn").onclick=function(){
   borraTodo().then(function(){ CACHE=null; repinta();
@@ -8007,7 +8174,7 @@ function pintaMesa(){
   if(P.cerrada){ box.innerHTML='<div class="note">La partida está cerrada. Tienes el reparto del dinero en la pestaña <b>Caja</b>.</div>'+
      '<div class="ptBar"><button class="ptSec" data-act="nuevaPartida">Empezar otra partida</button></div>'; return; }
   box.innerHTML='<div class="ptBar"><button class="ptBig" data-act="abreT">Abrir la mesa táctil <small style="display:block;font-weight:600;font-size:12px;opacity:.85">'+
-    (P.mano?'La mano '+P.mano.n+' está a medias':'A pantalla completa, para la tableta')+'</small></button><button class="ptSec" data-act="terminar">Terminar partida</button></div>'+
+    (P.mano?'La mano '+P.mano.n+' está a medias':'A pantalla completa, para la tablet')+'</small></button><button class="ptSec" data-act="invita">Invitar a la mesa</button><button class="ptSec" data-act="terminar">Terminar partida</button></div>'+
     '<div class="ptSvg" id="ptSvg">'+mesaSvg()+'</div>'+
     (P.hist.length?'<p class="sub">Lleváis '+P.hist.length+' mano'+(P.hist.length===1?'':'s')+'.</p>':'');
 }
@@ -8161,6 +8328,7 @@ function alClick(ev){
   if(/^i[A-Z]/.test(a)) return alInicio(a,b);
   if(!P) return;
   if(a==="abreT") return abreT();
+  if(a==="invita"){ abreT(); return accionRed("moviles"); }
   if(a==="recompra"){ compra(id, Math.round(P.conf.eur*100)); return pinta(); }
   if(a==="otraCompra"){ P.otra = P.otra===id ? null : id; pinta(); var o=el("ptOtraEur"); if(o) o.focus(); return; }
   if(a==="otraOk"){ var v=dec((el("ptOtraEur")||{}).value); if(v>0){ compra(id, Math.round(v*100)); } P.otra=null; guarda(); return pinta(); }
@@ -8504,12 +8672,12 @@ function tDescanso(){
   }
   if(sng && conFichas().length===1)
     return h+'<div class="ttTurno cj" style="'+tj(conFichas()[0].id)+'"><span>Fin de la partida</span><b>Gana '+esc(conFichas()[0].nom)+'</b><small>Se reparten '+euros(bolsa())+'</small></div>'+tClasif()+'<div class="ttAcc uno"><button class="ttG su" data-tt="premios">Terminar y repartir los premios</button></div>';
+  h+=tEntra();
   if(pj.length>=2){
     var bt=pj.indexOf(P.boton)>=0?P.boton:siguiente(P.boton,pj), sb=pj.length===2?bt:siguiente(bt,pj), bb=siguiente(sb,pj);
     h+='<div class="ttTurno"><span>Siguiente mano</span><b>Reparte '+esc(nom(bt))+'</b><small>Pone '+fmt(P.conf.sb)+' '+esc(nom(sb))+' y '+fmt(P.conf.bb)+' '+esc(nom(bb))+'</small></div>';
     h+='<div class="ttAcc uno"><button class="ttG su" data-tt="reparte">Empezar la mano</button></div>';
   } else h+=sng?'<div class="ttTurno"><b>Falta gente en la mesa</b><small>Toca a quien descansa para que vuelva.</small></div>':'<div class="ttTurno"><b>Solo queda un jugador con fichas</b><small>Apunta una recompra o pulsa “Terminar”.</small></div>';
-  h+='<div class="ttFilaP"><button class="ttP ttInvita" data-tt="moviles">Que cada uno juegue desde su móvil</button></div>';
   var md=P.modoMano||"vivo";
   h+='<div class="ttSeg" role="group" aria-label="Cómo apuntar"><button data-tt="modo" data-m="vivo" aria-pressed="'+(md==="vivo")+'">Jugada a jugada</button><button data-tt="modo" data-m="res" aria-pressed="'+(md==="res")+'">Solo el resultado</button></div>';
   h+='<div class="ttCiegas"><span>Ciegas</span><button class="ttR" data-tt="ciega" data-n="-1" aria-label="Bajar las ciegas">−</button><b>'+fmt(P.conf.sb)+' / '+fmt(P.conf.bb)+'</b><button class="ttR" data-tt="ciega" data-n="1" aria-label="Subir las ciegas">+</button></div>';
@@ -8646,7 +8814,7 @@ function relojTxt(){ var r=P.reloj; if(!r) return ''; var n=masCiegas([P.conf.sb
   return '<b>'+(r.corre?'':'❚❚ ')+mmss(quedaNivel())+'</b><small>'+(r.corre?'luego '+fmt(n[0])+' / '+fmt(n[1]):'en pausa')+'</small>'; }
 
 /* --------------------------------------------------------------- partida nueva */
-var S0={tipo:"sng", eur:"10", fichas:"1000", sb:"5", bb:"10", cada:15, rec:0, nprem:2, pct:[65,35]};
+var S0={mov:1, tipo:"sng", eur:"10", fichas:"1000", sb:"5", bb:"10", cada:15, rec:0, nprem:2, pct:[65,35]};
 function ajustesInicio(){ var a={}; try{ a=JSON.parse(localStorage.getItem("pt.ajustes.v1"))||{}; }catch(e){}
   var s={jug:[], boton:0, sel:null}; Object.keys(S0).forEach(function(k){ s[k]=a[k]!=null?a[k]:S0[k]; });
   if(!Array.isArray(s.pct)||s.pct.length!==s.nprem) s.pct=PCT[s.nprem=2].slice(); else s.pct=s.pct.slice();
@@ -8655,9 +8823,15 @@ function nombreLibre(l){ var q=1; while(l.indexOf("Jugador "+q)>=0) q++; return 
 function maxPrem(){ return Math.max(1,Math.min(4,S.jug.length-1)); }
 function ponPremios(n){ S.nprem=Math.max(1,Math.min(maxPrem(),n)); S.pct=PCT[S.nprem].slice(); }
 function opciones(q,l,v){ return '<div class="ptOps" role="group">'+l.map(function(o){ var on=String(o[0])===String(v); return '<button class="ptChip'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="iOp" data-q="'+q+'" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join("")+'</div>'; }
+var IC_TB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M11 16h2"/></svg>', IC_MV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg>', IC_QR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM20 14v3M17 20h3v-.5M14 20v-.5"/></svg>';
+function dosBot(a,v,on,ic,t,x,q){ return '<button data-act="'+a+'" data-v="'+v+'"'+(q?' data-q="'+q+'"':'')+' aria-pressed="'+on+'"><i>'+ic+'</i><b>'+t+'</b><small>'+x+'</small></button>'; }
 function pintaInicio(){
   if(!S) S=ajustesInicio();
-  var sng=S.tipo==="sng", h='<div class="ptIni"><div class="card"><h3 style="margin-top:2px">Nueva partida</h3>';
+  var sng=S.tipo==="sng", h='<div class="ptDos">'+dosBot("iUne","0",!S.une,IC_TB,'Llevo la mesa','Este aparato apunta las apuestas de todos')+dosBot("iUne","1",!!S.une,IC_QR,'Me uno a una mesa','Un amigo ya la tiene montada')+'</div>';
+  if(S.une) return h+'<div class="card"><h3 style="margin-top:2px">Entrar en la mesa de un amigo</h3><ol class="ptPasos"><li>En su tablet, que pulse “Invitar”. Sale un código.</li><li>Apunta a ese código con la cámara de tu móvil y abre el enlace.</li><li>Toca tu nombre. Ya puedes apostar desde aquí.</li></ol>'+
+    '<div class="lbl">¿La cámara no lo lee?</div><div class="ptUne"><input class="ptTxt" id="ptCod" placeholder="Escribe o pega el código" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Código de la mesa"><button class="ptSec" data-act="iEntra">Entrar</button></div><p class="sub" id="ptCodNo" role="status" style="margin-top:6px"></p></div>';
+  h+='<div class="lbl">¿Dónde apuesta cada uno?</div><div class="ptDos">'+dosBot("iOp",1,!!S.mov,IC_MV,'Cada uno en su móvil','Al empezar sale un código para que entren','mov')+dosBot("iOp",0,!S.mov,IC_TB,'Todo en este aparato','Se lo vais pasando. No hace falta internet','mov')+'</div>';
+  h+='<div class="ptIni"><div class="card"><h3 style="margin-top:2px">Nueva partida</h3>';
   h+=opciones("tipo",[["sng","Eliminación con premios"],["cash","Con recompras, fichas con valor"]],S.tipo);
   h+='<p class="sub" style="margin-top:8px">'+(sng?'Sit and go. Todos empezáis con las mismas fichas, quien se queda sin ellas cae y el dinero se reparte entre los primeros puestos.':
      'Cada ficha vale dinero. Se puede recomprar cuando se quiera y al final cada uno cobra lo que tenga.')+'</p>';
@@ -8694,7 +8868,12 @@ function notaCiegas(){ var e=el("ptINota"); if(!e) return; var sb=ent(S.sb), bb=
   if(bb>0) t+=' La ficha más pequeña que necesitáis es la de '+fmt(fichaMinima(sb,bb,S.cada>0,ent(S.fichas)))+'.';
   e.textContent=t; }
 function alInicio(a,b){
-  var d=b.dataset; leeInicio();
+  var d=b.dataset;
+  if(a==="iEntra"){ var z=el("ptCod").value.trim().toLowerCase(), c=(/mesa=([a-z0-9]+)/.exec(z)||[])[1]||z.replace(/[^a-z0-9]/g,"");
+    if(c.length!==10){ el("ptCodNo").textContent="El código tiene 10 letras y números. Está debajo del dibujo, en la tablet."; return; }
+    location.href=location.pathname+"?mesa="+c; return; }
+  if(!S.une) leeInicio();
+  if(a==="iUne") S.une=d.v==="1";
   if(a==="iPaso"){
     if(d.q==="njug"){ if(+d.n>0){ if(S.jug.length<10) S.jug.push(nombreLibre(S.jug)); } else if(S.jug.length>2) S.jug.pop();
       if(S.boton>=S.jug.length) S.boton=0; if(S.nprem>maxPrem()) ponPremios(S.nprem); return pintaMesa(); }
@@ -8728,7 +8907,8 @@ function empiezaPartida(){
   S.jug.forEach(function(n){ P.jug.push({id:nuevoId(), nom:n, stack:fi, compras:[{cent:Math.round(eur*100), fichas:fi, t:Date.now()}], fuera:false, seVa:false, salida:0}); });
   P.boton=P.jug[S.boton].id;
   var g={jug:S.jug}; Object.keys(S0).forEach(function(k){ g[k]=S[k]; }); try{ localStorage.setItem("pt.ajustes.v1",JSON.stringify(g)); }catch(e){}
-  apuntaHabituales(S.jug); S=null; recolocaMoviles(); guarda(); pinta(); abreT();
+  apuntaHabituales(S.jug); var mov=S.mov; S=null; recolocaMoviles(); if(!mov && Red) dejaCompartir(); guarda(); pinta(); abreT();
+  if(mov) accionRed("comparte");
 }
 setInterval(tic,1000);
 
@@ -8762,7 +8942,7 @@ function dejaCompartir(){
 }
 function otraVez(f,ms){ clearTimeout(redOtra); redOtra=setTimeout(f,ms); }
 function ponEstado(e){ if(redEstado===e) return; redEstado=e; repinta(); }
-function repinta(){ if(!T.abierta) return; if(T.hoja && T.hoja.que==="moviles") pintaT(); else { var b=el("ttMov"); if(b) b.innerHTML=txtMov(); } }
+function repinta(){ if(!T.abierta) return; if(T.hoja && T.hoja.que==="moviles" || !T.hoja && el("ttQrIn")) pintaT(); else { var b=el("ttMov"); if(b) b.innerHTML=txtMov(); } }
 function abreRed(){
   if(!Red || peer) return; ponEstado("abriendo");
   libreria("libPeer","Peer").then(function(){
@@ -8830,21 +9010,29 @@ function recolocaMoviles(){
   if(!Red) return; var v=Red.sitios, n={}; Object.keys(v).forEach(function(k){ P.jug.forEach(function(j){ if(j.nom===v[k].nom && !n[j.id]) n[j.id]=v[k]; }); });
   Red.sitios=n; Red.t=Date.now(); cons.forEach(function(c){ c.jid=null; Object.keys(n).forEach(function(k){ if(n[k].clave===c.clave) c.jid=k; }); }); guardaRed(); difunde();
 }
-function txtMov(){ return Red?'Móviles <span class="ttNum'+(redEstado==="lista"?'':' mal')+'">'+cons.length+'</span>':'Móviles'; }
+function txtMov(){ return Red?'Invitar <span class="ttNum'+(redEstado==="lista"?'':' mal')+'">'+cons.filter(function(c){ return c.jid; }).length+'</span>':'Invitar'; }
+function dibujaQr(){ if(!window.qrcode) return ''; var z=window.qrcode(0,"M"); z.addData(enlace()); z.make(); return z.createSvgTag({cellSize:4,margin:12,scalable:true}); }
+function estadoRed(){ return redEstado==="lista"?'Apuntad con la cámara del móvil y abrid el enlace.':redEstado==="abriendo"?'Preparando la conexión…':'Sin conexión. Lo sigo intentando, y mientras podéis apuntar aquí.'; }
+/* entre mano y mano: el código a la vista hasta que hayan entrado todos */
+function tEntra(){
+  if(Inv) return ''; var js=P.jug.filter(function(j){ return !j.seVa; }), en=js.filter(function(j){ return conectado(j.id); }), faltan=js.length-en.length;
+  if(!Red) return '<button class="ttP" data-tt="comparte" style="margin:0 0 12px">Que cada uno apueste desde su móvil</button>';
+  if(P.hist.length && en.length || !faltan) return '<button class="ttP ttInvita" data-tt="moviles" style="margin:0 0 12px">Invitar a la mesa ('+en.length+' dentro)</button>';
+  return '<div class="ttEntra" id="ttQrIn"><button class="ttQr" data-tt="moviles" aria-label="Ver el código más grande">'+dibujaQr()+'</button><div><h3>Entrad con el móvil</h3><p class="ttEst '+redEstado+'" style="text-align:left">'+estadoRed()+'</p>'+
+    '<p role="status">'+(en.length?'<b>'+en.length+' de '+js.length+' dentro.</b> '+(faltan===1?'Falta ':'Faltan ')+js.filter(function(j){ return !conectado(j.id); }).map(function(j){ return esc(j.nom); }).slice(0,4).join(", ")+(faltan>4?' y '+(faltan-4)+' más':'')+'.':'Quien no entre puede apostar desde aquí.')+'</p></div></div>';
+}
 function hojaMoviles(){
-  var h='<h3>Cada uno desde su móvil</h3>';
-  if(!Red) return h+'<p>Tus amigos escanean un código, eligen quiénes son y marcan sus apuestas en su móvil. Las cartas siguen siendo de verdad.</p><p>Esta tablet lleva la partida. Tiene que seguir abierta y con internet.</p>'+
-    '<button class="ttG su" data-tt="comparte">Compartir la partida</button><button class="ttG" data-tt="hojaNo">Ahora no</button></div>';
-  var u=enlace(), q=window.qrcode?(function(){ var z=window.qrcode(0,"M"); z.addData(u); z.make(); return z.createSvgTag({cellSize:4,margin:12,scalable:true}); })():'';
-  h+='<div class="ttQr" role="img" aria-label="Código para entrar en la partida">'+q+'</div>'+
-    '<p class="ttEst '+redEstado+'" role="status">'+(redEstado==="lista"?'Lista. Que lo escaneen con la cámara.':redEstado==="abriendo"?'Preparando la conexión…':'Sin conexión. Lo sigo intentando, y mientras podéis apuntar aquí.')+'</p>'+
+  var h='<h3>Invitar a la mesa</h3>';
+  h+='<div class="ttQr" role="img" aria-label="Código para entrar en la partida">'+dibujaQr()+'</div>'+
+    '<p class="ttEst '+redEstado+'" role="status">'+estadoRed()+'</p>'+
+    '<p class="ttCod">O escribe este código en “Me uno a una mesa” <b>'+Red.cod.slice(0,5)+' '+Red.cod.slice(5)+'</b></p>'+
     '<div class="ttDos"><button class="ttP" data-tt="'+(navigator.share?'pasaEnlace':'copiaEnlace')+'">'+(T.copiado?'Copiado':navigator.share?'Mandar el enlace':'Copiar el enlace')+'</button></div>';
   if(P) h+='<ul class="ttQuien">'+P.jug.filter(function(j){ return !j.seVa; }).map(function(j){ var s=Red.sitios[j.id], on=conectado(j.id);
     return '<li style="'+tj(j.id)+'"><span><i class="pto"></i>'+esc(j.nom)+'</span><small class="'+(on?'pos':'')+'">'+(on?'en su móvil':s?'desconectado':'desde la tablet')+'</small>'+(s?'<button class="ttP" data-tt="sueltaSitio" data-id="'+j.id+'" aria-label="Soltar el sitio de '+esc(j.nom)+'">Soltar</button>':'')+'</li>'; }).join("")+'</ul>';
   return h+'<button class="ttG no" data-tt="noComparte">'+(T.arma==="noComparte"?'Toca otra vez: el enlace dejará de valer':'Dejar de compartir')+'</button><button class="ttG" data-tt="hojaNo">Cerrar</button></div>';
 }
 function accionRed(a,id){
-  if(a==="moviles"){ T.hoja={que:"moviles"}; T.copiado=false; if(Red) libreria("libQr","qrcode").then(pintaT,pintaT); pintaT(); return true; }
+  if(a==="moviles"){ T.hoja={que:"moviles"}; T.copiado=false; if(!Red) comparte(); libreria("libQr","qrcode").then(pintaT,pintaT); pintaT(); return true; }
   if(a==="comparte"){ libreria("libQr","qrcode").then(pintaT,pintaT); comparte(); pintaT(); return true; }
   if(a==="noComparte"){ if(T.arma!==a){ T.arma=a; pintaT(); return true; } T.arma=null; T.hoja=null; dejaCompartir(); pintaT(); return true; }
   if(a==="sueltaSitio"){ delete Red.sitios[id]; cons.forEach(function(c){ if(c.jid===id) c.jid=null; }); guardaRed(); difunde(); pintaT(); return true; }
