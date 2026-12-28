@@ -858,6 +858,32 @@ html.ptAb,html.ptAb body{overflow:hidden}
 .ttGan{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
 .ttN{min-height:58px;padding:6px 10px;border-radius:14px;border:2px solid #6b578a;background:#44365f;font-weight:700;font-size:17px;line-height:1.2} .ttN small{display:block;font-size:13px;color:#d9cbe6}
 .ttN.on{background:#23694f;border-color:#8be0bd} .ttN.on small{color:#d5f5e6}
+/* montones de fichas y aviso de ciegas */
+.fiM{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}
+.fi1{display:inline-flex;align-items:center;gap:6px}
+.fi1 i,.fiDen i{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#4a3a66;border:3px dashed #cdb8ee;color:#fff;font:800 13px/1 system-ui,sans-serif;font-style:normal;box-shadow:0 2px 5px #0006}
+.fi1 b{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fiL{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ttCobra>div .fiM,.ttCobra>div .fiNo{grid-column:1/3}
+.fiNo{display:block;margin-top:6px;font-size:14px;color:#ffd3a8}
+.fiCaja{margin-bottom:12px}
+.fiAb{margin-top:10px}
+.fiDen{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:10px}
+.fiDen label{display:flex;align-items:center;gap:8px}
+.fiDen .ptNum{width:100%;min-width:0}
+.ptAv2{margin:10px 0 8px;padding:9px 12px;border-radius:12px;background:#4b3324;border:1px solid #a8754c;color:#ffe2c6;font-size:15px}
+#ptAl{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none}
+#ptAl::before{content:"";position:absolute;inset:0;background:#ff7a3d;opacity:0;animation:ptParp .9s ease-in-out 4}
+#ptAl>div{position:relative;display:grid;justify-items:center;gap:2px;padding:22px 34px;border-radius:26px;background:#3a1c12;border:3px solid #ffb088;color:#fff;text-align:center;box-shadow:0 18px 60px #000a}
+#ptAl span{font-size:22px;font-weight:700;color:#ffd9c2} #ptAl b{font-size:clamp(44px,11vw,84px);line-height:1.05;font-variant-numeric:tabular-nums} #ptAl small{font-size:17px;color:#ffd9c2}
+@keyframes ptParp{0%,100%{opacity:0}45%,60%{opacity:.85}}
+@media (prefers-reduced-motion:reduce){#ptAl::before{animation:none;opacity:.55}}
+@media (max-width:380px){#sP .ptPaso input.ptNum{width:82px}#sP .ptPaso .ptSec{min-width:46px}#sP .ptPrem .ptPaso{gap:4px}#sP .ptPrem .ptVal{min-width:58px}}
+i.v1{background:#f3eee0!important;border-color:#2f57b8!important;color:#23479f!important}
+i.v5{background:#a83a2c!important;border-color:#f3cfc8!important}
+i.v10{background:#1f5c4f!important;border-color:#bfe3d8!important}
+i.v25{background:#2f4590!important;border-color:#c5d0f5!important}
+i.v50{background:#1b1b1f!important;border-color:#c9c9d2!important}
 .ttCobra>span{font-size:14px;color:#c9b8d8} .ttCobra>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:8px 12px;margin-top:6px;border-radius:14px;background:#1f4539;border:1px solid #3d8069}
 .ttCobra b{font-size:18px} .ttCobra strong{font-size:26px;font-variant-numeric:tabular-nums} .ttCobra small{grid-column:1/3;font-size:14px} #ptT .pos{color:#8fe8c0} #ptT .neg{color:#ffb3a0}
 .ttAv{margin:8px 0;padding:10px 12px;border-radius:12px;background:#54442a;border:1px solid #93784a;font-size:15px}
@@ -8337,6 +8363,7 @@ function leeInicio(){
   if(!S || !el("ptIEur")) return;
   var g=function(i){ var e=el(i); return e?e.value:""; };
   S.eur=g("ptIEur"); S.fichas=g("ptIFi"); S.sb=g("ptISb"); S.bb=g("ptIBb");
+  if(S.denAb) DEN.forEach(function(d){ S.den[d]=g("ptIDen"+d).replace(/\D/g,""); });
 }
 function alClick(ev){
   var b=ev.target.closest("[data-act]"); if(!b || b.tagName==="INPUT") return;
@@ -8390,7 +8417,7 @@ function alClick(ev){
 function alEscribir(ev){
   var t=ev.target; if(!t.dataset) return;
   if(!P && S && t.dataset.nom!=null){ S.jug[+t.dataset.nom]=t.value.trim()||"Jugador "+(+t.dataset.nom+1); return; }
-  if(!P && S && /^ptI(Eur|Fi|Sb|Bb)$/.test(t.id)){ leeInicio(); notaCiegas(); var ip=el("ptIPrem"); if(ip) ip.innerHTML=premiosHtml(); return; }
+  if(!P && S && /^ptI(Eur|Fi|Sb|Bb|Den\d+)$/.test(t.id)){ leeInicio(); if(t.id==="ptIFi") S.auto=0; else if(S.auto && t.id!=="ptIEur"){ autoFichas(); el("ptIFi").value=S.fichas; } notaCiegas(); el("ptIMon").innerHTML=monInicio(); var ip=el("ptIPrem"); if(ip) ip.innerHTML=premiosHtml(); return; }
   if(t.dataset.act==="cuenta" && P){
     P.cuenta=P.cuenta||{}; P.cuenta[t.dataset.id]=ent(t.value); guarda();
     var cb=el("ptCuadre"); if(cb) cb.innerHTML=cuadreHtml(cierre()); return;
@@ -8482,7 +8509,7 @@ function sinDormir(si){
 function caja(){ var t=el("ptT"); if(!t){ t=document.createElement("div"); t.id="ptT"; t.hidden=true;
     t.setAttribute("role","dialog"); t.setAttribute("aria-modal","true"); t.setAttribute("aria-label","Mesa táctil");
     document.body.appendChild(t);
-    t.addEventListener("click",function(ev){ var b=ev.target.closest("[data-tt]"); if(b && !b.disabled) tAccion(b.dataset.tt,b.dataset.id,b.dataset); });
+    t.addEventListener("click",function(ev){ preparaSon(); var b=ev.target.closest("[data-tt]"); if(b && !b.disabled) tAccion(b.dataset.tt,b.dataset.id,b.dataset); });
     t.addEventListener("input",function(ev){ var i=ev.target;
       if(i.id==="ttBarra"){ T.sube=redondea(+i.value); pintaSube(); }
       if(i.dataset.pon){ ponRes(i.dataset.pon,redondeaPuesto(i.dataset.pon,+i.value)); pintaRes(); } });
@@ -8524,7 +8551,7 @@ function tAccion(a,id,d){
   if(a==="premios"){ P.cerrada=Date.now(); P.cerradaOk=true; relojPon(false); guarda(); return cierraT("caja"); }
   if(a==="retira"){ if(T.arma!=="retira"){ T.arma="retira"; return pintaT(); } var jr=jug(id); T.arma=null; T.hoja=null; jr.cero={n:P.nMano,ini:jr.stack}; jr.quitadas=jr.stack; jr.stack=0; guarda(); return pintaT(); }
   if(a==="noRetira"){ var jn=jug(id); jn.stack=jn.quitadas; jn.quitadas=0; T.hoja=null; guarda(); return pintaT(); }
-  if(a==="reparte"){ T.subio=false; if(P.reloj && !P.nMano) relojPon(true); nuevaMano(); m=P.mano; if(m){ m.acc=[]; m.csb=P.conf.sb; m.cbb=P.conf.bb; m.modo=P.modoMano||"vivo"; T.sube=null;
+  if(a==="reparte"){ T.subio=false; T.dale=null; if(P.reloj && !P.nMano) relojPon(true); nuevaMano(); m=P.mano; if(m){ m.acc=[]; m.csb=P.conf.sb; m.cbb=P.conf.bb; m.modo=P.modoMano||"vivo"; T.sube=null;
       if(m.modo==="vivo") guardaVivo(); else guarda(); } return pintaT(); }
   if(a==="modo"){ P.modoMano=d.m; guarda(); return pintaT(); }
   if(a==="fold"||a==="call"||a==="sube"||a==="allin"){
@@ -8549,7 +8576,7 @@ function tAccion(a,id,d){
   if(a==="cobra"){ if(!calculo().listo) return; var copia=JSON.parse(JSON.stringify(m)); confirmaMano(); if(!P.mano){ P.ultima=copia; guarda(); } return pintaT(); }
   if(a==="anula"){ if(T.arma!=="anula"){ T.arma="anula"; return pintaT(); } T.arma=null; T.hoja=null; P.mano=null; P.nMano=Math.max(0,P.nMano-1); guarda(); return pintaT(); }
   if(a==="ciega"){ var i=nivelDe(P.conf.bb)+(+d.n); i=Math.max(0,Math.min(ESC_BB.length-1,i)); P.conf.sb=ESC_BB[i][0]; P.conf.bb=ESC_BB[i][1]; P.conf.u=mcd(P.conf.u||1,mcd(P.conf.bb,P.conf.sb)); guarda(); return pintaT(); }
-  if(a==="recompra"){ compra(id,Math.round(P.conf.eur*100)); T.hoja=null; return pintaT(); }
+  if(a==="recompra"){ compra(id,Math.round(P.conf.eur*100)); T.dale=id; T.hoja=null; return pintaT(); }
   if(a==="fuera"){ var j=jug(id); j.fuera=!j.fuera; guarda(); T.hoja=null; return pintaT(); }
   if(a==="seva"){ if(T.arma!=="seva"){ T.arma="seva"; return pintaT(); } T.arma=null; seVa(id); T.hoja=null; return pintaT(); }
   if(a==="boton"){ P.boton=id; guarda(); T.hoja=null; return pintaT(); }
@@ -8647,9 +8674,10 @@ function tReparto(c){
   });
   c.avisos.forEach(function(a){ h+='<p class="ttAv">'+a+'</p>'; });
   if(c.listo){
+    var pg=pagosDe(c.ganado,denP());
     h+='<div class="ttCobra"><span>Del centro coge</span>'+Object.keys(c.ganado).filter(function(k){ return c.ganado[k]>0; }).sort(function(a,b){ return c.ganado[b]-c.ganado[a]; }).map(function(k){
       var d=c.ganado[k]-c.puesto[k];
-      return '<div style="'+tj(k)+'"><b><i class="pto"></i>'+esc(nom(k))+'</b><strong>'+fmt(c.ganado[k])+'</strong><small class="'+(d<0?'neg':'pos')+'">'+(d>0?'gana '+fmt(d):d<0?'pierde '+fmt(-d):'se queda igual')+'</small></div>'; }).join("")+'</div>';
+      return '<div style="'+tj(k)+'"><b><i class="pto"></i>'+esc(nom(k))+'</b><strong>'+fmt(c.ganado[k])+'</strong><small class="'+(d<0?'neg':'pos')+'">'+(d>0?'gana '+fmt(d):d<0?'pierde '+fmt(-d):'se queda igual')+'</small>'+dibujaMonton(pg[k])+'</div>'; }).join("")+'</div>';
   }
   return h+'<div class="ttAcc uno"><button class="ttG su" data-tt="cobra"'+(c.listo?'':' disabled')+'>'+(c.listo?'Repartido, mano terminada':'Falta decidir quién gana')+'</button></div>';
 }
@@ -8689,7 +8717,8 @@ function tDescanso(){
   }
   if(sng && conFichas().length===1)
     return h+'<div class="ttTurno cj" style="'+tj(conFichas()[0].id)+'"><span>Fin de la partida</span><b>Gana '+esc(conFichas()[0].nom)+'</b><small>Se reparten '+euros(bolsa())+'</small></div>'+tClasif()+'<div class="ttAcc uno"><button class="ttG su" data-tt="premios">Terminar y repartir los premios</button></div>';
-  h+=tEntra();
+  if(T.dale){ var jd=P.jug.filter(function(j){ return j.id===T.dale; })[0], md0=jd&&jd.compras.length>1?montonRecompra(jd.id):null; if(jd&&jd.compras.length>1) h+='<div class="ttBote fiCaja"><div class="cab"><span>Dale a '+esc(jd.nom)+'</span><b>'+fmt(jd.compras[jd.compras.length-1].fichas)+'</b></div>'+dibujaMonton(md0)+'</div>'; }
+  h+=tInicial()+tEntra();
   if(pj.length>=2){
     var bt=pj.indexOf(P.boton)>=0?P.boton:siguiente(P.boton,pj), sb=pj.length===2?bt:siguiente(bt,pj), bb=siguiente(sb,pj);
     h+='<div class="ttTurno"><span>Siguiente mano</span><b>Reparte '+esc(nom(bt))+'</b><small>Pone '+fmt(P.conf.sb)+' '+esc(nom(sb))+' y '+fmt(P.conf.bb)+' '+esc(nom(bb))+'</small></div>';
@@ -8760,11 +8789,11 @@ function pintaT(){
 }
 
 /* --------------------------------------------------- partida nueva, a toques */
-var PASOS={eur:[1,2,5,10,15,20,25,30,40,50,100], fichas:[100,200,500,1000,1500,2000,3000,5000,10000]};
+var PASOS={eur:[1,2,5,10,15,20,25,30,40,50,100], fichas:SUBE};
 function pasoInicio(q,n){
   leeInicio();
   if(q==="cg"){ var r=nivelDe(ent(S.bb)); r=Math.max(0,Math.min(ESC_BB.length-1,r+n)); S.sb=String(ESC_BB[r][0]); S.bb=String(ESC_BB[r][1]); }
-  else { var L=PASOS[q], v=dec(S[q]), i=0; L.forEach(function(x,z){ if(x<=v) i=z; }); S[q]=String(L[Math.max(0,Math.min(L.length-1,i+n))]); }
+  else { if(q==="fichas") S.auto=0; var L=PASOS[q], v=dec(S[q]), i=0; L.forEach(function(x,z){ if(x<=v) i=z; }); S[q]=String(L[Math.max(0,Math.min(L.length-1,i+n))]); }
   pintaMesa();
 }
 function conPasos(q,dentro,que){ return '<div class="ptPaso"><button class="ptSec" data-act="iPaso" data-q="'+q+'" data-n="-1" aria-label="Bajar '+que+'">−</button>'+dentro+'<button class="ptSec" data-act="iPaso" data-q="'+q+'" data-n="1" aria-label="Subir '+que+'">+</button></div>'; }
@@ -8800,6 +8829,111 @@ function clasifica(jug, premios){
 function bolsa(){ return P.jug.reduce(function(s,j){ return s+pagado(j); },0); }
 function tabla(){ return clasifica(P.jug, premiosDe(bolsa(), P.conf.pct)); }
 
+/* ------------------------------------------------- montones de cada ficha
+   conf.den = [[valor, cuántas hay o null si no se sabe], …], de menor a mayor */
+/* de salida, el maletín de casa: dos tubos de 20 de cada valor y unas 15 de 1 de otro */
+var DEN=[1,5,10,25,50,100], CAJA={1:55,5:40,10:40,25:40,50:40,100:0};
+var SUBE=[50,100,150,200,250,300,400,500,600,700,800,1000,1200,1500,2000,2500,3000,4000,5000,7500,10000];
+function denDe(o){ return DEN.map(function(d){ var v=o&&o[d]; return [d, v==null||v===""?null:Math.max(0,ent(v))]; }).filter(function(x){ return x[1]!==0; }); }
+function denP(){ return P && P.conf.den || denDe({}); }
+/* reparto para jugar cómodo: bastantes de las pequeñas, algunas de las medianas y el resto en la mayor.
+   Suma exacta y sin pasarse de lo que toca a cada uno. Devuelve [[valor, cuántas], …] o null. */
+var IDEAL=[8,6,4,4,4,4], memoF={};
+function montonInicial(total,den,n,u){
+  var k=JSON.stringify([total,den,n,u]); if(k in memoF) return memoF[k];
+  var base=den.filter(function(x){ return u%x[0]===0; }).pop(), r=null;
+  if(base) r=buscaMonton(total,den.filter(function(x){ return x[0]>=base[0]; }),n);
+  return memoF[k]=r||buscaMonton(total,den,n);
+}
+function buscaMonton(total,den,n){
+  if(!den.length || !(total>0)) return null;
+  var tope=den.map(function(x){ return x[1]==null?Infinity:Math.floor(x[1]/n); }), z=den.length-1, fijo=0;
+  if(total>3000) fijo=Math.min(tope[z],Math.floor((total-2000)/den[z][0])); /* lo gordo, directo a la ficha mayor */
+  var V=total-fijo*den[z][0], g=den.reduce(function(a,x){ return mcd(a,x[0]); },0); if(V%g || V/g>20000) return null;
+  V/=g; tope[z]-=fijo;
+  var cos=new Float64Array(V+1).fill(Infinity), eli=[]; cos[0]=0;
+  den.forEach(function(x,i){
+    var d=x[0]/g, id=IDEAL[i], nx=new Float64Array(V+1).fill(Infinity), e=new Int32Array(V+1);
+    for(var v=0;v<=V;v++) for(var c=0, m=Math.min(tope[i],Math.floor(v/d),200); c<=m; c++){
+      var a=cos[v-c*d]; if(a===Infinity) continue;
+      a+= i===z && c>id ? 0.1*(c-id) : (c-id)*(c-id)/id;
+      if(a<nx[v]-1e-9){ nx[v]=a; e[v]=c; } }
+    cos=nx; eli.push(e);
+  });
+  if(cos[V]===Infinity) return null;
+  var r=[]; for(var i=z;i>=0;i--){ var q=eli[i][V]; V-=q*den[i][0]/g; if(i===z) q+=fijo; if(q) r.unshift([den[i][0],q]); }
+  return r;
+}
+/* lo más que se puede dar a cada uno con las fichas que hay */
+function topeCada(den,n){ return den.reduce(function(s,x){ return s+(x[1]==null?Infinity:Math.floor(x[1]/n)*x[0]); },0); }
+/* para cobrar: las menos fichas posibles, de mayor a menor */
+function montonPago(v,den){
+  var l=den.slice().reverse(), r=[];
+  function f(i,q){ if(!q) return true; if(i>=l.length) return false; var d=l[i][0], m=Math.min(l[i][1]==null?Infinity:l[i][1],Math.floor(q/d));
+    for(var c=m;c>=Math.max(0,m-4);c--){ if(c) r.push([d,c]); if(f(i+1,q-c*d)) return true; if(c) r.pop(); } return false; }
+  return f(0,v)?r:null;
+}
+/* varios cobran del mismo centro: lo que coge uno ya no está para el siguiente */
+function pagosDe(gan,den){
+  var q=den.map(function(x){ return x.slice(); }), o={};
+  Object.keys(gan).filter(function(k){ return gan[k]>0; }).forEach(function(k){
+    var r=montonPago(gan[k],q); o[k]=r||montonPago(gan[k],den);
+    if(r) r.forEach(function(y){ q.forEach(function(x){ if(x[0]===y[0] && x[1]!=null) x[1]-=y[1]; }); }); });
+  return o;
+}
+function dibujaMonton(r){ return r?'<span class="fiM">'+r.map(function(x){ return '<span class="fi1"><i class="v'+x[0]+'" aria-hidden="true">'+x[0]+'</i><b><span class="fiL">'+(x[1]===1?'ficha':'fichas')+' de '+x[0]+', </span>× '+fmt(x[1])+'</b></span>'; }).join("")+'</span>':'<span class="fiNo">No sale justo con vuestras fichas. Haced cambio.</span>'; }
+function inicialP(){ return montonInicial(P.conf.fichas,denP(),P.conf.nr||P.conf.n0||P.jug.length,P.conf.u||1); }
+/* la caja después del reparto y de las recompras ya hechas */
+function montonRecompra(id){
+  var q=denP().map(function(x){ return x.slice(); }), ini=inicialP(), l=[], sale=null, n=P.conf.n0||P.jug.length;
+  function quita(r,v){ (r||[]).forEach(function(y){ q.forEach(function(x){ if(x[0]===y[0] && x[1]!=null) x[1]=Math.max(0,x[1]-y[1]*v); }); }); }
+  quita(ini,n);
+  P.jug.forEach(function(j){ j.compras.slice(1).forEach(function(c){ l.push({t:c.t,f:c.fichas,id:j.id}); }); });
+  l.sort(function(a,b){ return a.t-b.t; }).forEach(function(c){ var r=montonInicial(c.f,q,1,P.conf.u||1); quita(r,1); if(c.id===id) sale=r; });
+  return sale;
+}
+function tInicial(){
+  if(Inv || P.hist.length || P.mano) return '';
+  return '<div class="ttBote fiCaja"><div class="cab"><span>Dale a cada uno</span><b>'+fmt(P.conf.fichas)+'</b></div>'+dibujaMonton(inicialP())+'</div>';
+}
+/* pantalla de partida nueva. Con recompras se guardan dos montones enteros en la caja, si dan las fichas */
+function hayRec0(){ return S.tipo==="cash" || !!S.rec; }
+function parteS(F){ var n=S.jug.length, den=denDe(S.den), u=fichaMinima(ent(S.sb),ent(S.bb),S.cada>0,F), q=hayRec0()?2:0, m=montonInicial(F,den,n+q,u);
+  if(m||!q) return m&&{m:m,nr:n+q}; m=montonInicial(F,den,n,u); return m&&{m:m,nr:n,justo:true}; }
+function cuantas(m){ return m.reduce(function(s,x){ return s+x[1]; },0); }
+/* lo más alto que sale con las fichas que hay, sin pasar de 1000 */
+function mejorS(tope){ var r=0, bb=ent(S.bb); if(!(bb>0)) return 0; SUBE.forEach(function(F){ if(F>tope) return; var p=parteS(F); if(p && !p.justo && cuantas(p.m)<=60) r=F; });
+  if(!r) SUBE.forEach(function(F){ if(F<=tope && parteS(F)) r=F; }); return r; }
+function autoFichas(){ if(S.auto){ var x=mejorS(1000); if(x) S.fichas=String(x); } }
+function monInicio(){
+  var n=S.jug.length, F=ent(S.fichas), den=denDe(S.den), h=''; if(!(F>0) || !(ent(S.bb)>0)) return '';
+  var u=fichaMinima(ent(S.sb),ent(S.bb),S.cada>0,F), p=parteS(F);
+  if(p){ var c=cuantas(p.m);
+    h='<div class="lbl">Montones para cada uno</div>'+dibujaMonton(p.m)+'<p class="sub" style="margin-top:6px">'+fmt(c)+' fichas por cabeza, '+fmt(c*n)+' en total.'+(c>60?' Son muchas. Baja las fichas para empezar.':p.justo?' No quedan bastantes para recompras.':'')+'</p>'; }
+  else { var t=topeCada(den,n), pr=mejorS(F);
+    h='<p class="ptAv2">Con vuestras fichas no salen '+fmt(F)+' para cada uno.'+(t<F?' Como mucho, '+fmt(t)+'.':'')+'</p>'+(pr?'<button class="ptSec" data-act="iFichas" data-n="'+pr+'">Empezar con '+fmt(pr)+'</button>':''); }
+  if(!den.some(function(x){ return u%x[0]===0; })) h+='<p class="ptAv2">Os falta una ficha pequeña para esas ciegas.</p>';
+  return h;
+}
+function denInicio(){
+  return '<button class="ptSec fiAb" data-act="iDen" aria-expanded="'+!!S.denAb+'">Cuántas fichas tenéis</button>'+
+    (S.denAb?'<div class="fiDen">'+DEN.map(function(d){ var v=S.den[d]; return '<label><i class="v'+d+'" aria-hidden="true">'+d+'</i><input class="ptNum" id="ptIDen'+d+'" inputmode="numeric" placeholder="?" value="'+esc(v==null?'':String(v))+'" maxlength="4" aria-label="Cuántas fichas de '+d+' tenéis"></label>'; }).join("")+'</div><p class="sub" style="margin-top:6px">Vacío si no lo sabes, 0 si no tenéis de esas.</p>':'');
+}
+
+/* ------------------------------------------------------ aviso de las ciegas */
+function preparaSon(){ try{ var C=window.AudioContext||window.webkitAudioContext, x=campana.x||(campana.x=new C()); if(x.state!=="running") x.resume(); }catch(e){} }
+function sirena(){ try{ preparaSon(); var x=campana.x, t0=x.currentTime+0.03;
+  for(var i=0;i<4;i++) [[784,0],[1047,0.2]].forEach(function(f){ [1,2].forEach(function(a){ var o=x.createOscillator(), g=x.createGain(), t=t0+i*0.9+f[1]; o.type="triangle"; o.frequency.value=f[0]*a; o.connect(g); g.connect(x.destination);
+    var v=a===1?0.4:0.1; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+0.015); g.gain.exponentialRampToValueAtTime(0.001,t+0.42); o.start(t); o.stop(t+0.45); }); }); }catch(e){} }
+var alFin=null;
+function avisaCiegas(sb,bb,son,enMarcha){
+  var a=el("ptAl"); if(a) a.remove(); clearTimeout(alFin);
+  a=document.createElement("div"); a.id="ptAl"; a.setAttribute("role","alert");
+  a.innerHTML='<div><span>Suben las ciegas</span><b>'+fmt(sb)+' / '+fmt(bb)+'</b>'+(enMarcha?'<small>Desde la próxima mano</small>':'')+'</div>';
+  document.body.appendChild(a); if(son) sirena(); toque([200,150,200,150,200,150,200]);
+  alFin=setTimeout(function(){ a.remove(); },7000);
+}
+
 /* ------------------------------------------------------------ subida de ciegas */
 function mcd(a,b){ return b ? mcd(b,a%b) : a; }
 function nivelDe(bb){ var r=0; ESC_BB.forEach(function(x,i){ if(x[1]<=bb) r=i; }); return r; }
@@ -8822,8 +8956,8 @@ function tic(){
   if(ya-(r.visto||r.ini)>600000){ r.gast+=Math.max(0,(r.visto||r.ini)-r.ini); r.corre=false; guarda(); if(T.abierta) pintaT(); return; }
   if(ya-(r.visto||0)>10000){ r.visto=ya; guarda(); }
   if(quedaNivel()<=0){
-    var c=masCiegas([P.conf.sb,P.conf.bb]); P.conf.sb=c[0]; P.conf.bb=c[1]; r.nivel++; r.gast=0; r.ini=r.visto=ya; guarda();
-    campana(); toque(60); T.subio=true; if(T.abierta && T.sube==null && !T.hoja && !(P.mano&&P.mano.modo==="res")) pintaT();
+    var a0=P.conf.bb, c=masCiegas([P.conf.sb,P.conf.bb]); P.conf.sb=c[0]; P.conf.bb=c[1]; r.nivel++; r.gast=0; r.ini=r.visto=ya; guarda();
+    if(c[1]>a0){ avisaCiegas(c[0],c[1],true,!!P.mano); T.subio=true; } if(T.abierta && T.sube==null && !T.hoja && !(P.mano&&P.mano.modo==="res")) pintaT();
   }
   var e=el("ttReloj"); if(e) e.innerHTML=relojTxt();
 }
@@ -8831,9 +8965,10 @@ function relojTxt(){ var r=P.reloj; if(!r) return ''; var n=masCiegas([P.conf.sb
   return '<b>'+(r.corre?'':'❚❚ ')+mmss(quedaNivel())+'</b><small>'+(r.corre?'luego '+fmt(n[0])+' / '+fmt(n[1]):'en pausa')+'</small>'; }
 
 /* --------------------------------------------------------------- partida nueva */
-var S0={mov:1, tipo:"sng", eur:"10", fichas:"1000", sb:"5", bb:"10", cada:15, rec:0, nprem:2, pct:[65,35]};
+var S0={den:CAJA, auto:1, mov:1, tipo:"sng", eur:"10", fichas:"1000", sb:"5", bb:"10", cada:15, rec:0, nprem:2, pct:[65,35]};
 function ajustesInicio(){ var a={}; try{ a=JSON.parse(localStorage.getItem("pt.ajustes.v1"))||{}; }catch(e){}
   var s={jug:[], boton:0, sel:null}; Object.keys(S0).forEach(function(k){ s[k]=a[k]!=null?a[k]:S0[k]; });
+  s.den=Object.assign({},s.den);
   if(!Array.isArray(s.pct)||s.pct.length!==s.nprem) s.pct=PCT[s.nprem=2].slice(); else s.pct=s.pct.slice();
   var l=Array.isArray(a.jug)&&a.jug.length>1?a.jug:[]; s.jug=l.slice(0,10); while(s.jug.length<(l.length?2:6)) s.jug.push(nombreLibre(s.jug)); return s; }
 function nombreLibre(l){ var q=1; while(l.indexOf("Jugador "+q)>=0) q++; return "Jugador "+q; }
@@ -8843,7 +8978,7 @@ function opciones(q,l,v){ return '<div class="ptOps" role="group">'+l.map(functi
 var IC_TB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M11 16h2"/></svg>', IC_MV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg>', IC_QR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM20 14v3M17 20h3v-.5M14 20v-.5"/></svg>';
 function dosBot(a,v,on,ic,t,x,q){ return '<button data-act="'+a+'" data-v="'+v+'"'+(q?' data-q="'+q+'"':'')+' aria-pressed="'+on+'"><i>'+ic+'</i><b>'+t+'</b><small>'+x+'</small></button>'; }
 function pintaInicio(){
-  if(!S) S=ajustesInicio();
+  if(!S){ S=ajustesInicio(); autoFichas(); }
   var sng=S.tipo==="sng", h='<div class="ptDos">'+dosBot("iUne","0",!S.une,IC_TB,'Llevo la mesa','Este aparato apunta las apuestas de todos')+dosBot("iUne","1",!!S.une,IC_QR,'Me uno a una mesa','Un amigo ya la tiene montada')+'</div>';
   if(S.une) return h+'<div class="card"><h3 style="margin-top:2px">Entrar en la mesa de un amigo</h3><ol class="ptPasos"><li>En su tablet, que pulse “Invitar”. Sale un código.</li><li>Apunta a ese código con la cámara de tu móvil y abre el enlace.</li><li>Toca tu nombre. Ya puedes apostar desde aquí.</li></ol>'+
     '<div class="lbl">¿La cámara no lo lee?</div><div class="ptUne"><input class="ptTxt" id="ptCod" placeholder="Escribe o pega el código" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Código de la mesa"><button class="ptSec" data-act="iEntra">Entrar</button></div><p class="sub" id="ptCodNo" role="status" style="margin-top:6px"></p></div>';
@@ -8861,10 +8996,10 @@ function pintaInicio(){
   if(hab.length) h+='<p class="sub" style="margin-top:8px">De otras veces</p><div class="ptChips">'+hab.map(function(x){ return '<button class="ptChip" data-act="iHab" data-n="'+esc(x)+'">+ '+esc(x)+'</button>'; }).join("")+'</div>';
   h+='</div><div class="card"><div class="lbl" style="margin-top:0">'+(sng?'Cuánto dinero pone cada uno':'Cuánto pone cada uno al empezar')+'</div>'+
      '<div class="ptPar">'+conPasos("eur",'<input class="ptNum" id="ptIEur" inputmode="decimal" value="'+esc(S.eur)+'" aria-label="Euros por jugador">',"los euros")+'<span>€</span></div>';
-  h+='<div class="lbl">Fichas para empezar</div><div class="ptPar">'+conPasos("fichas",'<input class="ptNum" id="ptIFi" inputmode="numeric" value="'+esc(S.fichas)+'" aria-label="Fichas por jugador">',"las fichas")+'</div>';
+  h+='<div class="lbl">Fichas para empezar</div><div class="ptPar">'+conPasos("fichas",'<input class="ptNum" id="ptIFi" inputmode="numeric" value="'+esc(S.fichas)+'" aria-label="Fichas por jugador">',"las fichas")+'</div><div id="ptIMon">'+monInicio()+'</div>'+denInicio();
   h+='<div class="lbl">Ciega pequeña y ciega grande</div><div class="ptPar">'+conPasos("cg",'<input class="ptNum" id="ptISb" inputmode="numeric" value="'+esc(S.sb)+'" aria-label="Ciega pequeña"><span>/</span>'+
      '<input class="ptNum" id="ptIBb" inputmode="numeric" value="'+esc(S.bb)+'" aria-label="Ciega grande">',"las ciegas")+'</div>';
-  h+='<div class="lbl">¿Suben las ciegas?</div>'+opciones("cada",[[0,"No suben"],[10,"Cada 10 min"],[15,"Cada 15 min"],[20,"Cada 20 min"],[30,"Cada 30 min"]],S.cada)+'<p class="sub" id="ptINota" style="margin-top:6px"></p></div>';
+  h+='<div class="lbl">¿Suben las ciegas?</div>'+opciones("cada",[[0,"No suben"],[10,"Cada 10 min"],[15,"Cada 15 min"],[20,"Cada 20 min"],[30,"Cada 30 min"]],S.cada)+'<p class="sub" id="ptINota" style="margin-top:6px"></p>'+(S.cada?'<button class="ptSec" data-act="iAviso">Probar el aviso</button>':'')+'</div>';
   if(sng){
     h+='<div class="card"><div class="lbl" style="margin-top:0">¿Hay recompras?</div>'+opciones("rec",S.cada?[[0,"No, quien cae está fuera"],[2,"Hasta el nivel 2"],[3,"Hasta el nivel 3"],[4,"Hasta el nivel 4"]]:[[0,"No, quien cae está fuera"],[99,"Sí, siempre"]],S.rec);
     if(S.rec) h+='<p class="sub" style="margin-top:6px">'+(S.cada?'Cada nivel es una subida de ciegas. ':'')+'El dinero de las recompras se suma a los premios.</p>';
@@ -8891,16 +9026,20 @@ function alInicio(a,b){
     location.href=location.pathname+"?mesa="+c; return; }
   if(!S.une) leeInicio();
   if(a==="iUne") S.une=d.v==="1";
+  if(a==="iAviso"){ var nx=masCiegas([ent(S.sb),ent(S.bb)]); return avisaCiegas(nx[0],nx[1],true,false); }
+  if(a==="iDen") S.denAb=!S.denAb;
+  if(a==="iFichas") S.fichas=d.n;
   if(a==="iPaso"){
     if(d.q==="njug"){ if(+d.n>0){ if(S.jug.length<10) S.jug.push(nombreLibre(S.jug)); } else if(S.jug.length>2) S.jug.pop();
-      if(S.boton>=S.jug.length) S.boton=0; if(S.nprem>maxPrem()) ponPremios(S.nprem); return pintaMesa(); }
+      if(S.boton>=S.jug.length) S.boton=0; if(S.nprem>maxPrem()) ponPremios(S.nprem); autoFichas(); return pintaMesa(); }
     return pasoInicio(d.q,+d.n);
   }
   if(a==="iOp"){ if(d.q==="tipo") S.tipo=d.v; else if(d.q==="nprem") ponPremios(+d.v); else { S[d.q]=+d.v; if(d.q==="cada" && S.rec) S.rec=S.cada?3:99; } }
   if(a==="iPct"){ var i=+d.i, p=S.pct.slice(); p[i]+= +d.n; p[0]-= +d.n;
     if(p.every(function(x,k){ return x>=5 && (!k || x<=p[k-1]); })) S.pct=p; }
   if(a==="iBoton") S.boton=+d.i;
-  if(a==="iHab"){ var h=-1; S.jug.forEach(function(n,k){ if(h<0 && sinNombre(n)) h=k; }); if(h>=0) S.jug[h]=d.n; else if(S.jug.length<10) S.jug.push(d.n); }
+  if(a==="iOp") autoFichas();
+  if(a==="iHab"){ var h=-1; S.jug.forEach(function(n,k){ if(h<0 && sinNombre(n)) h=k; }); if(h>=0) S.jug[h]=d.n; else if(S.jug.length<10) S.jug.push(d.n); autoFichas(); }
   pintaMesa();
 }
 function sinNombre(n){ return /^Jugador \d+$/.test(n); }
@@ -8917,9 +9056,9 @@ function terminaYa(){
 }
 function renombra(id,n){ n=n.trim().slice(0,18); if(!n || P.jug.some(function(j){ return j.id!==id && j.nom===n; })) return false; jug(id).nom=n; apuntaHabituales([n]); guarda(); return true; }
 function empiezaPartida(){
-  leeInicio(); var eur=dec(S.eur), fi=ent(S.fichas), sb=ent(S.sb), bb=ent(S.bb), sng=S.tipo==="sng";
+  preparaSon(); leeInicio(); var eur=dec(S.eur), fi=ent(S.fichas), sb=ent(S.sb), bb=ent(S.bb), sng=S.tipo==="sng";
   S.jug=unicos(S.jug); if(!(eur>0) || !(fi>0) || !(bb>0) || sb>bb || S.jug.length<2) return;
-  P={v:2, creada:Date.now(), conf:{tipo:S.tipo, eur:eur, fichas:fi, sb:sb, bb:bb, cada:S.cada, rec:S.rec, pct:S.pct.slice(), u:fichaMinima(sb,bb,S.cada>0,fi)}, jug:[], hist:[], seq:0, nMano:0, mano:null,
+  P={v:2, creada:Date.now(), conf:{tipo:S.tipo, eur:eur, fichas:fi, sb:sb, bb:bb, cada:S.cada, rec:S.rec, pct:S.pct.slice(), den:denDe(S.den), n0:S.jug.length, nr:(parteS(fi)||{nr:S.jug.length}).nr, u:fichaMinima(sb,bb,S.cada>0,fi)}, jug:[], hist:[], seq:0, nMano:0, mano:null,
      reloj:S.cada?{nivel:1,gast:0,ini:0,corre:false}:null};
   S.jug.forEach(function(n){ P.jug.push({id:nuevoId(), nom:n, stack:fi, compras:[{cent:Math.round(eur*100), fichas:fi, t:Date.now()}], fuera:false, seVa:false, salida:0}); });
   P.boton=P.jug[S.boton].id;
@@ -9102,11 +9241,12 @@ function llegaInv(x){
   if(x.t!=="p") return;
   var cl=firmaCopia(x), igual=cl===i.cl && i.estado==="dentro" && !i.envio; i.cl=cl;
   if(igual){ if(P && P.reloj && x.P){ P.reloj.gast=P.conf.cada*60000-Number(x.P.queda); P.reloj.ini=Date.now(); } return; }
-  var firma0=P&&P.mano?P.mano.n+"/"+(P.mano.acc||[]).length:"";
+  var firma0=P&&P.mano?P.mano.n+"/"+(P.mano.acc||[]).length:"", niv0=P&&P.reloj?[P.creada,P.reloj.nivel,P.conf.bb]:null;
   P=limpia(x.P)||null; i.yo=x.yo?limpia(String(x.yo)):null; i.ocupados=limpia(x.ocupados||[]); i.estado="dentro"; i.envio=null;
   if(P && P.reloj){ P.reloj.gast=(P.conf.cada*60000)-P.queda; P.reloj.ini=Date.now(); }
   var ya=P&&P.mano?P.mano.n+"/"+(P.mano.acc||[]).length:"", toca=false;
   if(ya!==firma0) T.sube=null;
+  if(niv0 && P && P.reloj && P.creada===niv0[0] && P.reloj.nivel>niv0[1] && P.conf.bb>niv0[2]) avisaCiegas(P.conf.sb,P.conf.bb,false,!!P.mano);
   if(P && P.mano && i.yo && P.mano.modo!=="res" && P.mano.acc && enMano(i.yo)) toca=situa(P.mano).turno===i.yo;
   if(toca && !i.tocaba){ toque([60,60,60]); campana(); }
   i.tocaba=toca;
@@ -9152,7 +9292,7 @@ function ladoInv(s){
     if(yo && s.turno===yo.id) h+= i.envio?cab("","Enviando…","",yo.id):'<div class="ttMio">'+tVivo(s).replace('Le toca a</span>','Te toca</span>').replace('Tiene que poner','Tienes que poner').replace('Puede pasar','Puedes pasar')+'</div>';
     else h+=cab("Le toca a",esc(nom(s.turno)),yo&&enMano(yo.id)?(s.fold[yo.id]?'Tú no vas en esta mano':'Tú tienes '+fmt(yo.stack-s.total[yo.id])+' fichas'):'',s.turno);
   } else if(m && m.modo==="res") h+=cab("","Mano "+m.n+" en juego","El resultado se apunta en la tablet.");
-  else if(m){ var c=calculo(); h+=c.listo?cab(c.modo==="solo"?"Los demás no van":"Reparto del bote","Del centro coge")+'<div class="ttCobra">'+Object.keys(c.ganado).filter(function(k){ return c.ganado[k]>0; }).map(function(k){ return '<div style="'+tj(k)+'"><b><i class="pto"></i>'+esc(nom(k))+'</b><strong>'+fmt(c.ganado[k])+'</strong></div>'; }).join("")+'</div>'
+  else if(m){ var c=calculo(), pg=c.listo?pagosDe(c.ganado,denP()):{}; h+=c.listo?cab(c.modo==="solo"?"Los demás no van":"Reparto del bote","Del centro coge")+'<div class="ttCobra">'+Object.keys(c.ganado).filter(function(k){ return c.ganado[k]>0; }).map(function(k){ return '<div style="'+tj(k)+'"><b><i class="pto"></i>'+esc(nom(k))+'</b><strong>'+fmt(c.ganado[k])+'</strong>'+dibujaMonton(pg[k])+'</div>'; }).join("")+'</div>'
       :cab("","Enseñad las cartas","En la tablet se marca quién gana."); }
   else { h+=(yo?cab("Entre manos",'Tienes '+fmt(yo.stack)+' fichas',yo.stack<=0?'Te has quedado sin fichas.':'La siguiente mano empieza desde la tablet.',yo.id):cab("","Entre manos","La siguiente mano empieza desde la tablet."))+(esSng()?tClasif():''); }
   if(i.mira && !yo) h+='<div class="ttFilaP"><button class="ttP" data-tt="noMira">Quiero jugar</button></div>';
@@ -9180,7 +9320,7 @@ sec.addEventListener("keydown", function(ev){
 pinta();
 if(codInv) entraInvitado(codInv); else if(Red) abreRed();
 /* gancho de pruebas: el motor puro, para compararlo con un calculo independiente */
-window.__ptPartida={botes:botes, resuelve:resuelve, paga:paga, liquida:liquida, juega:juega, clasifica:clasifica, premiosDe:premiosDe, fichaMinima:fichaMinima, tic:tic, estado:function(){ return P; }};
+window.__ptPartida={botes:botes, resuelve:resuelve, paga:paga, liquida:liquida, juega:juega, clasifica:clasifica, premiosDe:premiosDe, fichaMinima:fichaMinima, montonInicial:montonInicial, montonPago:montonPago, pagosDe:pagosDe, tic:tic, estado:function(){ return P; }};
 })();
 </script>
 <script>
