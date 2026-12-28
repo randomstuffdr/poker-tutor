@@ -1,4 +1,4 @@
-const V = "pokertutor-5518400d32";
+const V = "pokertutor-07f4208d90";
 const ASSETS = ["./","./index.html","./manifest.webmanifest",
   "./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 

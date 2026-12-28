@@ -884,6 +884,28 @@ i.v5{background:#a83a2c!important;border-color:#f3cfc8!important}
 i.v10{background:#1f5c4f!important;border-color:#bfe3d8!important}
 i.v25{background:#2f4590!important;border-color:#c5d0f5!important}
 i.v50{background:#1b1b1f!important;border-color:#c9c9d2!important}
+/* fichas de cada apuesta */
+.ttTurno .fiM,.ttSube .fiM,.ttTurno .fiVu,.ttSube .fiVu{justify-content:center}
+.ttTurno .fi1 i,.ttSube .fi1 i,.fiUl .fi1 i{width:32px;height:32px;font-size:12px}
+.ttTurno span.fiM,.ttTurno span.fiVu{display:flex}.ttTurno .fi1{display:inline-flex}.ttTurno .fi1 b{display:inline;font-size:18px;color:#fff}.ttTurno .fiL{display:inline}
+.fiVu{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px}.fiVu .fiM{margin-top:0}.fiVu em{font-style:normal;font-size:15px;color:#ffd3a8}
+.fiNo.si{color:#e9dcf5}
+#ttFiS{min-height:44px;margin:0 0 6px;text-align:center}
+.fiUl{display:grid;gap:8px;margin-bottom:10px;padding:9px 12px;border-radius:14px;background:#241a35;border:1px solid #55407a}
+.fiUl>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.fiUl>div>b{font-size:16px;color:var(--j)}.fiUl .fiM,.fiUl .fiNo{margin-top:0}.fiUl .fi1 b{font-size:17px}
+.ttF.v1:before{background:#f3eee0!important;border-color:#2f57b8!important}
+.ttF.v5:before{background:#a83a2c!important;border-color:#f3cfc8!important}
+.ttF.v10:before{background:#1f5c4f!important;border-color:#bfe3d8!important}
+.ttF.v25:before{background:#2f4590!important;border-color:#c5d0f5!important}
+.ttF.v50:before{background:#1b1b1f!important;border-color:#c9c9d2!important}
+@media (max-width:600px){
+.ttTurno:has(+ .ttSube){padding:7px 10px!important}.ttTurno:has(+ .ttSube) span,.ttTurno:has(+ .ttSube) small{display:none!important}.ttTurno:has(+ .ttSube) b{font-size:20px!important;margin:0!important}
+.ttSube{min-width:0}.ttSube .ttFilaP{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.ttSube .ttP,.ttSube .ttF{min-width:0;min-height:46px!important;font-size:14px!important;padding:0 2px!important}
+.ttSube .ttF:before{width:20px;height:20px;border-width:3px}.ttSube #ttFiS{margin:0}.ttSube .ttCifra{min-width:0}.ttAcc.dos .ttG{min-height:56px!important}
+}
+@media (max-width:640px){#ptT .ttLado,#ptT .ttMesa{min-width:0;max-width:100%}.ttSube input[type=range]{min-width:0;width:100%}
+.ttSube + .ttAcc.dos{position:sticky;bottom:-1px;z-index:3;margin:6px -4px -4px;padding:8px 4px 6px;background:#2a2140}}
+@media (max-width:379px){#ptT:not(.inv) header.ttTop{flex-wrap:wrap;gap:4px}#ptT .ttTop .ttB{padding:6px 1px;font-size:12px;letter-spacing:-.2px}}
 .ttCobra>span{font-size:14px;color:#c9b8d8} .ttCobra>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:8px 12px;margin-top:6px;border-radius:14px;background:#1f4539;border:1px solid #3d8069}
 .ttCobra b{font-size:18px} .ttCobra strong{font-size:26px;font-variant-numeric:tabular-nums} .ttCobra small{grid-column:1/3;font-size:14px} #ptT .pos{color:#8fe8c0} #ptT .neg{color:#ffb3a0}
 .ttAv{margin:8px 0;padding:10px 12px;border-radius:12px;background:#54442a;border:1px solid #93784a;font-size:15px}
@@ -8086,7 +8108,7 @@ function compra(id, cent){
   var fichas=Math.round(cent/centPorFicha());
   j.compras.push({cent:cent, fichas:fichas, t:Date.now()});
   if(j.seVa){ j.seVa=false; j.stack=j.salida; j.salida=0; }
-  j.stack+=fichas; guarda();
+  daFi(j,fichas); j.stack+=fichas; guarda();
 }
 function quitaCompra(id){
   var j=jug(id); if(!j || j.compras.length<2) return;
@@ -8436,9 +8458,9 @@ var CALLES=["Antes del flop","Flop","Turn","River"];
 /* e: {orden, stacks, sbId, bbId, sb, bb, acc:[{k, t:"fold"|"call"|"raise", a}]}
    En "raise", a es el total de la apuesta en esa calle. orden empieza a la izquierda del botón. */
 function juega(e){
-  var s={calle:0, ap:{}, total:{}, fold:{}, dicho:{}, turno:null, fin:null, apuesta:0, minSube:e.bb}, visto={};
+  var s={calle:0, ap:{}, total:{}, fold:{}, dicho:{}, turno:null, fin:null, apuesta:0, minSube:e.bb, log:[]}, visto={}, na=-1;
   function resto(k){ return e.stacks[k]-s.total[k]; }
-  function pon(k,n){ n=Math.max(0,Math.min(n,resto(k))); s.ap[k]+=n; s.total[k]+=n; }
+  function pon(k,n){ n=Math.max(0,Math.min(n,resto(k))); if(n) s.log.push({k:k,n:n,i:na,c:s.calle}); s.ap[k]+=n; s.total[k]+=n; }
   function vivos(){ return e.orden.filter(function(k){ return !s.fold[k]; }); }
   /* lo que tiene que alcanzar k: lo más alto que hay puesto, o la ciega entera si nadie de los demás está corto */
   function meta(k){ var con=vivos().filter(function(x){ return x!==k && resto(x)>0; });
@@ -8468,7 +8490,7 @@ function juega(e){
   e.orden.forEach(function(k){ s.ap[k]=0; s.total[k]=0; s.dicho[k]=""; });
   if(e.sb) pon(e.sbId,e.sb); pon(e.bbId,e.bb); s.apuesta=e.bb;
   avanza(e.bbId);
-  e.acc.forEach(function(x){
+  e.acc.forEach(function(x,ix){ na=ix;
     if(s.fin || x.k!==s.turno) return;
     var k=x.k, d=debe(k);
     if(x.t==="fold"){ s.fold[k]=true; s.dicho[k]="No va"; }
@@ -8535,7 +8557,7 @@ function redondea(v){ var s=situa(P.mano), u=unidad();
   if(v>=s.max) return s.max; return Math.max(s.min, Math.min(s.max, Math.round(v/u)*u)); }
 function redondeaPuesto(k,v){ var st=jug(k).stack, u=unidad(); return v>=st ? st : Math.max(0,Math.min(st,Math.round(v/u)*u)); }
 function ponRes(k,v){ P.mano.puesto[k]=v; P.mano.elegidos={}; guarda(); }
-function fichasBarra(){ var a=P.conf.sb||P.conf.bb; return [a,a*5,a*20,a*100]; }
+function fichasBarra(){ var a=P.conf.sb||P.conf.bb; var u=unidad(); return [1,5,10,25,50,100,500,1000,5000,10000,50000,100000].filter(function(n){ return n>=a && n%u===0; }).slice(0,4); }
 function iniciales(n){ return esc(n.length>11?n.slice(0,10)+"…":n); }
 
 /* ----------------------------------------------------------------- acciones */
@@ -8551,7 +8573,7 @@ function tAccion(a,id,d){
   if(a==="premios"){ P.cerrada=Date.now(); P.cerradaOk=true; relojPon(false); guarda(); return cierraT("caja"); }
   if(a==="retira"){ if(T.arma!=="retira"){ T.arma="retira"; return pintaT(); } var jr=jug(id); T.arma=null; T.hoja=null; jr.cero={n:P.nMano,ini:jr.stack}; jr.quitadas=jr.stack; jr.stack=0; guarda(); return pintaT(); }
   if(a==="noRetira"){ var jn=jug(id); jn.stack=jn.quitadas; jn.quitadas=0; T.hoja=null; guarda(); return pintaT(); }
-  if(a==="reparte"){ T.subio=false; T.dale=null; if(P.reloj && !P.nMano) relojPon(true); nuevaMano(); m=P.mano; if(m){ m.acc=[]; m.csb=P.conf.sb; m.cbb=P.conf.bb; m.modo=P.modoMano||"vivo"; T.sube=null;
+  if(a==="reparte"){ T.subio=false; T.dale=null; if(P.reloj && !P.nMano) relojPon(true); nuevaMano(); m=P.mano; if(m){ m.acc=[]; m.csb=P.conf.sb; m.cbb=P.conf.bb; m.modo=P.modoMano||"vivo"; guardaFi(); T.sube=null;
       if(m.modo==="vivo") guardaVivo(); else guarda(); } return pintaT(); }
   if(a==="modo"){ P.modoMano=d.m; guarda(); return pintaT(); }
   if(a==="fold"||a==="call"||a==="sube"||a==="allin"){
@@ -8573,7 +8595,7 @@ function tAccion(a,id,d){
   if(a==="rtodo"){ ponRes(id,jug(id).stack); return pintaRes(); }
   if(a==="rigual"){ var mx=calculo().maxp; m.orden.forEach(function(k){ if(m.sigue[k]) m.puesto[k]=Math.min(mx,jug(k).stack); }); m.elegidos={}; guarda(); return pintaRes(); }
   if(a==="gana"){ alGanar(d.f,id); return pintaT(); }
-  if(a==="cobra"){ if(!calculo().listo) return; var copia=JSON.parse(JSON.stringify(m)); confirmaMano(); if(!P.mano){ P.ultima=copia; guarda(); } return pintaT(); }
+  if(a==="cobra"){ if(!calculo().listo) return; var copia=JSON.parse(JSON.stringify(m)), fin=cobroFi(calculo()).inv; confirmaMano(); if(!P.mano){ Object.keys(fin).forEach(function(k){ jug(k).fi=fin[k]; }); P.ultima=copia; guarda(); } return pintaT(); }
   if(a==="anula"){ if(T.arma!=="anula"){ T.arma="anula"; return pintaT(); } T.arma=null; T.hoja=null; P.mano=null; P.nMano=Math.max(0,P.nMano-1); guarda(); return pintaT(); }
   if(a==="ciega"){ var i=nivelDe(P.conf.bb)+(+d.n); i=Math.max(0,Math.min(ESC_BB.length-1,i)); P.conf.sb=ESC_BB[i][0]; P.conf.bb=ESC_BB[i][1]; P.conf.u=mcd(P.conf.u||1,mcd(P.conf.bb,P.conf.sb)); guarda(); return pintaT(); }
   if(a==="recompra"){ compra(id,Math.round(P.conf.eur*100)); T.dale=id; T.hoja=null; return pintaT(); }
@@ -8604,7 +8626,7 @@ function tDeshaz(){
   var h=P.hist[P.hist.length-1], rec=null; P.jug.forEach(function(j){ var c=j.compras[j.compras.length-1]; if(j.compras.length>1 && !j.seVa && h && c.t>h.t && (!rec || c.t>rec.t)) rec={t:c.t,id:j.id}; });
   if(rec){ quitaCompra(rec.id); return pintaT(); }
   var u=P.ultima, n=P.hist.length?P.hist[P.hist.length-1].n:0, r=deshazMano();
-  if(r==="ok"){ if(u && u.n===n){ P.mano=u; P.nMano=n; } P.ultima=null; guarda(); }
+  if(r==="ok"){ if(u && u.n===n){ P.mano=u; P.nMano=n; vuelveFi(u); } P.ultima=null; guarda(); }
   else T.aviso="No puedo deshacer esa mano, porque alguien se quedaría con fichas negativas.";
   pintaT();
 }
@@ -8637,7 +8659,7 @@ function tBarra(){
 }
 function tVivo(s){
   var m=P.mano, k=s.turno, j=jug(k), h='';
-  h+='<div class="ttTurno cj" style="'+tj(k)+'"><span>Le toca a</span><b>'+esc(j.nom)+'</b><small>'+(s.debe?'Tiene que poner '+fmt(s.debe)+' para seguir':'Puede pasar sin poner nada')+'</small></div>';
+  h+='<div class="ttTurno cj" style="'+tj(k)+'"><span>Le toca a</span><b>'+esc(j.nom)+'</b><small>'+(s.debe?'Tiene que poner '+fmt(s.debe)+' para seguir':'Puede pasar sin poner nada')+'</small>'+(s.debe && (T.sube==null || !s.puedeSubir)?dibujaPagoYo(consejoFi(k,s.debe)):'')+'</div>';
   if(T.sube==null || !s.puedeSubir){
     h+='<div class="ttAcc"><button class="ttG no" data-tt="fold">No va</button>';
     h+='<button class="ttG si" data-tt="call">'+(s.debe?(s.debe>=j.stack-s.total[k]?'All-in':'Iguala')+'<small>pone '+fmt(s.debe)+'</small>':'Pasa')+'</button>';
@@ -8646,16 +8668,17 @@ function tVivo(s){
   }
   var base=s.bote+s.debe, u=unidad();
   function pre(t,v){ v=redondea(s.apuesta+v); return '<button class="ttP" data-tt="pre" data-n="'+v+'">'+t+'</button>'; }
-  h+='<div class="ttSube"><div class="ttCifra"><button class="ttR" data-tt="menos" data-n="'+u+'" aria-label="Bajar '+u+'">−</button><output id="ttCif"></output><button class="ttR" data-tt="mas" data-n="'+u+'" aria-label="Subir '+u+'">+</button></div>'+
+  h+='<div class="ttSube"><div class="ttCifra"><button class="ttR" data-tt="menos" data-n="'+u+'" aria-label="Bajar '+u+'">−</button><output id="ttCif"></output><button class="ttR" data-tt="mas" data-n="'+u+'" aria-label="Subir '+u+'">+</button></div><div id="ttFiS"></div>'+
     '<input type="range" id="ttBarra" min="'+s.min+'" max="'+s.max+'" step="1" aria-label="Cantidad de la apuesta">'+
     '<div class="ttFilaP">'+pre('Mínimo',0)+pre('½ bote',base/2)+pre('Bote',base)+'<button class="ttP" data-tt="pre" data-n="'+s.max+'">All-in</button></div>'+
-    '<div class="ttFilaP fich">'+fichasBarra().map(function(n,i){ return '<button class="ttF f'+i+'" data-tt="mas" data-n="'+n+'">+'+fmt(n)+'</button>'; }).join("")+'</div></div>'+
+    '<div class="ttFilaP fich">'+fichasBarra().map(function(n,i){ return '<button class="ttF f'+i+(DEN.indexOf(n)>=0?' v'+n:'')+'" data-tt="mas" data-n="'+n+'">+'+fmt(n)+'</button>'; }).join("")+'</div></div>'+
     '<div class="ttAcc dos"><button class="ttG no" data-tt="noSube">Volver</button><button class="ttG su" data-tt="sube" id="ttOk"></button></div>';
   return h;
 }
 function pintaSube(){
   var c=el("ttCif"); if(!c) return; var s=situa(P.mano), v=T.sube, k=s.turno, b=el("ttBarra");
   c.innerHTML='<b>'+fmt(v)+'</b><small>'+(v>=s.max?'todas sus fichas':'pone '+fmt(v-s.ap[k])+(s.ap[k]?' más':'')+', '+(Inv?'te quedan ':'le quedan ')+fmt(s.max-v))+'</small>';
+  el("ttFiS").innerHTML = v>=s.max ? '' : dibujaPagoYo(consejoFi(k,v-s.ap[k]));
   b.value=v; b.style.setProperty("--p",(s.max>s.min?(v-s.min)/(s.max-s.min)*100:100)+"%");
   el("ttOk").textContent = v>=s.max ? 'All-in' : (s.apuesta?'Sube a ':'Apuesta ')+fmt(v);
 }
@@ -8674,10 +8697,10 @@ function tReparto(c){
   });
   c.avisos.forEach(function(a){ h+='<p class="ttAv">'+a+'</p>'; });
   if(c.listo){
-    var pg=pagosDe(c.ganado,denP());
+    var co=cobroFi(c), pg=co.pg;
     h+='<div class="ttCobra"><span>Del centro coge</span>'+Object.keys(c.ganado).filter(function(k){ return c.ganado[k]>0; }).sort(function(a,b){ return c.ganado[b]-c.ganado[a]; }).map(function(k){
       var d=c.ganado[k]-c.puesto[k];
-      return '<div style="'+tj(k)+'"><b><i class="pto"></i>'+esc(nom(k))+'</b><strong>'+fmt(c.ganado[k])+'</strong><small class="'+(d<0?'neg':'pos')+'">'+(d>0?'gana '+fmt(d):d<0?'pierde '+fmt(-d):'se queda igual')+'</small>'+dibujaMonton(pg[k])+'</div>'; }).join("")+'</div>';
+      return '<div style="'+tj(k)+'"><b><i class="pto"></i>'+esc(nom(k))+'</b><strong>'+fmt(c.ganado[k])+'</strong><small class="'+(d<0?'neg':'pos')+'">'+(d>0?'gana '+fmt(d):d<0?'pierde '+fmt(-d):'se queda igual')+'</small>'+dibujaMonton(pg[k])+'</div>'; }).join("")+(co.cambio?'<p class="fiNo">Hace falta cambio de la caja para repartirlo así.</p>':'')+'</div>';
   }
   return h+'<div class="ttAcc uno"><button class="ttG su" data-tt="cobra"'+(c.listo?'':' disabled')+'>'+(c.listo?'Repartido, mano terminada':'Falta decidir quién gana')+'</button></div>';
 }
@@ -8717,7 +8740,7 @@ function tDescanso(){
   }
   if(sng && conFichas().length===1)
     return h+'<div class="ttTurno cj" style="'+tj(conFichas()[0].id)+'"><span>Fin de la partida</span><b>Gana '+esc(conFichas()[0].nom)+'</b><small>Se reparten '+euros(bolsa())+'</small></div>'+tClasif()+'<div class="ttAcc uno"><button class="ttG su" data-tt="premios">Terminar y repartir los premios</button></div>';
-  if(T.dale){ var jd=P.jug.filter(function(j){ return j.id===T.dale; })[0], md0=jd&&jd.compras.length>1?montonRecompra(jd.id):null; if(jd&&jd.compras.length>1) h+='<div class="ttBote fiCaja"><div class="cab"><span>Dale a '+esc(jd.nom)+'</span><b>'+fmt(jd.compras[jd.compras.length-1].fichas)+'</b></div>'+dibujaMonton(md0)+'</div>'; }
+  if(T.dale){ var jd=P.jug.filter(function(j){ return j.id===T.dale; })[0], md0=jd&&jd.compras.length>1?(jd.dio!==undefined?jd.dio:montonRecompra(jd.id)):null; if(jd&&jd.compras.length>1) h+='<div class="ttBote fiCaja"><div class="cab"><span>Dale a '+esc(jd.nom)+'</span><b>'+fmt(jd.compras[jd.compras.length-1].fichas)+'</b></div>'+dibujaMonton(md0)+'</div>'; }
   h+=tInicial()+tEntra();
   if(pj.length>=2){
     var bt=pj.indexOf(P.boton)>=0?P.boton:siguiente(P.boton,pj), sb=pj.length===2?bt:siguiente(bt,pj), bb=siguiente(sb,pj);
@@ -8780,7 +8803,7 @@ function pintaT(){
     centro='<span>'+carta+'</span><b>'+fmt(s.bote)+'</b>'+des+(aviso?'<em>'+aviso+'</em>':'');
     info=function(j){ var k=j.id, d=enMano(k); if(!d) return {fichas:j.stack,cls:"ap",dice:j.fuera?"Descansa":""};
       return {fichas:j.stack-s.total[k], ap:s.ap[k], dice:s.dicho[k], cls:s.fold[k]?"ap":k===s.turno?"tu":"vivo"}; };
-    lado = Inv ? ladoInv(s) : s.fin ? '<div class="ttTurno"><b>'+(s.fin==="solo"?'Los demás no van':'¿Quién gana?')+'</b></div>'+tReparto(calculo()) : tVivo(s);
+    lado = Inv ? ladoInv(s) : tPone(s)+(s.fin ? '<div class="ttTurno"><b>'+(s.fin==="solo"?'Los demás no van':'¿Quién gana?')+'</b></div>'+tReparto(calculo()) : tVivo(s));
   }
   if(T.aviso){ lado='<p class="ttAv">'+esc(T.aviso)+'</p>'+lado; T.aviso=null; }
   t.innerHTML=h+'<div class="ttCuerpo'+(m&&m.modo==="res"?' res':'')+'">'+tMesa(centro,info)+'<div class="ttLado" aria-live="polite">'+lado+'</div></div>'+tHoja();
@@ -8918,6 +8941,93 @@ function monInicio(){
 function denInicio(){
   return '<button class="ptSec fiAb" data-act="iDen" aria-expanded="'+!!S.denAb+'">Cuántas fichas tenéis</button>'+
     (S.denAb?'<div class="fiDen">'+DEN.map(function(d){ var v=S.den[d]; return '<label><i class="v'+d+'" aria-hidden="true">'+d+'</i><input class="ptNum" id="ptIDen'+d+'" inputmode="numeric" placeholder="?" value="'+esc(v==null?'':String(v))+'" maxlength="4" aria-label="Cuántas fichas de '+d+' tenéis"></label>'; }).join("")+'</div><p class="sub" style="margin-top:6px">Vacío si no lo sabes, 0 si no tenéis de esas.</p>':'');
+}
+
+/* ------------------------------------------------- qué fichas pone cada uno
+   Se lleva la cuenta de las fichas que debería tener cada jugador si sigue los consejos.
+   j.fi y m.fi0[id] = {valor: cuántas}. Si no cuadran con su total, se rehacen. */
+function cop(o){ return Object.assign({},o||{}); }
+function listaFi(o){ return DEN.filter(function(d){ return o[d]>0; }).map(function(d){ return [d,o[d]===Infinity?null:o[d]]; }); }
+function valFi(o){ return DEN.reduce(function(s,d){ return s+d*(o[d]||0); },0); }
+function sumaFi(o,l,v){ l.forEach(function(x){ o[x[0]]=Math.max(0,(o[x[0]]||0)+x[1]*v); }); return o; }
+function pagoLibre(v){ return v>0 ? montonPago(v,denP().map(function(x){ return [x[0],null]; }))||montonPago(v,DEN.map(function(d){ return [d,null]; })) : []; }
+function fiDe(j){
+  var o=j.fi?cop(j.fi):sumaFi({},j.compras[0].fichas===P.conf.fichas&&inicialP()||pagoLibre(j.compras[0].fichas),1), d=j.stack-valFi(o), r;
+  if(d>0){ var u=j.compras[j.compras.length-1]; r=j.compras.length>1&&u.fichas===d&&montonRecompra(j.id); sumaFi(o,r||pagoLibre(d),1); }
+  else if(d<0){ r=montonPago(-d,listaFi(o)); o=r?sumaFi(o,r,-1):sumaFi({},pagoLibre(j.stack),1); }
+  return o;
+}
+function cajaFi(){ var o={}; denP().forEach(function(x){ o[x[0]]=x[1]==null?Infinity:x[1]; }); P.jug.forEach(function(j){ if(!j.seVa) sumaFi(o,listaFi(fiDe(j)),-1); }); return o; }
+/* pagar n: justo si se puede; si no, con una ficha mayor cogiendo la vuelta del centro;
+   si tampoco, antes le cambian una ficha en la caja o, en último caso, otro jugador (otros = {id: fichas}) */
+function pagoFi(o,n,pot,caja,otros){
+  var tot=valFi(o), l=listaFi(o); if(n>=tot) return {todo:true, da:l};
+  var r=montonPago(n,l); if(r) return {da:r};
+  var g=l.reduce(function(a,x){ return mcd(a,x[0]); },0), mx=Math.min(tot-n,l[l.length-1][0]-1), lp=listaFi(pot);
+  for(var x=(g-n%g)%g||g; x<=mx; x+=g){
+    var da=montonPago(n+x,l); if(!da) continue; var vu=montonPago(x,lp);
+    if(vu && !vu.some(function(v){ return da.some(function(y){ return y[0]===v[0]; }); })) return {da:da, vu:vu}; }
+  var fu=[["caja",caja]].concat(Object.keys(otros||{}).map(function(k){ return [k,otros[k]]; }));
+  for(var i=0;i<fu.length;i++) for(var z=0;z<l.length;z++){
+    var D=l[z][0], sin=sumaFi(cop(o),[[D,1]],-1), hay=cop(fu[i][1]); hay[D]=0; var ls=listaFi(sin);
+    for(var e=Math.min(D-1,n); e>0; e--){
+      var a=montonPago(e,listaFi(hay)); if(!a) continue; var b=n===e?[]:montonPago(n-e,ls); if(!b) continue;
+      var c=montonPago(D-e,listaFi(sumaFi(cop(hay),a,-1))); if(!c) continue;
+      return {da:listaFi(sumaFi(sumaFi({},a,1),b,1)), cam:D, por:listaFi(sumaFi(sumaFi({},a,1),c,1)), de:fu[i][0]}; } }
+  return {cambio:true};
+}
+function otrosFi(q,k){ var o={}; Object.keys(q.inv).forEach(function(x){ if(x!==k) o[x]=q.inv[x]; }); return o; }
+function aplicaFi(q,k,n){
+  var o=q.inv[k], r=pagoFi(o,n,q.pot,q.caja,otrosFi(q,k));
+  if(r.cambio){ var queda=valFi(o)-n; q.inv[k]=sumaFi({},pagoLibre(queda),1); sumaFi(q.pot,pagoLibre(n),1); return r; }
+  if(r.cam){ var f=r.de==="caja"?q.caja:q.inv[r.de]; sumaFi(f,r.por,-1); sumaFi(f,[[r.cam,1]],1); sumaFi(o,r.por,1); sumaFi(o,[[r.cam,1]],-1); }
+  sumaFi(o,r.da,-1); sumaFi(q.pot,r.da,1);
+  if(r.vu){ sumaFi(q.pot,r.vu,-1); sumaFi(o,r.vu,1); }
+  return r;
+}
+/* la mano entera, ficha a ficha, desde el principio */
+var memoM={};
+function movsFi(){
+  var m=P.mano, k=JSON.stringify([m.n,m.t,m.modo,m.acc,m.fi0,m.orden.map(function(x){ return jug(x).stack; })]); if(memoM.k===k) return memoM.r;
+  var q={inv:{}, pot:{}, caja:m.caja0?sumaFi({},m.caja0.map(function(x){ return [x[0],x[1]==null?Infinity:x[1]]; }),1):cajaFi(), l:[]};
+  m.orden.forEach(function(x){ var f=m.fi0&&m.fi0[x]; q.inv[x]=f&&valFi(f)===jug(x).stack?cop(f):fiDe(jug(x)); });
+  if(m.modo!=="res") situa(m).log.forEach(function(x){ var r=aplicaFi(q,x.k,x.n); r.k=x.k; r.n=x.n; r.i=x.i; r.c=x.c; q.l.push(r); });
+  memoM={k:k,r:q}; return q;
+}
+function consejoFi(k,n){ var q=movsFi(); return pagoFi(q.inv[k],n,q.pot,q.caja,otrosFi(q,k)); }
+/* quién coge qué del centro, y con qué fichas se queda cada uno */
+function cobroFi(c){
+  var a=movsFi(), q={inv:{},pot:cop(a.pot),caja:cop(a.caja)}, m=P.mano, pg=null, hay=false;
+  m.orden.forEach(function(k){ q.inv[k]=cop(a.inv[k]); });
+  m.orden.forEach(function(k){ var f=c.puesto[k]-(jug(k).stack-valFi(q.inv[k])); if(f>0) aplicaFi(q,k,f); });
+  var ks=Object.keys(c.ganado).filter(function(k){ return c.ganado[k]>0; }).sort(function(x,y){ return c.ganado[x]-c.ganado[y]; });
+  function prueba(l,de){ var o=cop(de), r={}; return l.every(function(k){ r[k]=montonPago(c.ganado[k],listaFi(o)); if(r[k]) sumaFi(o,r[k],-1); return r[k]; })?r:null; }
+  pg=prueba(ks,q.pot)||prueba(ks.slice().reverse(),q.pot);
+  if(!pg){ hay=true; var t=cop(q.pot); DEN.forEach(function(d){ t[d]=(t[d]||0)+(q.caja[d]||0); }); pg=prueba(ks,t); }
+  if(!pg){ pg={}; ks.forEach(function(k){ pg[k]=pagoLibre(c.ganado[k]); }); }
+  ks.forEach(function(k){ sumaFi(q.inv[k],pg[k],1); });
+  return {pg:pg, cambio:hay, inv:q.inv};
+}
+/* recompra: se saca de lo que queda de verdad en la caja */
+function daFi(j,f){ var c=cajaFi(), r=montonInicial(f,listaFi(c),1,unidad())||montonPago(f,listaFi(c)); P.jug.forEach(function(x){ if(!x.seVa) x.fi=fiDe(x); }); j.dio=r; j.fi=sumaFi(cop(j.fi),r||pagoLibre(f),1); }
+function guardaFi(){ var m=P.mano; if(!m) return; P.jug.forEach(function(j){ if(!j.seVa) j.fi=fiDe(j); }); m.caja0=listaFi(cajaFi()); m.fi0={}; m.orden.forEach(function(k){ m.fi0[k]=cop(jug(k).fi); }); }
+function vuelveFi(m){ if(m && m.fi0) Object.keys(m.fi0).forEach(function(k){ jug(k).fi=cop(m.fi0[k]); }); }
+/* yo: lo lee en su móvil quien paga */
+function dibujaPago(r,yo){
+  if(r.cambio) return '<span class="fiNo">'+(yo?'No tienes':'No tiene')+' las justas. Hace falta cambio.</span>';
+  if(r.todo) return '<span class="fiNo si">Todas '+(yo?'tus':'sus')+' fichas</span>';
+  return dibujaMonton(r.da)+(r.vu?'<span class="fiVu"><em>y coge'+(yo?'s':'')+' del centro</em>'+dibujaMonton(r.vu)+'</span>':'')+
+    (r.cam?'<span class="fiVu"><em>Antes, '+(r.de==="caja"?'la caja':esc(nom(r.de)))+' '+(yo?'te':'le')+' cambia</em>'+dibujaMonton([[r.cam,1]])+'<em>por</em>'+dibujaMonton(r.por)+'</span>':'');
+}
+function dibujaPagoYo(r){ return dibujaPago(r,!!(Inv&&Inv.yo)); }
+/* lo último que ha entrado en el centro; en cada móvil, lo suyo */
+function tPone(s){
+  if(T.sube!=null && s.turno && s.puedeSubir) return ''; /* mientras se elige la subida, ese sitio hace falta */
+  var m=P.mano, l=movsFi().l, yo=Inv&&Inv.yo, n=(m.acc||[]).length-1;
+  if(yo){ l=l.filter(function(x){ return x.k===yo && (x.c===s.calle || s.fin); }).slice(-1); if(s.turno===yo) return ''; }
+  else l=l.filter(function(x){ return x.i===n; });
+  if(!l.length) return '';
+  return '<div class="fiUl">'+l.map(function(x){ return '<div style="'+tj(x.k)+'"><b>'+(yo?(x.i<0?'Tu ciega':'Tu apuesta'):'<i class="pto"></i>'+esc(nom(x.k))+' pone')+' '+fmt(x.n)+'</b>'+dibujaPagoYo(x)+'</div>'; }).join("")+'</div>';
 }
 
 /* ------------------------------------------------------ aviso de las ciegas */
@@ -9288,11 +9398,12 @@ function ladoInv(s){
       return '<button class="ttN cj" style="'+tj(j.id)+'" data-tt="soy" data-id="'+j.id+'"'+(o?' disabled':'')+'>'+esc(j.nom)+(o?'<small>ya está</small>':'')+'</button>'; }).join("")+'</div><div class="ttFilaP"><button class="ttP" data-tt="mira">Solo quiero mirar</button></div>';
   if(yo && sinNombre(yo.nom) && !(m && s && s.turno===yo.id)) h+='<form class="ttNomF" id="invForm" onsubmit="return false"><input id="invNom" placeholder="¿Cómo te llamas?" maxlength="18" autocomplete="off" enterkeyhint="done" aria-label="Tu nombre"><button class="ttP" data-tt="invNom">Guardar</button></form>';
   if(i.estado==="conectando") h+='<p class="ttAv">Sin conexión con la mesa. Lo sigo intentando.</p>';
+  if(m && m.modo!=="res" && s && (yo||i.mira)) h+=tPone(s);
   if(m && m.modo!=="res" && s && s.turno){
     if(yo && s.turno===yo.id) h+= i.envio?cab("","Enviando…","",yo.id):'<div class="ttMio">'+tVivo(s).replace('Le toca a</span>','Te toca</span>').replace('Tiene que poner','Tienes que poner').replace('Puede pasar','Puedes pasar')+'</div>';
     else h+=cab("Le toca a",esc(nom(s.turno)),yo&&enMano(yo.id)?(s.fold[yo.id]?'Tú no vas en esta mano':'Tú tienes '+fmt(yo.stack-s.total[yo.id])+' fichas'):'',s.turno);
   } else if(m && m.modo==="res") h+=cab("","Mano "+m.n+" en juego","El resultado se apunta en la tablet.");
-  else if(m){ var c=calculo(), pg=c.listo?pagosDe(c.ganado,denP()):{}; h+=c.listo?cab(c.modo==="solo"?"Los demás no van":"Reparto del bote","Del centro coge")+'<div class="ttCobra">'+Object.keys(c.ganado).filter(function(k){ return c.ganado[k]>0; }).map(function(k){ return '<div style="'+tj(k)+'"><b><i class="pto"></i>'+esc(nom(k))+'</b><strong>'+fmt(c.ganado[k])+'</strong>'+dibujaMonton(pg[k])+'</div>'; }).join("")+'</div>'
+  else if(m){ var c=calculo(), pg=c.listo?cobroFi(c).pg:{}; h+=c.listo?cab(c.modo==="solo"?"Los demás no van":"Reparto del bote","Del centro coge")+'<div class="ttCobra">'+Object.keys(c.ganado).filter(function(k){ return c.ganado[k]>0; }).map(function(k){ return '<div style="'+tj(k)+'"><b><i class="pto"></i>'+esc(nom(k))+'</b><strong>'+fmt(c.ganado[k])+'</strong>'+dibujaMonton(pg[k])+'</div>'; }).join("")+'</div>'
       :cab("","Enseñad las cartas","En la tablet se marca quién gana."); }
   else { h+=(yo?cab("Entre manos",'Tienes '+fmt(yo.stack)+' fichas',yo.stack<=0?'Te has quedado sin fichas.':'La siguiente mano empieza desde la tablet.',yo.id):cab("","Entre manos","La siguiente mano empieza desde la tablet."))+(esSng()?tClasif():''); }
   if(i.mira && !yo) h+='<div class="ttFilaP"><button class="ttP" data-tt="noMira">Quiero jugar</button></div>';
@@ -9320,7 +9431,7 @@ sec.addEventListener("keydown", function(ev){
 pinta();
 if(codInv) entraInvitado(codInv); else if(Red) abreRed();
 /* gancho de pruebas: el motor puro, para compararlo con un calculo independiente */
-window.__ptPartida={botes:botes, resuelve:resuelve, paga:paga, liquida:liquida, juega:juega, clasifica:clasifica, premiosDe:premiosDe, fichaMinima:fichaMinima, montonInicial:montonInicial, montonPago:montonPago, pagosDe:pagosDe, tic:tic, estado:function(){ return P; }};
+window.__ptPartida={botes:botes, resuelve:resuelve, paga:paga, liquida:liquida, juega:juega, clasifica:clasifica, premiosDe:premiosDe, fichaMinima:fichaMinima, montonInicial:montonInicial, montonPago:montonPago, pagosDe:pagosDe, pagoFi:pagoFi, valFi:valFi, movs:function(){ return movsFi(); }, tic:tic, estado:function(){ return P; }};
 })();
 </script>
 <script>
