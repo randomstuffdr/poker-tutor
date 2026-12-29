@@ -702,8 +702,8 @@ nav button{transition:transform .12s ease,border-color .15s ease,color .15s ease
 #sQ .verdict .why{font-size:14px;margin-top:4px;color:#ece3f3}
 #sQ .pqOye{flex:0 0 44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.24);color:#fff;cursor:pointer;
   display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05));box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 12px -7px #000}
-#sQ #pqVozBtn{display:inline-flex;align-items:center;gap:6px}
-#sQ #pqVozBtn.on{color:#ffd3ef;border-color:rgba(255,94,203,.55)}
+#sQ #pqVozBtn,#sQ #pqSobreBtn{display:inline-flex;align-items:center;gap:6px}
+#sQ #pqVozBtn.on,#sQ #pqSobreBtn.on{color:#ffd3ef;border-color:rgba(255,94,203,.55)}
 #pqVozBtn:not(.on) .on1,#pqVozBtn:not(.on) .on2{opacity:.12}
 #pqVozBtn.habla .on1{animation:onda 1s ease-in-out infinite}
 #pqVozBtn.habla .on2{animation:onda 1s ease-in-out .18s infinite}
@@ -753,6 +753,7 @@ nav button{transition:transform .12s ease,border-color .15s ease,color .15s ease
 #sQ .pqTopBtns{flex-wrap:wrap}
 #sQ #pqChapa{position:absolute;left:8px;top:14px;z-index:2;font-size:12.5px;line-height:1;padding:7px 10px;border-radius:12px;color:#e8dcf2;
   background:rgba(18,12,26,.78);border:1px solid rgba(255,154,222,.45);pointer-events:none}
+#sQ .pvPx{margin-top:9px} #sQ .pvPx b{color:#fff;font-size:15px}
 #sQ #pqChapa b{font-size:15px;color:#fff;font-variant-numeric:tabular-nums}
 #sQ #pqVivo{background:linear-gradient(165deg,#352a55,#231b38 70%);border-color:rgba(190,170,255,.3)}
 #sQ .pvG{display:flex;align-items:center;gap:13px}
@@ -1159,6 +1160,36 @@ html.wide #fkAcc{grid-template-columns:repeat(3,1fr)}html.wide #fkAsk{grid-templ
 #fkMini b{flex:1;font-size:15.5px;line-height:1.15}#fkMini span{font-size:11px;color:var(--dim);text-align:center;line-height:1.15}
 #fkMini em{display:block;font-style:normal;font-weight:800;font-size:18px;color:#8fb8ff}#fkMini span+span em{color:var(--grn)}
 html.wide #fkMini{display:none}
+
+/* Botones más altos en el móvil: escrito por Qwen4 el 2026-12-29 */
+/* ============================================================
+   Táctil: botones con 44 px de alto mínimo SOLO en pantallas
+   de hasta 640 px. No toca colores, ni textos, ni el orden,
+   y no incluye ningún selector de #menu nav button.
+   ============================================================ */
+@media (max-width:640px){
+  .pick button,
+  .modeSw button,
+  .mopts button,
+  .fkgrid button,
+  .rvH button,
+  #fkEst button,
+  #fkFin button,
+  #sP .ptSec,
+  #sP .ptChip,
+  #sP .ptMini,
+  #sQ .pqSec,
+  #sQ .pqPre button{
+    box-sizing:border-box;   /* los 44 px ya incluyen padding y borde */
+    min-height:44px;         /* sube el alto; el ancho y el color quedan intactos */
+    min-width:0;             /* permite encoger el botón en vez de desbordar la fila */
+    max-width:100%;          /* ningún botón (tampoco los flex:0 0 auto) se sale del ancho */
+    white-space:normal;      /* los textos largos pasan a dos líneas en 320-375 px */
+    overflow-wrap:break-word;
+    text-align:center;       /* texto centrado, como hasta ahora */
+    vertical-align:middle;
+  }
+}
 </style>
 </head>
 <body>
@@ -1915,7 +1946,7 @@ html.wide #fkMini{display:none}
   <div id="pqJuego" hidden>
     <div class="pqTop">
       <div id="pqRes" class="pqRes"></div>
-      <div class="pqTopBtns"><button class="pqSec" id="pqGrande" aria-pressed="false"></button><button class="pqSec" id="pqVozBtn"></button><button class="pqSec" id="pqAjBtn">Ajustes</button><button class="pqSec peligro" id="pqNueva">Nueva partida</button></div>
+      <div class="pqTopBtns"><button class="pqSec" id="pqGrande" aria-pressed="false"></button><button class="pqSec" id="pqVozBtn"></button><button class="pqSec" id="pqSobreBtn"></button><button class="pqSec" id="pqAjBtn">Ajustes</button><button class="pqSec peligro" id="pqNueva">Nueva partida</button></div>
     </div>
     <div id="pqAjustes" class="card" hidden></div>
     <div class="pqGrid">
@@ -9789,7 +9820,7 @@ function equidad(heroe, mesa, rivales, iter){
     return a;
   });
   var mazo=[]; for(i=0;i<52;i++) if(!muerta[i]) mazo.push(i);
-  var suma=0, ganadas=0, empates=0, sumaCuad=0, validas=0;
+  var suma=0, ganadas=0, empates=0, sumaCuad=0, validas=0, sumaR=rivales.map(function(){ return 0; }), vals=[];
   var usada=new Uint8Array(52), mano=new Int32Array(7), manosR=[], b=new Int32Array(5);
   for(var it=0; it<iter; it++){
     for(i=0;i<52;i++) usada[i]=muerta[i];
@@ -9824,18 +9855,19 @@ function equidad(heroe, mesa, rivales, iter){
     var vh=evalua(mano,7), mejor=vh, nEmp=1, pierde=false;
     for(j=0;j<manosR.length;j++){
       mano[5]=manosR[j][0]; mano[6]=manosR[j][1];
-      var vr=evalua(mano,7);
-      if(vr>vh){ pierde=true; break; }
-      if(vr===vh) nEmp++;
+      var vr=vals[j]=evalua(mano,7);
+      if(vr>mejor){ mejor=vr; nEmp=1; pierde=true; }
+      else if(vr===mejor) nEmp++;
     }
+    for(j=0;j<manosR.length;j++) if(vals[j]===mejor) sumaR[j]+=peso/nEmp;
     var parte = pierde ? 0 : 1/nEmp;
     suma+=peso*parte; sumaCuad+=peso*parte*parte; validas+=peso;
     if(!pierde && nEmp===1) ganadas+=peso; else if(!pierde) empates+=peso;
   }
-  if(validas<=0) return {eq:NaN, gana:NaN, empata:NaN, n:0, err:NaN};
+  if(validas<=0) return {eq:NaN, gana:NaN, empata:NaN, n:0, err:NaN, riv:rivales.map(function(){ return NaN; })};
   var eq=suma/validas, varz=Math.max(0, sumaCuad/validas - eq*eq);
   /* tamaño efectivo de la muestra con pesos (Kish) aproximado por 'validas' */
-  return {eq:eq, gana:ganadas/validas, empata:empates/validas, n:Math.round(validas), err:Math.sqrt(varz/Math.max(1,validas))};
+  return {eq:eq, gana:ganadas/validas, empata:empates/validas, n:Math.round(validas), err:Math.sqrt(varz/Math.max(1,validas)), riv:sumaR.map(function(x){ return x/validas; })};
 }
 
 /* Filtro de rango después del flop. acciones: [{mesa:[cartas visibles en
@@ -10206,7 +10238,7 @@ function analiza(G, iter){
   }
   if(ajustada && rec.tipo!=="sube") rec.v="ajustada";
   return {eq:eq, err:err, n:E.n, gana:E.gana, empata:E.empata, nec:nec, pot:pot, falta:falta, spr:spr,
-          mano:descMano(yo, m.mesa), rivales:R.map(function(r){ return {k:r.k, nom:r.nom, est:r.est, txt:r.txt, pct:r.pct}; }),
+          mano:descMano(yo, m.mesa), rivales:R.map(function(r,x){ return {k:r.k, eq:E.riv[x], nom:r.nom, est:r.est, txt:r.txt, pct:r.pct}; }),
           rec:rec, porque:por, ajustada:ajustada, calle:m.calle, efectivo:efectivo, apMax:o.apMax, minT:o.minT};
 }
 
@@ -10536,6 +10568,43 @@ function mesaBonita(ctx, k, V){
       ctx.fillStyle="#221530"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("Ciega",xc+wc/2,B.y-fc*.47); ctx.fillText(s.ciega,xc+wc/2,B.y+fc*.55);
     }
   });
+  /* porcentajes sobre las cartas y qué haría yo: solo con las cartas ya quietas */
+  if(V.sobre && av("mano",V.sitios.length*2-1)>=1 && av("mesa",V.mesa.length-1)>=1){
+    /* cristal: translúcido, con brillo arriba y borde fino, para no tapar la mesa */
+    var cristal=function(x,y,w,h,c1,c2,borde){
+      ctx.save(); sombra(ctx,"rgba(0,0,0,.35)",8*k,2*k); redondo(ctx,x,y,w,h,h/2); var gc=ctx.createLinearGradient(0,y,0,y+h); gc.addColorStop(0,c1); gc.addColorStop(1,c2); ctx.fillStyle=gc; ctx.fill(); ctx.restore();
+      redondo(ctx,x+3,y+2.5,w-6,h*.42,h*.21); ctx.fillStyle="rgba(255,255,255,.13)"; ctx.fill();
+      redondo(ctx,x,y,w,h,h/2); ctx.lineWidth=1.6; ctx.strokeStyle=borde; ctx.stroke();
+    }, letras=function(t,x,y,al,f,peso,col){
+      ctx.save(); sombra(ctx,"rgba(0,0,0,.75)",4*k,1*k); ctx.fillStyle=col||"#fff"; ctx.textAlign=al; ctx.textBaseline="middle"; ctx.font=peso+" "+f+"px "+UI; ctx.fillText(t,x,y); ctx.restore();
+    };
+    var P=Math.max(25, Math.min(31, 11/(V.esc||1)));
+    V.sitios.forEach(function(s,i){
+      var p=V.sobre.p[i]; if(p==null || !s.cartas) return;
+      var S=SITIOS[rep[i]], yo=i===0, f=yo?P*1.06:P, t=(yo?"":"≈")+p+" %", y=yo?589:S.cartas.y+S.cartas.h/2+4;
+      ctx.font="800 "+f+"px "+UI; var w=ctx.measureText(t).width+f*.8, h=f*1.28;
+      cristal(S.cx-w/2,y-h/2,w,h, yo?"rgba(92,40,92,.76)":"rgba(58,44,86,.6)", yo?"rgba(34,14,40,.84)":"rgba(18,12,30,.7)", yo?"rgba(255,170,226,.85)":"rgba(214,200,250,.6)");
+      letras(t,S.cx,y+f*.06,"center",f,800);
+    });
+    /* en el hueco de la carta que viene: cuántas veces te mejora */
+    if(V.sobre.px){
+      var hx=MESA.x0+V.mesa.length*MESA.dx+MESA.w/2, hy=MESA.y+MESA.h/2, ft=Math.min(28, Math.max(24,10/(V.esc||1)));
+      ctx.beginPath(); ctx.moveTo(hx,hy-35); ctx.lineTo(hx+11,hy-19); ctx.lineTo(hx-11,hy-19); ctx.closePath(); ctx.fillStyle="rgba(150,255,205,.85)"; ctx.fill();
+      letras(Math.round(V.sobre.px.p*100)+"%",hx,hy+4,"center",ft,800,"rgba(255,255,255,.95)");
+      if((V.esc||1)>=.5) letras("mejoras",hx,hy+30,"center",16.5,650,"rgba(215,255,236,.9)");
+    }
+    var K=V.sobre.cons;
+    if(K){
+      var fk=Math.max(29, Math.min(34, 13/(V.esc||1))), fs=19, con=(V.esc||1)>=.5;
+      ctx.font="800 "+fk+"px "+UI; var w1=ctx.measureText(K.txt).width; ctx.font="650 "+fs+"px "+UI; var w2=con?ctx.measureText(K.sub).width+12:0;
+      var ww=w1+w2+fk*1.1, hh=50, xk=500-ww/2;
+      /* si el “por qué” llega a pisar las fichas de alguien, se queda solo qué hacer */
+      if(con && V.sitios.some(function(s,i){ var A=sitioAp(rep[i]); if(!(s.apuesta>0) || Math.abs(A.cy-442)>42) return false;
+        return A.cx<500 ? A.cx+30+14*String(s.apuesta).length>xk : A.cx-46<xk+ww; })){ con=false; ww-=w2; xk=500-ww/2; }
+      cristal(xk,417,ww,hh,K.col[0],K.col[1],"rgba(255,255,255,.5)");
+      letras(K.txt,xk+fk*.55,443,"left",fk,800); if(con) letras(K.sub,xk+fk*.55+w1+12,444,"left",fs,650,"rgba(255,255,255,.92)");
+    }
+  }
   /* fichas en el aire y confeti */
   (V.vuelo||[]).forEach(function(v){ var z=sal(v.q); fichas(ctx, v.de.x+(v.a.x-v.de.x)*z, v.de.y+(v.a.y-v.de.y)*z-Math.sin(v.q*Math.PI)*26, v.n, 1.05); });
   if(V.confeti!=null){ for(var j=0;j<70;j++){ var t=V.confeti, a=j*2.399, vel=170+((j*53)%190), px=500+Math.cos(a)*vel*t*1.5, py=430+Math.sin(a)*vel*t-190*t+330*t*t;
@@ -10877,7 +10946,7 @@ var EST_ORDEN=["roca","solido","agresivo","pagatodo","maniaco"];
 var VEL={lenta:1300, normal:750, rapida:300};
 
 var G=null;                    /* partida */
-var A={ayuda:"siempre", vel:"normal", voz:"todo", fuente:"juego", son:"si", panel:"si", tapete:"verde"};   /* ajustes */
+var A={ayuda:"siempre", vel:"normal", voz:"todo", fuente:"juego", son:"si", panel:"si", sobre:"si", tapete:"verde"};   /* ajustes */
 var ST={dec:0, coinc:0};       /* tus decisiones vs la recomendación */
 var decMano=[];                /* decisiones de la mano en curso */
 var conf={nBots:3, est:EST_DEF.slice(), cbb:100};
@@ -11004,6 +11073,11 @@ function txtVoz(){
   if(!vozOn()) return "";
   if(VOZ.base && VOZ.mia) return "Con tu voz.";
   return hayNav() ? "Habla la voz de tu navegador." : "Este navegador no puede hablar.";
+}
+function pintaSobreBtn(){
+  var b=el("pqSobreBtn"), si=A.sobre!=="no";
+  b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>'+(si?'':'<path d="M4 3.5l16 17"/>')+'</svg>Porcentajes';
+  b.classList.toggle("on", si); b.setAttribute("aria-pressed", si?"true":"false");
 }
 function pintaVozBtn(){
   var b=el("pqVozBtn"); if(!b) return;
@@ -11160,14 +11234,15 @@ var finC={clave:"", f:null};
 function pintaVivo(){
   var box=el("pqVivo"), ch=el("pqChapa"), d=datosPanel(), m=G&&G.mano, h="";
   if(m && m.fin && !m.contada){ m.contada=true; G.res.gn=(G.res.gn||0)+1; if(m.fin.neto[0]>0) G.res.gg=(G.res.gg||0)+1; guarda(); }
-  ch.hidden=!(d && d.f && !isNaN(d.eq)) || !!REC.stream;
-  if(!ch.hidden) ch.innerHTML='Ganas <b>'+Math.round(d.eq*100)+' %</b>';
+  var px=d && d.f ? proxima(m.hole[0], m.mesa) : null;
+  ch.hidden=true;
   box.hidden=!d;
   if(!d) return;
   if(d.f){
     var pe=Math.round(d.eq*100), max=Math.max.apply(null,d.f);
     h+='<div class="pvG"><div class="pvAro" style="--p:'+(isNaN(d.eq)?0:pe)+'"><b>'+(isNaN(d.eq)?"–":pe+"<small>%</small>")+'</b></div>'+
        '<div><div class="pvT">Probabilidad de ganar</div><p>Ahora tienes <b>'+M.CAT_TXT[d.ya].toLowerCase()+'</b></p></div></div>';
+    if(px) h+='<p class="pvN pvPx"><b>'+pctCorto(px.p)+'</b> de que la próxima carta mejore tu jugada ('+(px.n===1?'1 carta':px.n+' cartas')+' de '+px.t+')</p>';
     if(m.mesa.length<5){
       h+='<div class="pvT pvT2">Tu mano puede acabar en</div><ul class="pvL">';
       for(var c=8;c>=0;c--) if(d.f[c]>0) h+='<li class="'+(c===d.ya?"ya":c>d.ya?"":"")+(d.f[c]<.005?" rara":"")+'"><span>'+M.CAT_TXT[c]+'</span><i><u style="width:'+Math.max(2,Math.round(d.f[c]/max*100))+'%"></u></i><b>'+pctCorto(d.f[c])+'</b></li>';
@@ -11223,6 +11298,46 @@ function accionDe(m, i, calle, turno){
   m.log.forEach(function(x){ if(x.calle!==calle || x.tipo==="reparto" || x.tipo==="ciega") return; if(x.i===i) l={t:x.tipo, h:habia}; if(x.tipo==="sube") habia=true; });
   return !l ? null : l.t==="sube" ? [l.h?"Sube":"Apuesta","#ffb27d"] : l.t==="paga" ? ["Iguala","#8fc7ff"] : l.t==="pasa" ? ["Pasa","#d9cfe6"] : null;
 }
+/* cartas que, al salir ahora, te mejoran la jugada. Si la que mejora es la mesa (una
+   pareja para todos) no cuenta, salvo que tú acabes en trío o más */
+function proxima(h, mesa){
+  if(mesa.length<3 || mesa.length>4) return null;
+  var v={}, cs=h.concat(mesa), n=0, t=0; cs.forEach(function(c){ v[c]=1; });
+  var ya=M.evalua(cs)>>20, base=M.evalua(mesa)>>20;
+  for(var c=0;c<52;c++) if(!v[c]){ t++;
+    var m2=mesa.concat(c), y=M.evalua(h.concat(m2)), b=M.evalua(m2);
+    if((y>>20)>ya && ((b>>20)===base || ((y>>20)>=3 && y>b))) n++;
+  }
+  return {n:n, t:t, p:n/t};
+}
+/* reparte los redondeos para que lo que se ve sume 100. El tuyo (el primero) no se toca */
+function redondea(l){
+  var r=l.map(function(x){ return Math.round(x*100); }), f=100-r.reduce(function(a,b){ return a+b; },0);
+  while(f && r.length>1){ var mejor=-1, d=-9, s=f>0?1:-1;
+    for(var i=1;i<l.length;i++){ var q=(l[i]*100-r[i])*s; if(q>d && r[i]+s>=0){ d=q; mejor=i; } }
+    if(mejor<0) break; r[mejor]+=s; f-=s; }
+  return r;
+}
+var CONS={sube:["rgba(72,214,152,.74)","rgba(14,92,62,.8)"], paga:["rgba(104,152,240,.74)","rgba(34,62,128,.8)"], pasa:["rgba(104,152,240,.74)","rgba(34,62,128,.8)"], retira:["rgba(240,118,84,.74)","rgba(134,40,22,.8)"]};
+function consejoMesa(An){
+  var r=An.rec, t=r.tipo, o=M.opciones(G), va=An.falta>0 && !/^(abre|abre_limp|tira_pre|allin_corto)$/.test(r.v);
+  var txt = t==="retira" ? "Retírate" : t==="pasa" ? "Pasa" : t==="paga" ? "Paga "+An.falta
+          : r.total===o.maxT ? "All-in" : (An.apMax===0 ? "Apuesta " : "Sube a ")+r.total;
+  var sub = An.ajustada ? "muy justo" : va ? "necesitas "+Math.round(An.nec*100)+" %"
+          : t==="retira" ? "mano floja" : t==="pasa" ? "es gratis" : r.v==="semifarol" ? "tienes proyecto" : An.calle===0 ? "buena mano" : "vas por delante";
+  return {txt:txt, sub:sub, col:CONS[t]};
+}
+/* {p:{asiento:%}, cons} o null. Respeta el modo examen y el ajuste */
+function sobreMesa(){
+  var m=G&&G.mano; if(!m || m.fin || m.fuera[0] || A.sobre==="no" || A.fuente==="camara") return null;
+  if(A.ayuda!=="siempre" && (m.turno===0 || !decMano.length || decMano[decMano.length-1].calle!==m.calle)) return null;
+  var An=m.turno===0 ? analisisActual() : null, e=An?null:equidadEspera(), l, ks;
+  if(An){ l=An.rivales.map(function(r){ return r.eq; }); ks=An.rivales.map(function(r){ return r.k; }); l.unshift(An.eq); }
+  else if(e){ l=[e.eq].concat(e.riv); ks=e.ks; } else return null;
+  if(l.some(isNaN)) return null;
+  var r=redondea(l), p={0:r[0]}; ks.forEach(function(k,i){ p[k]=r[i+1]; });
+  return {p:p, cons:An?consejoMesa(An):null, px:proxima(m.hole[0], m.mesa)};
+}
 function adorna(V){
   var m=G.mano; V.tapete=A.tapete||"verde"; V.suelta=esGrande(); V.esc=(parseFloat(el("pqCanvas").style.width)||1000)/1000;
   if(!m) return;
@@ -11233,6 +11348,7 @@ function adorna(V){
     s.accion=accionDe(m, i, m.calle, s.turno);
   });
   if(m.fin) V.fin=textoFin(m);
+  V.sobre=sobreMesa();
 }
 /* compara con lo último pintado y apunta qué cartas y fichas se tienen que mover */
 function preparaTL(V){
@@ -11363,8 +11479,9 @@ function equidadEspera(){
   var m=G && G.mano; if(!m || m.fin || m.fuera[0] || !m.en[0]) return null;
   var k=claveEstado();
   if(eqEspera.clave!==k){
-    var riv=M.vivos(m).filter(function(i){ return i!==0; }).map(function(i){ return M.rangoDe(G,i); });
+    var ks=M.vivos(m).filter(function(i){ return i!==0; }), riv=ks.map(function(i){ return M.rangoDe(G,i); });
     eqEspera={clave:k, r: riv.length ? M.equidad(m.hole[0], m.mesa, riv, 2000) : null};
+    if(eqEspera.r) eqEspera.r.ks=ks;
   }
   return eqEspera.r;
 }
@@ -11387,7 +11504,7 @@ function htmlAnalisis(An, titulo){
      (An.ajustada?'<p><b>Decisión ajustada.</b> La diferencia es pequeña frente al error del cálculo.</p>':'')+
      '<p>Tu probabilidad es '+pct(An.eq)+' (± '+num(An.err*100*2)+' puntos). SPR '+num(An.spr)+'.</p>';
   if(An.rivales.length){
-    h+='<p><b>Qué supongo que lleva cada rival</b></p><ul class="pqRiv">';
+    h+='<p><b>Qué supongo que lleva cada rival</b>. No veo sus cartas, así que su porcentaje es una estimación.</p><ul class="pqRiv">';
     An.rivales.forEach(function(r){
       h+='<li><b>'+esc(r.nom)+'</b> <span class="pqEst">'+esc(M.ESTILOS[r.est].nom)+'</span> '+esc(r.txt)+'.</li>';
     });
@@ -11856,6 +11973,8 @@ function iniciar(){
   var gb=el("pqGrande"); gb.innerHTML=IC_G+"Pantalla grande"; gb.onclick=function(){ grande(!esGrande()); };
   document.addEventListener("fullscreenchange", function(){ if(!document.fullscreenElement) grande(false, true); });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape" && esGrande()) grande(false); });
+  el("pqSobreBtn").onclick=function(){ A.sobre=A.sobre==="no"?"si":"no"; guarda(); pintaSobreBtn(); if(G){ pintaMesa(); } };
+  pintaSobreBtn();
   el("pqAjBtn").onclick=function(){ var b=el("pqAjustes"); b.hidden=!b.hidden; if(!b.hidden){ b.innerHTML=pickAjustes(); enlazaAjustes(b); } };
   pinta(); pintaVision(); programaBot();
   if(window.ResizeObserver){ new ResizeObserver(function(){ if(G) pintaMesa(); }).observe(el("pqMesaCol")); }
