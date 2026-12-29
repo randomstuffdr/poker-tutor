@@ -1,4 +1,4 @@
-const V = "pokertutor-07f4208d90";
+const V = "pokertutor-522bf350ed";
 const ASSETS = ["./","./index.html","./manifest.webmanifest",
   "./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 
@@ -16,6 +16,7 @@ self.addEventListener("fetch", e => {
   const r = e.request;
   if (r.method !== "GET") return;
   if (new URL(r.url).origin !== location.origin) return;
+  if (r.url.includes("/videos/")) return;   // los videos van siempre directos a la red
 
   // La pagina: primero la red (para que veas la ultima version),
   // y si no hay conexion, la copia guardada.

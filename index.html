@@ -1046,6 +1046,27 @@ html.mnAb #menu{transform:none;visibility:visible} html.mnAb #mnVelo{opacity:1;v
 .mgImp button{--c:255,120,110;min-height:66px;padding:10px 14px;border-radius:16px;border:1px solid rgba(var(--c),.55);background:linear-gradient(160deg,rgba(var(--c),.34),rgba(var(--c),.13));color:#fff;font-family:inherit;font-weight:700;font-size:16.5px;line-height:1.3;text-align:left;cursor:pointer;box-shadow:var(--sube)}
 .mgImp button small{display:block;font-weight:500;font-size:13px;color:#eadfea} .mgImp button.wx{--c:255,190,110} .mgImp button:active{transform:translateY(2px)}
 #mgCarga.suelta{outline:3px dashed var(--mag);outline-offset:-6px}
+html[data-sec="sV"]{--blu:#c3e07a;--mag:#c3e07a;--mag2:#e2f2b6;--mag3:#8fae42;--tr:195,224,122;--tinta:#1d2905;--canto:#5f7a20;--metal:linear-gradient(180deg,#e2f2b6,#c3e07a 48%,#a5c55a)}
+#menu button[data-t=sV]{--c:195,224,122}
+#sV .vdL{display:grid;gap:14px;max-width:760px}
+.vd{padding:12px;border-radius:20px;background:linear-gradient(165deg,rgba(195,224,122,.14),rgba(195,224,122,.03) 60%),var(--bg2);border:1px solid rgba(195,224,122,.36)}
+.vdM{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:13px;overflow:hidden;background:#123b32;cursor:pointer}
+.vdM img,.vdM video{display:block;width:100%;height:100%;object-fit:contain} div.vdM{cursor:auto}
+.vdM i{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;background:#c3e07a;color:#1d2905;box-shadow:0 6px 22px rgba(0,0,0,.45)} .vdM i svg{width:34px;height:34px;margin-left:5px}
+.vdM em{position:absolute;right:9px;bottom:9px;padding:3px 9px;border-radius:9px;background:rgba(10,6,18,.82);color:#fff;font:600 14px/1.3 inherit;font-style:normal}
+.vdM:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.vd h3{margin:12px 2px 2px;font-size:20px} .vd h3+p{margin:0 2px 10px;font-size:15px;color:#dfd3e9}
+.vdP{display:flex;flex-wrap:wrap;gap:7px} .vdP button{min-height:42px;padding:8px 13px;border-radius:12px;border:1px solid rgba(195,224,122,.34);background:rgba(195,224,122,.1);color:#eef7d5;font:inherit;font-size:14.5px;cursor:pointer} .vdP button.on{background:#c3e07a;color:#1d2905;font-weight:700}
+.vdX{width:100%;margin-top:12px;min-height:50px;border-radius:14px;border:1px solid rgba(255,174,107,.5);background:rgba(255,174,107,.18);color:#ffe3c9;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+@media (hover:hover){.vdM:hover i{transform:scale(1.06)}} @media (prefers-reduced-motion:no-preference){.vdM i{transition:transform .18s}}
+.rsC{background:linear-gradient(165deg,rgba(255,190,110,.13),rgba(255,190,110,.03) 60%),var(--bg2);border-color:rgba(255,190,110,.36)}
+.rsC h3{margin:0 0 2px;font-size:18px} .rsC h3+.sub{margin:0 0 10px}
+.rsM{padding:11px 12px;border-radius:14px;margin-top:10px;background:rgba(198,140,255,.1);border:1px solid rgba(198,140,255,.28)} .rsM.b{background:rgba(110,190,255,.09);border-color:rgba(110,190,255,.28)}
+.rsT{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between} .rsT b{font-size:16px} .rsT span{font-size:14px;color:var(--mut,#c9bdd4)}
+.rsF{margin-top:10px} .rsF p{display:flex;gap:10px;justify-content:space-between;margin:0;font-size:14.5px} .rsF p b{white-space:nowrap}
+.rsB{position:relative;height:12px;border-radius:6px;background:#251e33;margin:5px 0 3px} .rsB i{position:absolute;top:0;bottom:0;border-radius:6px;background:rgba(95,224,164,.5)} .rsB u{position:absolute;top:-2px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#ffbe6e;border:2px solid #17111f;box-sizing:border-box}
+.rsB.ok u{background:#5fe0a4} .rsF small{font-size:13px;color:#c9bdd4}
+.rsO{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px} .rsO li{padding:9px 11px;border-radius:12px;font-size:15px;line-height:1.4;background:rgba(255,120,110,.12);border:1px solid rgba(255,120,110,.3)} .rsO li.bien{background:rgba(95,224,164,.12);border-color:rgba(95,224,164,.32)} .rsO li.nada{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
 .mgRes{margin-top:10px;padding:11px 13px;border-radius:13px;background:rgba(95,224,164,.13);border:1px solid rgba(95,224,164,.36)} .mgRes.ojo{background:rgba(232,177,60,.13);border-color:rgba(232,177,60,.4)} .mgRes p{margin:0} .mgRes p+p{margin-top:5px}
 
 /* ============ Con la mesa: registro de rivales y resumen de un vistazo (v17) ============ */
@@ -1154,6 +1175,7 @@ html.wide #fkMini{display:none}
   <button data-t="sP" data-slug="partida"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8.500" r="3.200"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2.500 19.500c0-3.300 2.400-5.500 5.500-5.500s5.500 2.200 5.500 5.500M15.500 14.200c3.300-.6 6 1.300 6 4.800"/></svg></i><span>Partida con amigos</span><small>Cartas de verdad, cada uno con su móvil</small></button>
   <button data-t="sQ" data-slug="practica"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.500" ry="6.500"/><path d="M9 9.500h2.500v5H9zM13 9.500h2.500v5H13z"/></svg></i><span>Mesa de práctica</span><small>Contra la máquina, sin dinero</small></button>
   <p class="mnG">Aprender</p>
+  <button data-t="sV" data-slug="videos"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.500 9.200v5.600l4.700-2.800z"/></svg></i><span>Vídeos</span><small>Aprende viéndolo</small></button>
   <button data-t="s0" data-slug="asesor"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="9.500" height="14" rx="2"/><path d="m15.500 6.200 3.700 1a1.600 1.600 0 0 1 1.100 2l-2.600 9.300a1.600 1.600 0 0 1-2 1.100M8.200 9.500c1.500 1.600 2.300 2.300 2.300 3.300a1.200 1.200 0 0 1-2.300.4 1.200 1.200 0 0 1-2.200-.4c0-1 .8-1.700 2.200-3.300z"/></svg></i><span>Antes del flop</span><small>Qué manos jugar</small></button>
   <button data-t="s4" data-slug="mi-mano"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span>Con la mesa</span><small>Si pagar, subir o retirarte</small></button>
   <button data-t="s9" data-slug="entrenador"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><span>Entrenador</span><small>Ejercicios cortos</small></button>
@@ -1177,7 +1199,7 @@ html.wide #fkMini{display:none}
     <a class="inC" href="#mi-juego" style="--c:255,154,148"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v10.500M8 10.500l4 4 4-4M4 15.500V19a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 20 19v-3.500"/></svg></i><b>Importar mi historial</b><span>Tus manos de PokerStars o Winamax, con lo que haces bien y lo que te cuesta.</span></a>
   </div>
   <h2>También tienes</h2>
-  <div class="inM"><a class="inC" href="#mi-mano" style="--c:185,160,255"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><b>Con la mesa</b></a><a class="inC" href="#entrenador" style="--c:255,174,107"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><b>Entrenador</b></a><a class="inC" href="#diccionario" style="--c:92,217,212"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg></i><b>Diccionario</b></a></div>
+  <div class="inM"><a class="inC" href="#videos" style="--c:195,224,122"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.500 9.200v5.600l4.700-2.800z"/></svg></i><b>Vídeos</b></a><a class="inC" href="#mi-mano" style="--c:185,160,255"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><b>Con la mesa</b></a><a class="inC" href="#entrenador" style="--c:255,174,107"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg></i><b>Entrenador</b></a><a class="inC" href="#diccionario" style="--c:92,217,212"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg></i><b>Diccionario</b></a></div>
 </section>
 
 <!-- ============ 0. ASESOR ============ -->
@@ -1677,6 +1699,12 @@ html.wide #fkMini{display:none}
 </section>
 
 <!-- ============ 7. GLOSARIO ============ -->
+<section id="sV">
+  <h2>Vídeos</h2>
+  <p>Cada uno explica una cosa, con cartas en pantalla. En el móvil, mejor en horizontal.</p>
+  <div class="vdL" id="vdL"></div>
+</section>
+
 <section id="s7">
   <h2>Diccionario</h2>
   <p>Las palabras de la app, en cristiano.</p>
@@ -1788,6 +1816,7 @@ html.wide #fkMini{display:none}
     </details>
     <p class="sub" style="margin-top:8px">Tus manos <b>no salen de este dispositivo</b>.</p>
   </div>
+  <div id="mgSala" hidden></div>
 
   <div class="stats">
     <div class="stat"><div class="n" id="mgAvg">–</div><div class="k" data-tip="La media de tus notas, dando más peso a las partidas con más manos. Mide <b>decisiones</b>, no resultados: se puede ganar un torneo con nota baja."><span>nota media<br>sobre 100</span></div></div>
@@ -4879,6 +4908,31 @@ document.getElementById("mgBorrarBtn").onclick=function(){
 /* al abrir: si ya hay historial guardado, se usa */
 abre().then(todas).then(function(ss){ if(ss.length){ CACHE=agrega(ss); repinta(); } else estado(); })
       .catch(function(){ estado(); });
+})();
+</script>
+<script>
+(function(){
+/* Resúmenes que da la propia sala. No son manos: van aparte y no entran en ninguna nota ni gráfica.
+   Los datos no están en la app. Los sirve el ordenador desde un archivo propio de cada uno. */
+var caja=document.getElementById("mgSala");
+function t(x){ return String(x==null?"":x).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function num(x){ return typeof x==="number" && isFinite(x) && x>=0; }
+function fila(d){
+  if(!num(d.v)) return "";
+  var r=Array.isArray(d.ref)&&num(d.ref[0])&&num(d.ref[1])?d.ref:null, h='<div class="rsF"><p><span>'+t(d.k)+'</span><b>'+d.v+' %</b></p>';
+  if(r){ var mx=Math.max(d.v,r[1])*1.25||1, ok=d.v>=r[0]&&d.v<=r[1], x=function(n){ return (n/mx*100).toFixed(1)+"%"; };
+    h+='<div class="rsB'+(ok?" ok":"")+'" aria-hidden="true"><i style="left:'+x(r[0])+';width:'+x(r[1]-r[0])+'"></i><u style="left:'+x(d.v)+'"></u></div><small>'+(ok?"Dentro de lo equilibrado":d.v>r[1]?"Por encima de lo equilibrado":"Por debajo de lo equilibrado")+', '+r[0]+' a '+r[1]+' %</small>'; }
+  return h+'</div>';
+}
+function modo(m,i){ return '<div class="rsM'+(i%2?" b":"")+'"><div class="rsT"><b>'+t(m.nombre)+'</b><span>'+t(m.detalle)+'</span></div>'+(m.datos||[]).map(fila).join("")+'</div>'; }
+function pinta(rs){
+  if(!Array.isArray(rs)||!rs.length) return;
+  caja.innerHTML='<h2>Lo que dice la sala</h2><p>Es un resumen, no manos. No cuenta en las notas ni en las gráficas de abajo.</p>'+rs.map(function(r){
+    return '<div class="card rsC"><h3>'+t(r.sala)+'</h3><p class="sub">'+t(r.origen)+'</p>'+(r.modos||[]).map(modo).join("")+
+      '<ul class="rsO">'+(r.opinion||[]).map(function(o){ return '<li class="'+(o.tipo==="bien"?"bien":o.tipo==="nada"?"nada":"")+'">'+t(o.texto)+'</li>'; }).join("")+'</ul></div>'; }).join("");
+  caja.hidden=false;
+}
+if(location.hostname==="localhost") fetch("/mis-datos/resumenes.json",{cache:"no-store"}).then(function(r){ return r.ok&&/json/.test(r.headers.get("content-type")||"")?r.json():null; }).then(function(j){ if(j) pinta(j.resumenes); }).catch(function(){});
 })();
 </script>
 <script>
@@ -11826,6 +11880,53 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
   addEventListener("load",function(){
     navigator.serviceWorker.register("sw.js").catch(function(){});
   });
+})();
+</script>
+<script>
+(function(){
+/* Vídeos tutoriales. La lista vive en videos/lista.json de la web: para añadir uno se suben
+   su .mp4 y su foto y se apunta ahí, sin tocar la app. La app del ordenador lee la misma lista. */
+var WEB="https://randomstuffdr.github.io/poker-tutor/videos/", sec=document.getElementById("sV"), caja=document.getElementById("vdL");
+var B=/github\.io$/.test(location.hostname)?new URL("videos/",location.href).href:WEB, hecho=false, pidiendo=false;
+function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+function reloj(s){ s=Math.round(s); return Math.floor(s/60)+":"+("0"+s%60).slice(-2); }
+function sitio(n){ return /^[\w-]+\.(mp4|jpg|png|webp)$/.test(n)?B+n:""; }
+/* A qué ejercicio lleva cada vídeo */
+var PRACTICA={outs:["Practicar: contar outs",function(){ location.hash="#entrenador"; document.querySelector('#trMode [data-m=num]').click(); document.querySelector('#nMode [data-v=cnt]').click(); }]};
+function tarjeta(v){
+  var c=el("article","vd"), m=el("button","vdM"), img=el("img"), i=el("i"), vid=null, P=[];
+  m.type="button"; m.setAttribute("aria-label","Ver el vídeo “"+v.titulo+"”, "+reloj(v.dura));
+  img.src=sitio(v.foto); img.alt=""; i.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.500v17l14-8.500z"/></svg>';
+  m.append(img,i,el("em","",reloj(v.dura)+(v.megas?" · "+v.megas+" MB":"")));
+  function marca(){ var k=-1; (v.partes||[]).forEach(function(p,n){ if(vid.currentTime>=p[0]-.3) k=n; }); P.forEach(function(b,n){ b.classList.toggle("on",n===k); }); }
+  function pon(s){
+    if(!vid){
+      vid=el("video"); vid.controls=true; vid.playsInline=true; vid.preload="metadata"; vid.poster=sitio(v.foto); vid.src=sitio(v.video);
+      vid.setAttribute("aria-label",v.titulo); vid.ontimeupdate=marca;
+      vid.onplay=function(){ sec.querySelectorAll("video").forEach(function(o){ if(o!==vid) o.pause(); }); };
+      vid.onerror=function(){ var a=el("p","sub","No se ha podido cargar el vídeo. Mira si tienes conexión y vuelve a tocarlo."); a.setAttribute("role","alert"); d.replaceWith(m); vid=null; m.after(a); };
+      var d=el("div","vdM"); d.append(vid); m.replaceWith(d); var a=c.querySelector("[role=alert]"); if(a) a.remove(); vid.focus();
+    }
+    if(s!=null){ if(vid.readyState) vid.currentTime=s; else vid.addEventListener("loadedmetadata",function(){ this.currentTime=s; },{once:true}); }
+    var q=vid.play(); if(q) q.catch(function(){});
+  }
+  m.onclick=function(){ pon(); };
+  c.append(m,el("h3","",v.titulo),el("p","",v.texto));
+  if((v.partes||[]).length){ var f=el("div","vdP"); v.partes.forEach(function(p){ var b=el("button","",p[1]); b.type="button"; b.onclick=function(){ pon(p[0]); c.scrollIntoView({block:"nearest"}); }; P.push(b); f.append(b); }); c.append(f); }
+  var x=PRACTICA[v.practica]; if(x){ var b=el("button","vdX",x[0]); b.type="button"; b.onclick=x[1]; c.append(b); }
+  return c;
+}
+function carga(){
+  if(hecho||pidiendo) return; pidiendo=true; caja.innerHTML='<p class="sub">Cargando…</p>';
+  fetch(B+"lista.json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    var l=j.videos.map(tarjeta); caja.textContent=""; caja.append.apply(caja,l); hecho=true;
+  }).catch(function(){
+    caja.innerHTML='<p>Los vídeos necesitan conexión, y ahora no llego a ellos.</p><button class="vdX" type="button">Probar otra vez</button>';
+    caja.querySelector("button").onclick=carga;
+  }).then(function(){ pidiendo=false; });
+}
+function mira(){ if(sec.classList.contains("on")) carga(); else sec.querySelectorAll("video").forEach(function(v){ v.pause(); }); }
+new MutationObserver(mira).observe(sec,{attributes:true,attributeFilter:["class"]}); mira();
 })();
 </script>
 </body>
