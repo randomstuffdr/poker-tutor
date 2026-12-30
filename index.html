@@ -708,6 +708,9 @@ nav button{transition:transform .12s ease,border-color .15s ease,color .15s ease
 #pqVozBtn.habla .on1{animation:onda 1s ease-in-out infinite}
 #pqVozBtn.habla .on2{animation:onda 1s ease-in-out .18s infinite}
 @keyframes onda{0%,100%{opacity:.25}50%{opacity:1}}
+#sQ .pqOjo{margin:10px 0 0;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.45;color:#ffe9e2;background:linear-gradient(180deg,rgba(240,110,84,.26),rgba(150,40,30,.2));border:1px solid rgba(255,160,136,.45)}
+#sQ .pqOjo b{color:#fff} #sQ .pqOjo>b:first-child{display:block;font-size:15px}
+#sQ .pqOjo.farol{color:#ece2ff;background:linear-gradient(180deg,rgba(150,116,214,.28),rgba(76,48,130,.22));border-color:rgba(196,170,250,.45)}
 #sQ .pqMed{background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:11px 13px;margin:10px 0}
 #sQ .pqMedT{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:#d3c8de}
 #sQ .pqMedT b{color:#fff;font-size:17px;font-variant-numeric:tabular-nums}
@@ -9808,7 +9811,7 @@ function probPost(est, f, acc, ratio){
    {w: pesos 1326, filtro: función(h) -> probabilidad 0..1 de que encaje
    con lo que ha hecho después del flop (o null)}. Devuelve
    {eq, gana, empata, n, err} con eq en 0..1 y err = error típico.        */
-function equidad(heroe, mesa, rivales, iter){
+function equidad(heroe, mesa, rivales, iter, mira){
   iter = iter || 3000;
   var muerta = new Uint8Array(52), i, j;
   heroe.forEach(function(c){ muerta[c]=1; }); mesa.forEach(function(c){ muerta[c]=1; });
@@ -9860,6 +9863,7 @@ function equidad(heroe, mesa, rivales, iter){
       else if(vr===mejor) nEmp++;
     }
     for(j=0;j<manosR.length;j++) if(vals[j]===mejor) sumaR[j]+=peso/nEmp;
+    if(mira) mira(manosR, vals, vh, peso);
     var parte = pierde ? 0 : 1/nEmp;
     suma+=peso*parte; sumaCuad+=peso*parte*parte; validas+=peso;
     if(!pierde && nEmp===1) ganadas+=peso; else if(!pierde) empates+=peso;
@@ -10143,6 +10147,48 @@ function descMano(h, mesa){
   if(pr) t += " + proyecto de "+pr;
   return t;
 }
+/* Cartas con las que un rival seguiría si le subes: misma tabla con la que juega */
+function sigueCon(est, h, mesa, ratio, sinSubir){
+  var f=fuerza(h, mesa), t=(ESTILOS[est]||ESTILOS.medio).post[f], su=sinSubir?0:t.su;
+  return su+(1-su)*Math.min(1, t.pa*(ratio>0.75 ? (f<=1?0.6:0.9) : 1));
+}
+/* Si pones 'pone' fichas más (hasta 'total'), ¿cómo vas contra los que NO se tiran?
+   Es lo que decide si una apuesta es por valor: ir por delante de todo lo que puede
+   llevar no basta si con lo peor se retira. {eq, sigue, ev, nada} (ev en fichas) */
+function siApuestas(G, R, total, eq, iter){
+  var m=G.mano, yo=m.hole[0], pot=bote(m), pone=total-m.ap[0], todo=pone>=G.jug[0].stack;
+  var paga=R.map(function(r){ return Math.max(0, Math.min(G.jug[r.k].stack, total-m.ap[r.k])); });
+  var sig=R.map(function(r,x){
+    if(m.allin[r.k]) return function(){ return 1; };
+    if(m.calle===0){ var U=umbrales(r.est, detras(G,r.k), m.nJug), lim=m.nSub===0?U.paga:U.paga3; return function(h){ return percentil(h[0],h[1])<lim?1:0; }; }
+    var ra=paga[x]/Math.max(1,pot+pone);
+    return function(h){ return sigueCon(r.est, h, m.mesa, ra, todo||paga[x]>=G.jug[r.k].stack); };
+  });
+  var n=0, sg=0, sEq=0, ev=0;
+  equidad(yo, m.mesa, R, iter||2000, function(manos, vals, vh, peso){
+    var vivo=[], fich=pot+pone, mejor=vh, emp=1, pierde=false;
+    for(var j=0;j<manos.length;j++) if(azar()<sig[j](manos[j])){ vivo.push(j); fich+=paga[j];
+      if(vals[j]>mejor){ mejor=vals[j]; emp=1; pierde=true; } else if(vals[j]===mejor) emp++; }
+    n+=peso;
+    if(!vivo.length){ ev+=peso*pot; return; }
+    var parte=pierde?0:1/emp; sg+=peso; sEq+=peso*parte; ev+=peso*(parte*fich-pone);
+  });
+  return {eq: sg>0?sEq/sg:1, sigue: n>0?sg/n:0, ev: n>0?ev/n:0, nada:eq*pot};
+}
+/* Un rival insiste si ha apostado o subido dos veces o más después del flop y no ha
+   frenado. 'buena': cuántas veces, jugando así y con su estilo, lleva pareja alta o
+   mejor. Se cuentan todas sus manos posibles, una a una. */
+function insiste(G, k){
+  var m=G.mano; if(!m || m.calle<2 || m.fuera[k] || !m.post[k].length) return null;
+  var ac=m.post[k], a=ac.filter(function(x){ return x.acc==="apuesta"||x.acc==="sube"; }), u=ac[ac.length-1];
+  if(a.length<2 || a[a.length-1]!==u) return null;
+  var calles=[]; a.forEach(function(x){ if(calles.indexOf(x.calle)<0) calles.push(x.calle); });
+  var r=rangoDe(G,k), no={}, t=0, b=0; m.mesa.concat(m.hole[0]).forEach(function(c){ no[c]=1; });
+  for(var i=0;i<1326;i++){ var h=COMBOS[i]; if(!r.w[i] || no[h[0]] || no[h[1]]) continue;
+    var w=r.w[i]*r.filtro(h); t+=w; if(fuerza(h,m.mesa)>=2) b+=w; }
+  return t>0 ? {k:k, nom:G.jug[k].nom, est:r.est, veces:a.length, calles:calles, buena:b/t, fuerte:b/t>=.5} : null;
+}
+function avisos(G){ var m=G.mano; return !m||m.fin ? [] : vivos(m).filter(function(k){ return k!==0; }).map(function(k){ return insiste(G,k); }).filter(Boolean); }
 /* Recomendación para el asiento 0 (tú) cuando le toca. Todo es una
    heurística explicada: equidad contra el rango estimado y precio del
    bote. No es una solución de teoría de juegos (GTO).                    */
@@ -10156,7 +10202,7 @@ function analiza(G, iter){
   var efectivo=0; riv.forEach(function(k){ efectivo=Math.max(efectivo, G.jug[k].stack + m.ap[k]); });
   efectivo=Math.min(efectivo, G.jug[0].stack + m.ap[0]);
   var spr = pot>0 ? efectivo/pot : 0;
-  var eq=E.eq, err=E.err, bb=G.bb, por=[], rec;
+  var nq=Math.max(500, Math.round((iter||4000)/2)), eq=E.eq, err=E.err, bb=G.bb, por=[], rec;
   var num1=function(x){ return (Math.round(x*10)/10).toString().replace(".",","); };
   var pctTxt=function(x){ return (Math.round(x*1000)/10).toString().replace(".",",")+" %"; };
   var subeA=function(t){ t=Math.round(t); if(t>=o.maxT*0.6) t=o.maxT; return Math.max(o.minT, Math.min(o.maxT, t)); };
@@ -10179,8 +10225,8 @@ function analiza(G, iter){
       else { rec={v:"tira_pre", tipo:"retira", txt:"Retirarte"}; por.push("Está fuera de ese rango: entrar solo pagando suele perder dinero a la larga."); }
     } else {
       por.push("Contra lo que estimo que llevan, tu equidad es "+pctTxt(eq)+". Para pagar "+falta+" con "+pot+" en el bote necesitas al menos "+pctTxt(nec)+".");
-      if(eq>=0.55 && o.subir){
-        var t1 = m.nSub===1 ? m.apMax*3 : o.maxT;
+      var t1 = m.nSub===1 ? m.apMax*3 : o.maxT;
+      if(eq>=0.55 && o.subir && (subeA(t1)<o.maxT || siApuestas(G,R,o.maxT,eq,nq).eq>=0.5)){
         rec={v:"resube", tipo:"sube", total:subeA(t1), txt: (subeA(t1)===o.maxT ? "All-in ("+o.maxT+")" : "Resubir a "+subeA(t1))};
         por.push("Vas por delante de su rango: subir para que paguen manos peores.");
       } else if(eq>=nec+0.04){
@@ -10191,14 +10237,27 @@ function analiza(G, iter){
     }
   } else {
     var mia=fuerza(yo, m.mesa), pr = m.mesa.length<5 ? proyecto(yo, m.mesa) : "";
+    /* la apuesta más grande que cobra de manos peores. Ir con todo pide más que apostar normal */
+    var valor=function(frs, alto){
+      var prev={};
+      for(var q=0;q<frs.length;q++){
+        var t0=Math.round(frs[q]), ts=[subeA(t0)]; if(ts[0]===o.maxT && t0>=o.minT && t0<o.maxT*0.75) ts.push(t0);
+        for(var z=0;z<ts.length;z++){ var t=ts[z]; if(prev[t]) continue; prev[t]=1;
+          var X=siApuestas(G,R,t,eq,nq), con=t===o.maxT;
+          if(X.eq>=(con?0.6:0.5) || (!con && !alto && m.calle<3 && X.eq>=0.42 && X.ev>X.nada)) return {t:t, X:X};
+        }
+      }
+      return null;
+    }, va=null, noCobra=false;
     if(falta===0){
       por.push("Nadie ha apostado. Tu equidad contra lo que estimo que llevan: "+pctTxt(eq)+".");
-      if(eq>=0.60 && o.subir){
-        var tv=subeA(pot*0.66);
+      if(o.subir && (eq>=0.60 || (eq>=0.5 && riv.length===1))){ va=valor(eq>=0.60?[pot*0.66,pot*0.5,pot*0.33]:[pot*0.5,pot*0.33]); noCobra=!va; }
+      if(va && eq>=0.60){
+        var tv=va.t;
         rec={v:"valor", tipo:"sube", total:tv, txt:(tv===o.maxT?"All-in ("+tv+")":"Apostar "+tv)};
-        por.push("Vas por delante: apuesta de valor de unos dos tercios del bote.");
-      } else if(eq>=0.5 && riv.length===1 && o.subir){
-        var tb=subeA(pot*0.5);
+        por.push("Vas por delante, también de las manos con las que te pagarían (ganas el "+pctTxt(va.X.eq)+" de esas veces).");
+      } else if(va){
+        var tb=va.t;
         rec={v:"media", tipo:"sube", total:tb, txt:"Apostar "+tb};
         por.push("Ligeramente por delante contra uno solo: apuesta media para cobrar a manos peores y no regalar cartas.");
       } else if(pr && eq>=0.30 && riv.length<=2 && !hayEstacion && m.calle<3 && o.subir){
@@ -10207,13 +10266,16 @@ function analiza(G, iter){
         por.push("Tienes proyecto de "+pr+": si se retiran ganas ya, y si pagan aún puedes ligar.");
       } else {
         rec={v:(pr && hayEstacion)?"pasa_estacion":"pasa", tipo:"pasa", txt:"Pasar"};
+        if(noCobra && !(pr && hayEstacion)) rec.nota="Vas algo por delante, pero si apuestas te pagan sobre todo manos mejores.";
         if(pr && hayEstacion) por.push("Con proyecto, pero hay un “Paga todo”: los faroles contra él no funcionan.");
+        else if(noCobra) por.push("Vas algo por delante, pero si apuestas se tira con lo peor y te paga sobre todo con lo que te gana. Pasando ves el resto gratis.");
         else por.push("No tienes suficiente para apostar por valor.");
       }
     } else {
       por.push("Te apuestan "+falta+" con "+pot+" en el bote: necesitas ganar al menos "+pctTxt(nec)+" de las veces. Tu equidad estimada: "+pctTxt(eq)+".");
-      if(eq>=0.70 && o.subir){
-        var tr=subeA(m.apMax*3);
+      if(eq>=0.70 && o.subir) va=valor([m.apMax*3, m.apMax*2.5], true);
+      if(va){
+        var tr=va.t;
         rec={v:"sube_valor", tipo:"sube", total:tr, txt:(tr===o.maxT?"All-in ("+tr+")":"Subir a "+tr)};
         por.push("Muy por delante de su rango: subir por valor.");
       } else if(eq>=nec){
@@ -10230,7 +10292,7 @@ function analiza(G, iter){
   }
   /* "ajustada" solo cuando la decisión sale de comparar equidad y precio */
   var porPrecio = falta>0 && !(m.calle===0 && m.nSub===0);
-  var ajustada = porPrecio && Math.abs(eq-nec) < Math.max(0.03, 2*err);
+  var ajustada = porPrecio && (eq>=nec || eq>=0.05) && Math.abs(eq-nec) < Math.max(0.03, 2*err);
   /* la frase tiene que decir lo mismo que la pantalla: all-in, o un tamaño distinto del habitual */
   if(rec.tipo==="sube" && rec.v!=="allin_corto"){
     if(rec.total===o.maxT) rec.v="allin_valor";
@@ -10239,7 +10301,7 @@ function analiza(G, iter){
   if(ajustada && rec.tipo!=="sube") rec.v="ajustada";
   return {eq:eq, err:err, n:E.n, gana:E.gana, empata:E.empata, nec:nec, pot:pot, falta:falta, spr:spr,
           mano:descMano(yo, m.mesa), rivales:R.map(function(r,x){ return {k:r.k, eq:E.riv[x], nom:r.nom, est:r.est, txt:r.txt, pct:r.pct}; }),
-          rec:rec, porque:por, ajustada:ajustada, calle:m.calle, efectivo:efectivo, apMax:o.apMax, minT:o.minT};
+          rec:rec, porque:por, ajustada:ajustada, calle:m.calle, efectivo:efectivo, apMax:o.apMax, minT:o.minT, avisos:avisos(G)};
 }
 
 return {
@@ -10250,7 +10312,7 @@ return {
   rangoTop:rangoTop, rangoFranja:rangoFranja, rangoPreflop:rangoPreflop, factorPos:factorPos, umbrales:umbrales, probPost:probPost,
   fuerza:fuerza, proyecto:proyecto, equidad:equidad, filtroPost:filtroPost,
   nuevaPartida:nuevaPartida, empiezaMano:empiezaMano, opciones:opciones, actua:actua, decideBot:decideBot,
-  botes:botes, bote:bote, detras:detras, vivos:vivos, analiza:analiza, rangoDe:rangoDe, descMano:descMano
+  botes:botes, bote:bote, detras:detras, vivos:vivos, analiza:analiza, avisos:avisos, siApuestas:siApuestas, rangoDe:rangoDe, descMano:descMano
 };
 })();
 
@@ -10464,7 +10526,7 @@ function naipe(ctx, cx, cy, w, c, op){
     for(var d=-h;d<h;d+=w*.2){ ctx.beginPath(); ctx.moveTo(-w,d-w); ctx.lineTo(w,d+w); ctx.moveTo(w,d-w); ctx.lineTo(-w,d+w); ctx.stroke(); }
     ctx.restore(); redondo(ctx,-w/2+w*.08,-h/2+w*.08,w*.84,h-w*.16,r*.7); ctx.strokeStyle="rgba(255,225,245,.75)"; ctx.lineWidth=w*.03; ctx.stroke();
   } else {
-    ctx.fillStyle=COL.palo[c&3]; ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+    ctx.fillStyle=(c&3)===1||(c&3)===2?"#d01f36":"#1a1a20"; ctx.textAlign="left"; ctx.textBaseline="alphabetic";
     ctx.font="800 "+(w*(((c>>2)===8)?.5:.58))+"px "+UI; ctx.fillText(RANGO[c>>2], -w*.43, -h*.5+w*.55);
     ctx.font=(w*.36)+"px "+FUENTE; ctx.fillText(PALO[c&3], -w*.42, -h*.5+w*.9);
     ctx.textAlign="right"; ctx.font=(w*.74)+"px "+FUENTE; ctx.fillText(PALO[c&3], w*.46, h*.5-w*.1);
@@ -10585,6 +10647,15 @@ function mesaBonita(ctx, k, V){
       ctx.font="800 "+f+"px "+UI; var w=ctx.measureText(t).width+f*.8, h=f*1.28;
       cristal(S.cx-w/2,y-h/2,w,h, yo?"rgba(92,40,92,.76)":"rgba(58,44,86,.6)", yo?"rgba(34,14,40,.84)":"rgba(18,12,30,.7)", yo?"rgba(255,170,226,.85)":"rgba(214,200,250,.6)");
       letras(t,S.cx,y+f*.06,"center",f,800);
+    });
+    /* quien no para de apostar: coral si con su estilo suele ser mano buena, malva si es de los que farolean */
+    V.sitios.forEach(function(s,i){
+      var o=V.sobre.ojo && V.sobre.ojo[i]; if(!o || !s.cartas) return;
+      var idx=rep[i], S=SITIOS[idx], f=P*.88, t=o.fuerte?"¡Ojo! Insiste":"Insiste, ¿farol?", arriba=S.cy<100;
+      ctx.font="800 "+f+"px "+UI; var w=ctx.measureText(t).width+f*1.1, h=f*1.4;
+      var x=arriba?S.cx+66:Math.max(8,Math.min(992-w,S.cx-w/2)), y=arriba?142:S.cartas.y-19;
+      cristal(x,y-h/2,w,h, o.fuerte?"rgba(246,112,84,.8)":"rgba(150,116,214,.76)", o.fuerte?"rgba(150,38,30,.84)":"rgba(70,44,122,.82)", o.fuerte?"rgba(255,214,196,.85)":"rgba(226,212,255,.75)");
+      letras(t,x+w/2,y+f*.06,"center",f,800);
     });
     /* en el hueco de la carta que viene: cuántas veces te mejora */
     if(V.sobre.px){
@@ -10960,7 +11031,7 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
 function pct(x, d){ if(isNaN(x)) return "–"; return (x*100).toFixed(d==null?1:d).replace(".",",")+" %"; }
 function num(x){ return (Math.round(x*10)/10).toString().replace(".",","); }
 function cartaHtml(c){
-  var p=c&3, col=["#e9e3f0","#ff6b80","#7fb0ff","#5fdc8f"][p];
+  var p=c&3, col=["#f1ecf6","#ff6b80","#ff6b80","#f1ecf6"][p];
   return '<b class="pqC" style="color:'+col+'">'+M.RANGO_TXT[c>>2]+M.PALO_TXT[p]+'</b>';
 }
 function cartasHtml(cs){ return cs.map(cartaHtml).join(" "); }
@@ -11325,6 +11396,8 @@ function consejoMesa(An){
           : r.total===o.maxT ? "All-in" : (An.apMax===0 ? "Apuesta " : "Sube a ")+r.total;
   var sub = An.ajustada ? "muy justo" : va ? "necesitas "+Math.round(An.nec*100)+" %"
           : t==="retira" ? "mano floja" : t==="pasa" ? "es gratis" : r.v==="semifarol" ? "tienes proyecto" : An.calle===0 ? "buena mano" : "vas por delante";
+  var oj=An.avisos.filter(function(x){ return x.fuerte; })[0];
+  if(oj && t==="retira" && !An.ajustada) sub=oj.nom+" insiste";
   return {txt:txt, sub:sub, col:CONS[t]};
 }
 /* {p:{asiento:%}, cons} o null. Respeta el modo examen y el ajuste */
@@ -11336,7 +11409,8 @@ function sobreMesa(){
   else if(e){ l=[e.eq].concat(e.riv); ks=e.ks; } else return null;
   if(l.some(isNaN)) return null;
   var r=redondea(l), p={0:r[0]}; ks.forEach(function(k,i){ p[k]=r[i+1]; });
-  return {p:p, cons:An?consejoMesa(An):null, px:proxima(m.hole[0], m.mesa)};
+  var ojo={}; (An?An.avisos:M.avisos(G)).forEach(function(x){ ojo[x.k]=x; });
+  return {p:p, ojo:ojo, cons:An?consejoMesa(An):null, px:proxima(m.hole[0], m.mesa)};
 }
 function adorna(V){
   var m=G.mano; V.tapete=A.tapete||"verde"; V.suelta=esGrande(); V.esc=(parseFloat(el("pqCanvas").style.width)||1000)/1000;
@@ -11487,6 +11561,14 @@ function equidadEspera(){
 }
 
 function verdictoClase(t){ return t==="sube" ? "v-rai" : t==="retira" ? "v-fld" : "v-cal"; }
+/* "Ojo con Nerea": quién insiste y cuántas veces eso es mano buena con su estilo */
+function htmlOjo(o){
+  var c=["","el flop","el turn","el river"], l=o.calles.map(function(x){ return c[x]; }), q=Math.round(o.buena*100)+" %";
+  var don=l.length>1 ? l.slice(0,-1).join(", ")+" y "+l[l.length-1] : l[0];
+  return '<p class="pqOjo'+(o.fuerte?'':' farol')+'"><b>'+(o.fuerte?'Ojo con '+esc(o.nom):esc(o.nom)+' insiste, pero puede ir de farol')+'</b> '+
+    (l.length>1?'Ha apostado en '+don:'Ha subido dos veces en '+don)+'. '+
+    (o.fuerte?'Jugando así, lleva pareja alta o mejor el <b>'+q+'</b> de las veces.':'Con su estilo ('+esc(M.ESTILOS[o.est].nom)+'), solo lleva pareja alta o mejor el <b>'+q+'</b> de las veces.')+'</p>';
+}
 function htmlAnalisis(An, titulo){
   if(!An) return "";
   var calles=["Antes del flop","Flop","Turn","River"];
@@ -11494,7 +11576,7 @@ function htmlAnalisis(An, titulo){
   h+='<div class="pqMano">'+esc(An.mano)+'</div>';
   h+='<div class="verdict '+verdictoClase(An.rec.tipo)+'"><div class="pqVer1"><p class="act">'+esc(An.rec.txt)+'</p>'+
      (vozOn() && !titulo ? '<button class="pqOye" aria-label="Repetir el consejo en voz alta">'+IC_VOZ+'</button>' : '')+'</div>'+
-     '<p class="why">'+esc(FRASES[An.rec.v][0])+'</p></div>';
+     '<p class="why">'+esc(An.rec.nota||FRASES[An.rec.v][0])+'</p></div>'+An.avisos.map(htmlOjo).join('');
   var pe=Math.round(An.eq*100), pn=Math.round(An.nec*100), va=An.falta>0, tabla=va && /^(abre|abre_limp|tira_pre|allin_corto)$/.test(An.rec.v);
   if(tabla) va=false;   /* sin subidas antes del flop manda la tabla de rangos: comparar con el bote diría lo contrario del consejo */
   h+='<div class="pqMed"><div class="pqMedT"><span>Ganas <b>'+pe+' %</b></span>'+(va?'<span>El bote pide <b>'+pn+' %</b></span>':'<span>'+(tabla?'Nadie ha subido':'Nadie ha apostado')+'</span>')+'</div>'+
